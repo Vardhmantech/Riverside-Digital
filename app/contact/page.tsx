@@ -15,7 +15,7 @@ export default async function ContactPage() {
       <div className="wrap">
         <section className="block" aria-labelledby="ct-h">
           <p className="kicker">{intro?.kicker || "Contact"}</p>
-          <h1 className="section-title" id="ct-h" style={{ fontSize: "var(--fs-hero)" }}>
+          <h1 className="section-title" id="ct-h">
             {intro?.headline || "Tell us about the river ahead."}
           </h1>
           <p className="lead">{intro?.body}</p>

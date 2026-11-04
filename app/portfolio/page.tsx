@@ -16,7 +16,7 @@ export default async function PortfolioPage() {
       <div className="wrap">
         <section className="block" aria-labelledby="pf-h">
           <p className="kicker">Portfolio</p>
-          <h1 className="section-title" id="pf-h" style={{ fontSize: "var(--fs-hero)" }}>Outcomes, not activity reports.</h1>
+          <h1 className="section-title" id="pf-h">Outcomes, not activity reports.</h1>
           <p className="lead">Filter by sector and service. Each card opens the full story: challenge, what we did, and results.</p>
           <div className="mt">
             <PortfolioGrid items={content.portfolio} sectors={sectors} />

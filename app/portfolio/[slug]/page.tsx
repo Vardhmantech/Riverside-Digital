@@ -35,7 +35,7 @@ export default async function CaseStudy({ params }: { params: { slug: string } }
           <p className="kicker">
             <Link href="/portfolio">Portfolio</Link> · {item.sector}
           </p>
-          <h1 className="section-title" id="cs-h" style={{ fontSize: "var(--fs-hero)" }}>{item.client}</h1>
+          <h1 className="section-title" id="cs-h">{item.client}</h1>
           <p className="metric">{item.headlineMetric}</p>
           <p className="stat-label">{item.metricLabel}</p>
           <p style={{ marginTop: 10 }}>

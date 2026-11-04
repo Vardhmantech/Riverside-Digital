@@ -17,7 +17,7 @@ export default async function ServicesPage() {
       <div className="wrap">
         <section className="block" aria-labelledby="svc-h">
           <p className="kicker">{intro?.kicker || "Services"}</p>
-          <h1 className="section-title" id="svc-h" style={{ fontSize: "var(--fs-hero)" }}>
+          <h1 className="section-title" id="svc-h">
             {intro?.headline || "Three disciplines. One unified system."}
           </h1>
           <p className="lead">{intro?.body}</p>

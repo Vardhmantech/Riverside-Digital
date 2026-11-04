@@ -15,7 +15,7 @@ export default async function AuditPage() {
       <div className="wrap">
         <section className="block" aria-labelledby="au-h">
           <p className="kicker">{intro?.kicker || "Free AI audit"}</p>
-          <h1 className="section-title" id="au-h" style={{ fontSize: "var(--fs-hero)" }}>
+          <h1 className="section-title" id="au-h">
             {intro?.headline || "An honest first look at your marketing."}
           </h1>
           <p className="lead">{intro?.body}</p>
