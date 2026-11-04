@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+dist/
+data/*.json
+!data/.gitkeep
+public/uploads/*
+!public/uploads/.gitkeep
+.env*.local
+.env
+*.log
+.DS_Store
+Thumbs.db
+
+# agent tooling — not part of the site
+.opencode/
+opencode.json
+AGENTS.md
+tsconfig.tsbuildinfo

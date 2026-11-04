@@ -1,0 +1,33 @@
+import { readCollection, byOrder, visible, getSettingsDoc } from "./store";
+
+export async function getPublicContent() {
+  const [pages, services, portfolio, clients, stats, testimonials, settings] = await Promise.all([
+    readCollection<any>("page_content"),
+    readCollection<any>("services"),
+    readCollection<any>("portfolio"),
+    readCollection<any>("clients"),
+    readCollection<any>("stats"),
+    readCollection<any>("testimonials"),
+    getSettingsDoc(),
+  ]);
+  const page = (pageName: string, section: string) =>
+    pages.find((p) => p.page === pageName && p.section === section);
+  return {
+    pages,
+    page,
+    services: byOrder(visible(services)),
+    allServices: byOrder(services),
+    portfolio: byOrder(visible(portfolio)),
+    allPortfolio: byOrder(portfolio),
+    clients: byOrder(visible(clients)),
+    stats: byOrder(stats),
+    testimonials,
+    featuredTestimonial: testimonials.find((t: any) => t.featured) ?? testimonials[0],
+    settings,
+  };
+}
+
+export function excerpt(s: string, n = 140): string {
+  if (!s) return "";
+  return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
+}

@@ -1,0 +1,457 @@
+import type { CSSProperties, ReactNode } from "react";
+import { ContactForm } from "@/components/ContactForm";
+import { WorkCarousel, type WorkItem } from "./WorkCarousel";
+
+type PageDoc = {
+  kicker?: string;
+  headline?: string;
+  body?: string;
+  buttonLabel?: string;
+  buttonLink?: string;
+  secondaryLabel?: string;
+  secondaryLink?: string;
+  linkLabel?: string;
+  linkHref?: string;
+  pullLine?: string;
+  sampleScores?: number[];
+  privacy?: string;
+  email?: string;
+  note?: string;
+  steps?: { n: number | string; title: string; text: string }[];
+  items?: { title: string; text: string }[];
+} | undefined;
+
+type ServiceDoc = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  description?: string;
+  included?: string[];
+};
+
+type PortfolioDoc = WorkItem & { featured?: boolean };
+
+type StatDoc = { id: string; value: string; label: string; client: string };
+
+const CATS = ["Brand Clarity", "Social Presence", "Content Strategy", "SEO Visibility", "Automation Readiness"];
+
+function Accented({ text, phrase }: { text: string; phrase?: string }) {
+  if (!text) return null;
+  if (!phrase) return <>{text}</>;
+  const at = text.toLowerCase().indexOf(phrase.toLowerCase());
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <em>{text.slice(at, at + phrase.length)}</em>
+      {text.slice(at + phrase.length)}
+    </>
+  );
+}
+
+function Eyebrow({ children, d = 0 }: { children: ReactNode; d?: number }) {
+  return (
+    <p className="zf-eyebrow zf-reveal" style={{ "--d": d } as CSSProperties}>
+      <span className="zf-eyebrow__mark" aria-hidden="true" />
+      {children}
+    </p>
+  );
+}
+
+function Arrow() {
+  return (
+    <span className="zf-arrow" aria-hidden="true">
+      →
+    </span>
+  );
+}
+
+function ServiceIcon({ i }: { i: number }) {
+  if (i % 3 === 1) {
+    return (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="4.5" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M20 5.5v6M20 28.5v6M5.5 20h6M28.5 20h6" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        <circle cx="20" cy="5.5" r="2.4" fill="currentColor" />
+        <circle cx="34.5" cy="20" r="2.4" fill="currentColor" />
+        <path d="M9 9l4.2 4.2M26.8 26.8L31 31" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" opacity=".55" />
+      </svg>
+    );
+  }
+  if (i % 3 === 2) {
+    return (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 5.5L34.5 20 20 34.5 5.5 20 20 5.5z" stroke="currentColor" strokeWidth="1.4" />
+        <path d="M20 12.5L27.5 20 20 27.5 12.5 20 20 12.5z" stroke="currentColor" strokeWidth="1.2" opacity=".6" />
+        <circle cx="20" cy="20" r="2.6" fill="currentColor" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <circle cx="20" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="11" cy="28.5" r="4.2" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="29" cy="28.5" r="4.2" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M17.3 15.6l-4.2 8.7M22.7 15.6l4.2 8.7M15.2 28.5h9.6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function HomeSlide({ intro }: { intro: PageDoc }) {
+  const headline = intro?.headline || "We Turn Brands Into Movements.";
+  const lower = headline.toLowerCase();
+  const marker = lower.includes(" into ") ? " into " : lower.includes(" with ") ? " with " : lower.includes(" was ") ? " was " : "";
+  const split = marker ? lower.indexOf(marker) : -1;
+  const first = split > 0 ? headline.slice(0, split) : headline;
+  const second = split > 0 ? headline.slice(split + 1) : "";
+  const accent = second.toLowerCase().includes("point.") ? "point." : second.toLowerCase().includes("movements.") ? "Movements." : "point of view.";
+
+  return (
+    <div className="zf-slide-body zf-home">
+      <div className="zf-home__copy">
+        <Eyebrow d={0}>{intro?.kicker || "Bold ideas. Real impact."}</Eyebrow>
+
+        <h1 className="zf-display zf-display--hero zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
+          <span className="zf-line">{first}</span>
+          {second ? (
+            <span className="zf-line">
+              <Accented text={second} phrase={accent} />
+            </span>
+          ) : null}
+        </h1>
+
+        <p className="zf-body zf-home__body zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+          {intro?.body ||
+            "A creative marketing agency built for ambitious brands. We blend strategy, creativity and technology to help you grow, stand out and make a lasting impact."}
+        </p>
+
+        <div className="zf-actions zf-reveal" style={{ "--d": 4 } as CSSProperties}>
+          <a href={intro?.buttonLink || "/portfolio"} className="zf-btn">
+            {intro?.buttonLabel || "Explore Our Work"} <Arrow />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AboutSlide({ story, principles }: { story: PageDoc; principles?: PageDoc }) {
+  const headline = story?.headline || "Calm agency, deep work.";
+  const lower = headline.toLowerCase();
+  const at = lower.indexOf("deep work.");
+  const inAt = at < 0 ? lower.indexOf(" in ") : -1;
+  const lead = at >= 0 ? headline.slice(0, at).trimEnd() : inAt > 0 ? headline.slice(0, inAt).trimEnd() : headline;
+  const accent = at >= 0 ? headline.slice(at) : inAt > 0 ? headline.slice(inAt + 1) : "";
+  const body = story?.body ||
+    "Founded in 2013 and remote-first since the start. We are a small senior team that prefers fewer clients and longer rivers — work that compounds instead of campaigns that evaporate.";
+  const ctaHref = story?.buttonLink || "/about";
+  const items = principles?.items?.slice(0, 3) ?? [];
+
+  return (
+    <div className="zf-slide-body zf-about">
+      <div className="zf-about__copy">
+        <Eyebrow d={0}>{story?.kicker || "About"}</Eyebrow>
+        <h2 className="zf-h2 zf-about__headline zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
+          <span className="zf-about__line">{lead}</span>
+          {accent ? (
+            <span className="zf-about__line zf-about__line--accent">
+              <em>{accent}</em>
+            </span>
+          ) : null}
+        </h2>
+        <div className="zf-body zf-about__body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+          {body.split("\n").map((line, i) => (
+            <p key={i}>{line}</p>
+          ))}
+        </div>
+        {story?.pullLine ? (
+          <p className="zf-pull zf-about__pull zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+            {story.pullLine}
+          </p>
+        ) : null}
+        <div className="zf-about__actions zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+          <a
+            href={ctaHref}
+            {...(ctaHref.startsWith("#") ? {} : { "data-zf-page": true })}
+            className="zf-btn zf-about__cta"
+          >
+            {story?.buttonLabel || "Read the full story"} <Arrow />
+          </a>
+        </div>
+      </div>
+
+      {items.length > 0 && (
+        <div className="zf-about__bento zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+          {items.map((item, i) => (
+            <article className="zf-bento" key={item.title}>
+              <span className="zf-bento__num">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="zf-bento__title">{item.title}</h3>
+              <p className="zf-bento__text">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <a href="#services" className="zf-about__scroll" aria-label="Scroll to services">
+        <span className="zf-about__scroll-label">Scroll</span>
+        <span className="zf-about__scroll-track" aria-hidden="true">
+          <i />
+        </span>
+        <span className="zf-about__scroll-arrow" aria-hidden="true">
+          ↓
+        </span>
+      </a>
+    </div>
+  );
+}
+
+export function ServicesSlide({
+  intro,
+  services,
+}: {
+  intro: PageDoc;
+  services: ServiceDoc[];
+}) {
+  return (
+    <div className="zf-slide-body zf-services">
+      <div className="zf-slide-head">
+        <div>
+          <Eyebrow d={0}>{intro?.kicker || "Services"}</Eyebrow>
+          <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
+            <Accented text={intro?.headline || "Three disciplines. One unified system."} phrase="One unified system." />
+          </h2>
+        </div>
+        <div className="zf-slide-head__side">
+          <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+            {intro?.body ||
+              "Pick one starting point or bring all three together. Every engagement starts with positioning, then builds the system that carries it."}
+          </p>
+          <a href={intro?.linkHref || "/services"} data-zf-page className="zf-link zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+            {intro?.linkLabel || "See all capabilities"} <Arrow />
+          </a>
+        </div>
+      </div>
+
+      <div className="zf-service-row">
+        {services.slice(0, 4).map((s, i) => (
+          <a
+            key={s.id}
+            href={`/services#svc-${s.slug}`}
+            data-zf-page
+            className="zf-service-card zf-reveal"
+            style={{ "--d": 2 + i, "--arc": i } as CSSProperties}
+            aria-label={`${s.title}. Read more about this service.`}
+          >
+            <span className="zf-service-card__num" aria-hidden="true">
+              0{i + 1}
+            </span>
+            <span className="zf-service-card__icon" aria-hidden="true">
+              <ServiceIcon i={i} />
+            </span>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
+            <span className="zf-service-card__link">
+              Explore <Arrow />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function WorkSlide({
+  proof,
+  items,
+  stats,
+  total,
+}: {
+  proof: PageDoc;
+  items: PortfolioDoc[];
+  stats: StatDoc[];
+  total: number;
+}) {
+  return (
+    <div className="zf-slide-body zf-work">
+      <div className="zf-slide-head">
+        <div>
+          <Eyebrow d={0}>{proof?.kicker || "Proof"}</Eyebrow>
+          <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
+            <Accented text={proof?.headline || "Outcomes, not activity reports."} phrase="activity reports." />
+          </h2>
+        </div>
+        <div className="zf-slide-head__side">
+          <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+            {proof?.body || "A few recent engagements. Every number names its client."}
+          </p>
+          <a href={proof?.linkHref || "/portfolio"} data-zf-page className="zf-link zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+            {proof?.linkLabel || "See the portfolio"} <Arrow />
+          </a>
+        </div>
+      </div>
+
+      <div className="zf-work__main">
+        <WorkCarousel items={items} />
+        <div className="zf-statline zf-reveal" style={{ "--d": 4 } as CSSProperties} aria-label="Selected results">
+          {stats.slice(0, 4).map((s) => (
+            <div className="zf-statline__item" key={s.id}>
+              <span className="zf-statline__value">{s.value}</span>
+              <span className="zf-statline__label">
+                {s.label}
+                <i aria-hidden="true"> · </i>
+                <span className="zf-statline__client">{s.client}</span>
+              </span>
+            </div>
+          ))}
+          <span className="zf-statline__count">
+            {String(total).padStart(2, "0")} stories
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function AuditSlide({
+  audit,
+  privacy,
+}: {
+  audit: PageDoc;
+  privacy?: string;
+}) {
+  const scores: number[] = audit?.sampleScores || [78, 64, 71, 69, 58];
+  const overall = Math.round(scores.reduce((a: number, b: number) => a + b, 0) / Math.max(scores.length, 1));
+  const steps = [
+    { n: "01", title: "Enter", desc: "Website or handle. No signup." },
+    { n: "02", title: "Scan", desc: "Five scores in about a minute." },
+    { n: "03", title: "Win", desc: "Quick wins for this week." },
+  ];
+
+  return (
+    <div className="zf-slide-body zf-audit">
+      <div className="zf-audit__grid">
+        <div className="zf-audit__copy">
+          <Eyebrow d={0}>{audit?.kicker || "Free AI audit"}</Eyebrow>
+          <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
+            <Accented text={audit?.headline || "An honest marketing audit. In 60 seconds."} phrase="In 60 seconds." />
+          </h2>
+          <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+            {audit?.body ||
+              "Enter your website or social handle. We check brand clarity, social presence, content, SEO, and automation readiness — then show quick wins you can act on this week."}
+          </p>
+
+          <div className="zf-audit__steps zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+            {steps.map((s) => (
+              <div key={s.n}>
+                <i className="zf-audit__coin" aria-hidden="true">
+                  {s.n}
+                </i>
+                <strong>{s.title}</strong>
+                <span>{s.desc}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="zf-actions zf-reveal" style={{ "--d": 4 } as CSSProperties}>
+            <a href={audit?.buttonLink || "/audit"} data-zf-page className="zf-btn">
+              {audit?.buttonLabel || "Run the audit"} <Arrow />
+            </a>
+            <span className="zf-audit__time">{audit?.pullLine || "About 60 seconds"}</span>
+          </div>
+
+          {privacy ? <p className="zf-audit__privacy zf-reveal" style={{ "--d": 5 } as CSSProperties}>{privacy}</p> : null}
+        </div>
+
+        <div className="zf-panel zf-sample zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+          <div className="zf-sample__head">
+            <p className="zf-panel__label">Sample audit</p>
+            <span>Five signals</span>
+          </div>
+          <div className="zf-sample__score">
+            <div
+              className="zf-sample__ring"
+              role="img"
+              aria-label={`Sample overall score ${overall} out of 100`}
+            >
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle className="zf-sample__ring-track" cx="60" cy="60" r="52" pathLength={100} />
+                <circle className="zf-sample__ring-fill" cx="60" cy="60" r="52" pathLength={100} style={{ "--p": overall } as CSSProperties} />
+              </svg>
+              <span className="zf-sample__ring-value">
+                {overall}
+                <em>/100</em>
+              </span>
+              <span className="zf-sample__ring-label">Overall</span>
+            </div>
+            <div className="zf-sample__rows">
+              {CATS.map((cat, i) => {
+                const value = scores[i] ?? 65;
+                return (
+                  <div className="zf-sample__row" key={cat}>
+                    <div className="zf-sample__meta">
+                      <span>{cat}</span>
+                      <span>{value}/100</span>
+                    </div>
+                    <span className="zf-sample__track" aria-hidden="true">
+                      <i style={{ "--w": `${value}%`, "--wd": `${0.55 + i * 0.16}s` } as CSSProperties} />
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <p className="zf-sample__note">Sample scores. Run the audit for your own numbers.</p>
+          <a href="/#contact" className="zf-link zf-sample__link">
+            Talk it through <Arrow />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ContactSlide({ contact }: { contact: PageDoc }) {
+  return (
+    <div className="zf-slide-body zf-contact">
+      <div className="zf-contact__left">
+        <div className="zf-contact__head">
+          <Eyebrow d={0}>{contact?.kicker || "Contact"}</Eyebrow>
+          <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
+            <Accented text={contact?.headline || "Tell us about the river ahead."} phrase="river ahead." />
+          </h2>
+          <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+            {contact?.body || "Share a few details and we reply within one business day with next steps and a start date."}
+          </p>
+        </div>
+
+        <aside className="zf-contact__aside zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+          <div className="zf-contact__direct">
+            <p className="zf-panel__label">Direct</p>
+            <a href={`mailto:${contact?.email || "hello@riverside.digital"}`} className="zf-contact__email">
+              {contact?.email || "hello@riverside.digital"}
+            </a>
+            <p>{contact?.note || "Remote-first, built worldwide."}</p>
+          </div>
+
+          <div className="zf-contact__next">
+            <p className="zf-panel__label">What happens next</p>
+            <ol>
+              <li>We reply within one business day.</li>
+              <li>A short call to map the current.</li>
+              <li>A clear plan and a start date within two weeks.</li>
+            </ol>
+          </div>
+
+          <a href="#home" className="zf-link zf-contact__back">
+            Back to start <span aria-hidden="true">↑</span>
+          </a>
+        </aside>
+      </div>
+
+      <div className="zf-panel zf-contact__form zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+        <ContactForm />
+      </div>
+    </div>
+  );
+}
