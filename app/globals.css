@@ -1709,6 +1709,29 @@ body.zf-menu-open { overflow: hidden; }
 .zf-menu__nav a:hover > i { opacity: 1; transform: none; }
 .zf-menu__foot { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; max-width: 620px; width: 100%; margin: 30px auto 0; }
 .zf-menu__foot .zf-btn { align-self: stretch; justify-content: space-between; }
+.zf-menu__more { position: relative; z-index: 1; max-width: 620px; width: 100%; margin: 26px auto 0; }
+.zf-menu__label {
+  margin: 0 0 8px;
+  font-family: var(--zf-body-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(246, 184, 99, .55);
+}
+.zf-menu__sub { display: flex; flex-wrap: wrap; gap: 2px 30px; }
+.zf-menu__sub a {
+  display: inline-flex;
+  gap: 8px;
+  padding: 9px 0;
+  font-family: var(--zf-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(246, 241, 231, .62);
+  text-decoration: none;
+  transition: color .25s ease;
+}
+.zf-menu__sub a:hover { color: var(--zf-white); }
 @keyframes zf-menu-in {
   from { opacity: 0; transform: translateY(-12px); }
   to { opacity: 1; transform: none; }
@@ -1733,7 +1756,7 @@ html.zf-deck-active.zf-ready .zf-header { opacity: 1; transition-delay: .55s; }
 }
 .zf-footer__inner {
   display: grid;
-  grid-template-columns: minmax(260px, 1.5fr) minmax(140px, .6fr) minmax(140px, .6fr);
+  grid-template-columns: minmax(240px, 1.5fr) minmax(120px, .75fr) minmax(120px, .75fr) minmax(120px, .75fr);
   gap: clamp(32px, 6vw, 90px);
   max-width: 1200px;
   margin: 0 auto;
@@ -3539,6 +3562,7 @@ html.zf-deck-active .zf-footer { display: none; }
   padding-top: 2px;
 }
 .zf-contact__back { margin-top: 4px; }
+.zf-contact__chip { margin-top: 4px; }
 .zf-contact__form { padding: clamp(18px, 2vw, 24px); }
 .zf-contact__form form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
 .zf-contact__form form > .grid { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
@@ -4360,7 +4384,7 @@ html.zf-deck-active .zf-footer { display: none; }
   .zf-statline__count { grid-column: 1 / -1; margin-top: 0; padding: 10px 0 0; border-top: 1px solid rgba(246, 241, 231, .1); }
   .zf-carousel__track { padding-bottom: 10px; }
 
-  .zf-footer__inner { grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
+  .zf-footer__inner { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
 }
 
 /* ==========================================================================

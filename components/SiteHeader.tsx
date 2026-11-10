@@ -6,26 +6,36 @@ import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 
 const NAV = [
-  { id: "home", label: "Home", href: "/#home" },
-  { id: "about", label: "About", href: "/#about" },
-  { id: "services", label: "Services", href: "/#services" },
-  { id: "audit", label: "AI Audit", href: "/#audit" },
-  { id: "contact", label: "Contact", href: "/#contact" },
+  { id: "home", label: "Home", href: "/" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "services", label: "Services", href: "/services" },
+  { id: "work", label: "Work", href: "/portfolio" },
+  { id: "audit", label: "AI Audit", href: "/audit" },
+  { id: "contact", label: "Contact", href: "/contact" },
 ];
 
-function pathToSlide(pathname: string) {
-  if (pathname === "/") return "home";
-  if (pathname.startsWith("/portfolio") || pathname.startsWith("/work")) return "work";
-  if (pathname.startsWith("/services")) return "services";
-  if (pathname.startsWith("/about")) return "about";
-  if (pathname.startsWith("/audit")) return "audit";
-  if (pathname.startsWith("/contact")) return "contact";
+const MORE = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/pages", label: "Site map" },
+];
+
+// Route-first nav: the bar is the site map on every page; the deck keeps
+// its own zf-dots for in-deck jumps, so active state needs pathname only.
+function activeFromPath(pathname: string) {
+  const p = pathname || "/";
+  if (p === "/") return "home";
+  if (p.startsWith("/portfolio")) return "work";
+  if (p.startsWith("/about")) return "about";
+  if (p.startsWith("/services")) return "services";
+  if (p.startsWith("/audit")) return "audit";
+  if (p.startsWith("/contact")) return "contact";
   return "";
 }
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [active, setActive] = useState(() => pathToSlide(pathname || "/"));
+  const [active, setActive] = useState(() => activeFromPath(pathname || "/"));
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -45,17 +55,7 @@ export function SiteHeader() {
   }, [active]);
 
   useEffect(() => {
-    const onSlide = (e: Event) => {
-      const id = (e as CustomEvent<{ id?: string }>).detail?.id;
-      if (id) setActive(id);
-    };
     const onScroll = () => setScrolled(window.scrollY > 10);
-    const onHash = () => {
-      if (window.location.pathname === "/") {
-        const id = window.location.hash.replace("#", "");
-        if (NAV.some((n) => n.id === id)) setActive(id);
-      }
-    };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -64,18 +64,11 @@ export function SiteHeader() {
       measure();
     };
 
-    onHash();
     onScroll();
-    window.addEventListener("zebrafant:slide", onSlide);
-    window.addEventListener("hashchange", onHash);
-    window.addEventListener("popstate", onHash);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("zebrafant:slide", onSlide);
-      window.removeEventListener("hashchange", onHash);
-      window.removeEventListener("popstate", onHash);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("keydown", onKey);
@@ -83,7 +76,7 @@ export function SiteHeader() {
   }, [measure]);
 
   useEffect(() => {
-    setActive(pathname === "/" ? (window.location.hash.replace("#", "") || "home") : pathToSlide(pathname || "/"));
+    setActive(activeFromPath(pathname || "/"));
     setOpen(false);
   }, [pathname]);
 
@@ -103,7 +96,7 @@ export function SiteHeader() {
   return (
     <header className={`zf-header site-chrome${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="zf-header__inner">
-        <a href="/#home" className="zf-brand" aria-label="Riverside Digital home">
+        <a href="/" className="zf-brand" aria-label="Riverside Digital home">
           <span className="zf-brand__mark">
             <Logo size={38} />
           </span>
@@ -125,6 +118,7 @@ export function SiteHeader() {
                 linkRefs.current[item.id] = el;
               }}
               href={item.href}
+              data-zf-page={item.id !== "home" ? true : undefined}
               className={`zf-nav__link${active === item.id ? " is-active" : ""}`}
               aria-current={active === item.id ? "page" : undefined}
             >
@@ -133,7 +127,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a href="/#contact" className={`zf-header__cta${active === "contact" ? " is-active" : ""}`}>
+        <a href="/contact" data-zf-page className={`zf-header__cta${active === "contact" ? " is-active" : ""}`}>
           <span>Start a project</span>
           <span className="zf-arrow" aria-hidden="true">→</span>
         </a>
@@ -157,6 +151,7 @@ export function SiteHeader() {
               <a
                 key={item.id}
                 href={item.href}
+                data-zf-page={item.id !== "home" ? true : undefined}
                 className={active === item.id ? "is-active" : ""}
                 onClick={() => setOpen(false)}
               >
@@ -166,8 +161,18 @@ export function SiteHeader() {
               </a>
             ))}
           </nav>
+          <div className="zf-menu__more">
+            <p className="zf-menu__label">More</p>
+            <nav className="zf-menu__sub" aria-label="Mobile secondary">
+              {MORE.map((item) => (
+                <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
           <div className="zf-menu__foot">
-            <a href="/#contact" className="zf-btn" onClick={() => setOpen(false)}>
+            <a href="/contact" data-zf-page className="zf-btn" onClick={() => setOpen(false)}>
               Start a project <span className="zf-arrow" aria-hidden="true">→</span>
             </a>
           </div>

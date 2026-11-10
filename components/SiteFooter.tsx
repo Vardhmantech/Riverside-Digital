@@ -16,7 +16,7 @@ export function SiteFooter({
       <div className="zf-footer__stripe" aria-hidden="true" />
       <div className="zf-footer__inner">
         <div className="zf-footer__brand">
-          <a href="/#home" className="zf-brand" aria-label="Riverside Digital home">
+          <a href="/" className="zf-brand" aria-label="Riverside Digital home">
             <Logo size={38} />
             <span className="zf-brand__name">Riverside Digital</span>
           </a>
@@ -30,12 +30,19 @@ export function SiteFooter({
 
         <div className="zf-footer__col">
           <h2>Visit</h2>
-          <a href="/#home">Home</a>
-          <a href="/#services">Services</a>
-          <a href="/portfolio">Work</a>
-          <a href="/#about">About</a>
-          <a href="/#audit">AI Audit</a>
-          <a href="/#contact">Contact</a>
+          <a href="/">Home</a>
+          <a href="/about" data-zf-page>About</a>
+          <a href="/services" data-zf-page>Services</a>
+          <a href="/portfolio" data-zf-page>Work</a>
+          <a href="/audit" data-zf-page>AI Audit</a>
+          <a href="/contact" data-zf-page>Contact</a>
+        </div>
+
+        <div className="zf-footer__col">
+          <h2>More</h2>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/pages">Site map</a>
         </div>
 
         <div className="zf-footer__col">
@@ -45,8 +52,6 @@ export function SiteFooter({
               {s.label}
             </a>
           ))}
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
         </div>
       </div>
 

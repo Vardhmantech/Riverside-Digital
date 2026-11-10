@@ -443,6 +443,9 @@ export function ContactSlide({ contact }: { contact: PageDoc }) {
             </ol>
           </div>
 
+          <a href="/contact" data-zf-page className="zf-link zf-contact__chip">
+            How an engagement runs — read the full page <span aria-hidden="true">→</span>
+          </a>
           <a href="#home" className="zf-link zf-contact__back">
             Back to start <span aria-hidden="true">↑</span>
           </a>
