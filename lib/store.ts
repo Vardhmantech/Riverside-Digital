@@ -1,8 +1,5 @@
-import fs from "node:fs/promises";
-import path from "node:path";
-import { seedAll } from "./seed";
-
-const DATA_DIR = path.join(process.cwd(), "data");
+import { getPool } from "./db";
+import { SQL_TABLES, SQL_COLS, type ColType } from "./sql-schema";
 
 export type CollectionName =
   | "admins"
@@ -17,72 +14,120 @@ export type CollectionName =
   | "media"
   | "settings";
 
-async function ensureDir() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+function parseJson(v: any) {
+  if (v == null) return undefined;
+  if (typeof v !== "string") return v;
+  try { return JSON.parse(v); } catch { return undefined; }
 }
 
-function fileFor(name: CollectionName) {
-  return path.join(DATA_DIR, `${name}.json`);
-}
-
-/** Read a collection; seeds from lib/seed.ts on first run. Always returns an array except settings. */
-export async function readCollection<T = any>(name: CollectionName): Promise<T[]> {
-  await ensureDir();
-  const file = fileFor(name);
-  try {
-    const raw = await fs.readFile(file, "utf8");
-    const parsed = JSON.parse(raw);
-    if (name === "settings") {
-      // settings stored as single object wrapped in array for uniformity
-      return Array.isArray(parsed) ? (parsed as T[]) : ([parsed] as unknown as T[]);
-    }
-    return (Array.isArray(parsed) ? parsed : []) as T[];
-  } catch {
-    const seeded = await seedAll();
-    const data: any = (seeded as any)[name] ?? [];
-    const toWrite = name === "settings" ? data : data;
-    await fs.writeFile(file, JSON.stringify(toWrite, null, 2), "utf8");
-    return (Array.isArray(toWrite) ? toWrite : [toWrite]) as T[];
-  }
-}
-
-export async function writeCollection(name: CollectionName, rows: any[]): Promise<void> {
-  await ensureDir();
-  const payload = name === "settings" ? rows[0] ?? {} : rows;
-  await fs.writeFile(fileFor(name), JSON.stringify(payload, null, 2), "utf8");
-}
-
-export async function readSettings<T = any>(): Promise<T> {
-  const rows = await readCollection<any>("settings");
-  if (Array.isArray(rows) && rows.length > 0 && rows[0] && typeof rows[0] === "object" && !Array.isArray(rows[0])) {
-    // file may store object directly — handle both shapes
-    return rows[0] as T;
-  }
-  // If file stored a bare object, readCollection wrapped it; unwrap once more if needed
-  return (rows as unknown as T) ?? ({} as T);
-}
-
-// Direct settings read that tolerates bare-object files
-export async function getSettingsDoc(): Promise<any> {
-  await ensureDir();
-  const file = fileFor("settings");
-  try {
-    const raw = await fs.readFile(file, "utf8");
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed[0] ?? {};
-    return parsed ?? {};
-  } catch {
-    const seeded = await seedAll();
-    const doc = (seeded as any).settings ?? {};
-    await fs.writeFile(file, JSON.stringify(doc, null, 2), "utf8");
+/** DB row -> plain doc (extra fields first, typed columns win). */
+function rowToDoc(table: string, r: any) {
+  if (table === "settings") {
+    const doc = r?.data == null ? {} : (parseJson(r.data) ?? {});
     return doc;
   }
+  const cols = SQL_COLS[table as CollectionName] ?? {};
+  const doc: any = {};
+  const extra = parseJson(r.extra);
+  if (extra && typeof extra === "object") Object.assign(doc, extra);
+  for (const k of Object.keys(cols)) {
+    const type: ColType = cols[k];
+    let v = r[k];
+    if (type === "b") v = v == null ? undefined : Number(v) !== 0;
+    else if (type === "n") v = v == null ? undefined : Number(v);
+    else if (type === "j") v = parseJson(v);
+    else v = v == null ? undefined : String(v);
+    doc[k] = v;
+  }
+  return { id: r.id, ...doc };
+}
+
+/** Plain doc -> DB row (typed columns + extra bucket for the rest). */
+function docToRow(table: string, doc: any) {
+  if (table === "settings") return { data: JSON.stringify(doc ?? {}) };
+  const cols = SQL_COLS[table as CollectionName] ?? {};
+  const row: any = { id: doc.id };
+  const extra: any = {};
+  for (const [k, v] of Object.entries(doc)) {
+    if (k === "id") continue;
+    const type: ColType | undefined = cols[k];
+    if (!type) { extra[k] = v; continue; }
+    if (type === "b") row[k] = v == null ? null : v === true || v === 1 ? 1 : 0;
+    else if (type === "n") row[k] = v == null || Number.isNaN(Number(v)) ? null : Number(v);
+    else if (type === "j") row[k] = v == null ? null : JSON.stringify(v);
+    else row[k] = v == null ? null : String(v);
+  }
+  row.extra = Object.keys(extra).length ? JSON.stringify(extra) : null;
+  return row;
+}
+
+const insertCache = new Map<string, string>();
+function insertSql(name: CollectionName): string {
+  let sql = insertCache.get(name);
+  if (!sql) {
+    // canonical column list — every row always carries the same arity,
+    // regardless of missing optional fields
+    const cols = ["id", ...Object.keys(SQL_COLS[name]), "extra"];
+    sql = `INSERT INTO \`${SQL_TABLES[name]}\` (${cols.map((c) => `\`${c}\``).join(", ")}) VALUES (${cols.map(() => "?").join(", ")})`;
+    insertCache.set(name, sql);
+  }
+  return sql;
+}
+
+function tableName(name: CollectionName): string {
+  const table = SQL_TABLES[name];
+  if (!table) throw new Error(`Unknown collection: ${name}`);
+  return table;
+}
+
+/** Read a collection from MySQL. Always returns an array (settings -> [doc]). */
+export async function readCollection<T = any>(name: CollectionName): Promise<T[]> {
+  const table = tableName(name);
+  const [rows] = await getPool().query(`SELECT * FROM \`${table}\``);
+  return (rows as any[]).map((r) => rowToDoc(table, r)) as T[];
+}
+
+/** Replace a whole collection in one transaction. */
+export async function writeCollection(name: CollectionName, rows: any[]): Promise<void> {
+  const table = tableName(name);
+  if (table === "settings") { await saveSettingsDoc(rows[0] ?? {}); return; }
+  const pool = getPool();
+  const conn = await pool.getConnection();
+  try {
+    await conn.beginTransaction();
+    await conn.query(`DELETE FROM \`${table}\``);
+    for (const row of rows) {
+      const r = docToRow(table, row);
+      const params = ["id", ...Object.keys(SQL_COLS[name]), "extra"].map((k) => r[k] ?? null);
+      await conn.execute(insertSql(name), params);
+    }
+    await conn.commit();
+  } catch (e) {
+    await conn.rollback();
+    throw e;
+  } finally {
+    conn.release();
+  }
+}
+
+// Settings is a singleton document in the settings table.
+export async function readSettings<T = any>(): Promise<T> {
+  const rows = await readCollection<any>("settings");
+  return (rows[0] ?? {}) as T;
+}
+
+export async function getSettingsDoc(): Promise<any> {
+  return readSettings();
 }
 
 export async function saveSettingsDoc(doc: any): Promise<any> {
-  await ensureDir();
   const next = { ...doc, updatedAt: new Date().toISOString() };
-  await fs.writeFile(fileFor("settings"), JSON.stringify(next, null, 2), "utf8");
+  const [exists] = await getPool().query("SELECT id FROM `settings` WHERE id = 1");
+  if ((exists as any[]).length) {
+    await getPool().execute("UPDATE `settings` SET `data` = ? WHERE id = 1", [JSON.stringify(next)]);
+  } else {
+    await getPool().execute("INSERT INTO `settings` (id, `data`) VALUES (1, ?)", [JSON.stringify(next)]);
+  }
   return next;
 }
 
