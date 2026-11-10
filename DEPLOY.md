@@ -28,7 +28,10 @@ npm run build
 ```
 
 Then Node.js panel → **Restart**. First boot creates `data/*.json` (CMS defaults
-+ admin user). Log in at `/admin`, change the password immediately.
++ admin user). Log in at `/admin` with `SEED_ADMIN_EMAIL` + `SEED_ADMIN_PASSWORD`,
+then change the password right away: **Settings → Change your password** (applies
+immediately). It stores a bcrypt hash in `data/admins.json` — the seed env vars
+only matter while that file is absent.
 
 ## Redeploy (after changing code or content in the repo)
 
