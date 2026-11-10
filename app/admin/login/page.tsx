@@ -1,6 +1,7 @@
 "use client";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Logo } from "@/components/Logo";
 
 function LoginInner() {
   const router = useRouter();
@@ -46,37 +47,39 @@ function LoginInner() {
   }
 
   return (
-    <div className="admin-shell" style={{ gridTemplateColumns: "1fr" }}>
-      <div className="admin-main" style={{ margin: "0 auto", width: "100%", maxWidth: 480 }}>
-        <div className="admin-card login-card">
-          <h1 style={{ fontFamily: "var(--font-display)", margin: "0 0 6px" }}>Admin login</h1>
-          <p style={{ color: "var(--muted)", margin: "0 0 18px" }}>Same domain, protected area. Sessions expire after 12 hours of inactivity.</p>
-          {msg && <p role="alert" style={{ fontWeight: 600 }}>{msg}</p>}
-          <form onSubmit={submit}>
-            <div className="field">
-              <label htmlFor="li-email">Email</label>
-              <input id="li-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
-            </div>
-            <div className="field">
-              <label htmlFor="li-pass">Password</label>
-              <input id="li-pass" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
-            </div>
-            <button className="btn primary" disabled={busy} style={{ width: "100%" }}>
-              {busy ? "Signing in…" : "Sign in"}
-            </button>
-          </form>
-          <div className="row mt">
-            <a className="btn ghost small" href="/api/auth/google">Continue with Google</a>
-            <button className="btn ghost small" onClick={() => setForgot((v) => !v)}>Forgot password</button>
-          </div>
-          {forgot && (
-            <div className="mt">
-              <p style={{ fontSize: 14 }}>Enter your admin email above, then press send link.</p>
-              <button className="btn ghost small" onClick={sendReset}>Send reset link</button>
-            </div>
-          )}
-          <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 16 }}>Google sign-in works only for emails in Settings → Admin email list.</p>
+    <div className="login-wrap">
+      <div className="admin-card login-card">
+        <div className="login-brand">
+          <Logo size={34} />
+          <strong>Riverside Digital</strong>
         </div>
+        <h1 style={{ fontFamily: "var(--font-display)", margin: "0 0 6px" }}>Admin login</h1>
+        <p style={{ color: "var(--muted)", margin: "0 0 18px" }}>Same domain, protected area. Sessions expire after 12 hours of inactivity.</p>
+        {msg && <p role="alert" style={{ fontWeight: 600 }}>{msg}</p>}
+        <form onSubmit={submit}>
+          <div className="field">
+            <label htmlFor="li-email">Email</label>
+            <input id="li-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
+          </div>
+          <div className="field">
+            <label htmlFor="li-pass">Password</label>
+            <input id="li-pass" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
+          </div>
+          <button className="btn primary" disabled={busy} style={{ width: "100%" }}>
+            {busy ? "Signing in…" : "Sign in"}
+          </button>
+        </form>
+        <div className="row mt">
+          <a className="btn ghost small" href="/api/auth/google">Continue with Google</a>
+          <button className="btn ghost small" onClick={() => setForgot((v) => !v)}>Forgot password</button>
+        </div>
+        {forgot && (
+          <div className="mt">
+            <p style={{ fontSize: 14 }}>Enter your admin email above, then press send link.</p>
+            <button className="btn ghost small" onClick={sendReset}>Send reset link</button>
+          </div>
+        )}
+        <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 16 }}>Google sign-in works only for emails in Settings → Admin email list.</p>
       </div>
     </div>
   );
