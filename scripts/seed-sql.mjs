@@ -1,7 +1,9 @@
 /**
  * One-time setup: create all tables in MySQL and seed them from data/*.json.
- * Run:  node scripts/seed-sql.mjs      (reads MYSQL_* envs, or .env)
- * Keep column names in step with lib/sql-schema.ts (single source: SQL_COLS).
+ * Run:  node scripts/seed-sql.mjs          (seed; only INSERTs missing rows)
+ *       node scripts/seed-sql.mjs --force  (reconcile: data/*.json overwrites rows)
+ * Reads MYSQL_* envs, or .env.
+ * Column names kept in step with lib/sql-schema.ts (single source: SQL_COLS).
  * After this, the app only ever reads/writes MySQL — data/*.json stays as a
  * local backup and is no longer used at runtime.
  */
@@ -93,6 +95,10 @@ const pool = mysql.createPool({
   charset: "utf8mb4", connectTimeout: 10000, connectionLimit: 4,
 });
 
+// --force: overwrite DB rows with the data/*.json values (reconcile server
+// edits — e.g. content changed directly on the server — into the database).
+const FORCE = process.argv.includes("--force");
+
 const DATA_DIR = path.resolve(process.cwd(), "data");
 const RUN = ["admins", "page_content", "services", "portfolio", "clients", "stats", "testimonials", "leads", "audits", "media"];
 
@@ -112,18 +118,36 @@ try {
       const keys = ["id", ...cols.map(([c]) => c)];
       const vals = [row.id, ...cols.map(([, v]) => v), Object.keys(seedExtra).length ? JSON.stringify(seedExtra) : null];
       const colSql = keys.map((c) => `\`${c}\``).join(", ");
-      await pool.query(`INSERT IGNORE INTO \`${name}\` (${colSql}) VALUES (${keys.map(() => "?").join(", ")})`, vals);
+      let sql;
+      if (FORCE) {
+        // only typed columns + extra are known in SQL; unmatched JSON-only
+        // fields live inside extra either way
+        const tail = cols.map(([c]) => [`\`${c}\``, `VALUES(\`${c}\`)`]);
+        sql = `INSERT INTO \`${name}\` (${colSql}) VALUES (${keys.map(() => "?").join(", ")})
+ON DUPLICATE KEY UPDATE ${[...tail, ["extra", "VALUES(`extra`)"]].map(([c, v]) => `${c}=${v}`).join(", ")}`;
+      } else {
+        sql = `INSERT IGNORE INTO \`${name}\` (${colSql}) VALUES (${keys.map(() => "?").join(", ")})`;
+      }
+      await pool.query(sql, vals);
       inserted++;
     }
-    console.log(`${name}: ${inserted} rows seeded`);
+    console.log(`${name}: ${inserted} rows ${FORCE ? "upserted" : "seeded"}`);
   }
   // settings singleton
   let settings = {};
   try { settings = JSON.parse(await fs.readFile(path.join(DATA_DIR, "settings.json"), "utf8")); } catch {}
-  await pool.query(
-    "INSERT IGNORE INTO settings (id, `data`) VALUES (1, ?)",
-    [JSON.stringify(Array.isArray(settings) ? settings[0] ?? {} : settings)]
-  );
+  if (FORCE) {
+    await pool.query(
+      `INSERT INTO settings (id, \`data\`) VALUES (1, ?)
+ON DUPLICATE KEY UPDATE \`data\` = VALUES(\`data\`)`,
+      [JSON.stringify(Array.isArray(settings) ? settings[0] ?? {} : settings)]
+    );
+  } else {
+    await pool.query(
+      "INSERT IGNORE INTO settings (id, `data`) VALUES (1, ?)",
+      [JSON.stringify(Array.isArray(settings) ? settings[0] ?? {} : settings)]
+    );
+  }
   console.log("settings: 1 row seeded");
 
   const [counts] = await pool.query(`

@@ -50,9 +50,18 @@ allow the connecting IP. Add BOTH:
 - your own office/home IP when running `npm run build` or the seed script locally.
 
 If both the app and the database run on the same Hostinger server, still add the
-server IP — remote MySQL applies the list to network connections. Re-run
-`node scripts/seed-sql.mjs` any time DB and `data/` diverge; it only inserts
-rows that don't exist yet (INSERT IGNORE), never overwrites.
+server IP — remote MySQL applies the list to network connections.
+
+**Reconcile the server's data into the DB during the first MySQL deploy:**
+`data/*.json` on the server may hold edits that never reached Git (e.g. rich
+copy made live in the admin). After `git pull`, run:
+
+```bash
+node scripts/seed-sql.mjs --force   # data/*.json overwrites matching DB rows
+```
+
+Without `--force` the script only inserts rows that do not exist yet
+(INSERT IGNORE), never overwriting.
 
 Then Node.js panel → **Restart**. Log in at `/admin` with the seed admin
 (`SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD`) **only on a fresh database** — after
