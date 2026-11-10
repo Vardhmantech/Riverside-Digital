@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 function findHeroImage() {
-  const names = ["hero-desert.webp", "hero-desert.jpg", "hero-desert.jpeg", "hero-desert.png", "bg-desert.webp", "bg-desert.jpg", "h1.png"];
+  const names = ["hero-desert.webp", "hero-desert.jpg", "hero-desert.jpeg", "hero-desert.png", "bg-desert.webp", "bg-desert.jpg", "h1.webp"];
   for (const name of names) {
     try {
       if (fs.existsSync(path.join(process.cwd(), "public", name))) return `/${name}`;
@@ -63,7 +63,7 @@ export default async function Home() {
       phase: "sunset",
       mascotX: 30,
       mascotScale: 0.36,
-      image: "/h2.png",
+      image: "/h2.webp",
       content: (
         <AboutSlide story={story} principles={content.page("about", "principles")} />
       ),
@@ -75,7 +75,7 @@ export default async function Home() {
       phase: "dusk",
       mascotX: 48,
       mascotScale: 0.36,
-      image: "/h3.png",
+      image: "/h3.webp",
       content: (
         <ServicesSlide
           intro={{ ...services, linkLabel: practices?.linkLabel, linkHref: practices?.linkHref }}
@@ -90,7 +90,7 @@ export default async function Home() {
       phase: "night",
       mascotX: 68,
       mascotScale: 0.36,
-      image: "/h4.png",
+      image: "/h4.webp",
       content: (
         <AuditSlide
           audit={{ ...audit, buttonLabel: audit?.buttonLabel || "Run the audit", buttonLink: audit?.buttonLink || "/audit" }}
@@ -105,7 +105,7 @@ export default async function Home() {
       phase: "oasis-night",
       mascotX: 86,
       mascotScale: 0.36,
-      image: "/h5.png",
+      image: "/h5.webp",
       content: <ContactSlide contact={{ ...begin, ...contact }} />,
     },
   ];

@@ -2003,7 +2003,7 @@ html.zf-deck-active .zf-footer { display: none; }
   from { opacity: 1; }
   to { opacity: 0; }
 }
-.zf-scene.has-photo .zf-footprints { opacity: 0; }
+.zf-scene.has-photo .zf-footprints { display: none; }
 .zf-scene.has-photo .zf-scene__scrim--base {
   background:
     linear-gradient(90deg, rgba(6, 10, 16, .56) 0%, rgba(6, 10, 16, .34) 34%, rgba(6, 10, 16, .06) 62%, transparent 82%),
@@ -2029,6 +2029,8 @@ html.zf-deck-active .zf-footer { display: none; }
     linear-gradient(90deg, rgba(6, 10, 16, .54) 0%, rgba(6, 10, 16, .32) 34%, rgba(6, 10, 16, .1) 56%, rgba(6, 10, 16, .26) 78%, rgba(6, 10, 16, .44) 100%),
     linear-gradient(180deg, rgba(6, 10, 16, .42) 0%, rgba(6, 10, 16, .05) 24%, transparent 46%, transparent 64%, rgba(4, 7, 11, .64) 100%);
 }
+/* display:none, not opacity:0 — on photo slides these layers are already
+   invisible, and hidden-but-animating nodes still tick on the compositor. */
 .zf-scene.has-photo .zf-scene__sky,
 .zf-scene.has-photo .zf-scene__stars,
 .zf-scene.has-photo .zf-scene__celestial,
@@ -2038,7 +2040,14 @@ html.zf-deck-active .zf-footer { display: none; }
 .zf-scene.has-photo .zf-scene__horizon-glow,
 .zf-scene.has-photo .zf-scene__foreground,
 .zf-scene.has-photo .zf-scene__motes,
-.zf-scene.has-photo .zf-scene__fireflies { opacity: 0; }
+.zf-scene.has-photo .zf-scene__fireflies { display: none; }
+
+/* Baked deck photos (Scene `baked`): the phase tint is multiplied into the
+   image itself — pixel-identical, since tint blends only over the photo —
+   and the grain layer's soft-light effect is under 2/255 per channel.
+   Same result on screen, two full-screen blend layers gone. */
+.zf-scene.is-baked .zf-scene__tint,
+.zf-scene.is-baked .zf-scene__grain { display: none; }
 .zf-scene__sky {
   position: absolute;
   inset: 0;

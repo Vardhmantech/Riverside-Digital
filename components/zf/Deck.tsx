@@ -293,13 +293,24 @@ export function ZebrafantDeck({
   }, [current]);
 
   // Warm the slide backdrops so switching slides does not flash an empty scene.
+  // Close neighbours load eagerly; remaining slides wait until the page has
+  // settled so the first paint is not queued behind ten megabytes of photos.
   useEffect(() => {
-    slides.forEach((slide) => {
-      if (!slide.image) return;
+    const warm = (src?: string) => {
+      if (!src) return;
       const img = new window.Image();
       img.decoding = "async";
-      img.src = slide.image;
+      img.src = src;
+    };
+    const from = currentRef.current;
+    const later: string[] = [];
+    slides.forEach((slide, i) => {
+      if (!slide.image) return;
+      if (Math.abs(i - from) <= 1) warm(slide.image);
+      else later.push(slide.image);
     });
+    const idle = window.setTimeout(() => later.forEach(warm), 900);
+    return () => window.clearTimeout(idle);
   }, [slides]);
 
   // Inputs.
@@ -465,6 +476,7 @@ export function ZebrafantDeck({
         reversing={reversing}
         walkDuration={walkDuration}
         heroImage={activeSlide.image}
+        baked
         priority
         still={reduced}
       />

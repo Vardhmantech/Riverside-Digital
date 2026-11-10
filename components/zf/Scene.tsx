@@ -14,6 +14,8 @@ type SceneProps = {
   reversing?: boolean;
   walkDuration?: number;
   heroImage?: string;
+  /** Photos ship with the phase tint multiplied in; scene skips its tint/grain layers. */
+  baked?: boolean;
   priority?: boolean;
   className?: string;
   still?: boolean;
@@ -94,6 +96,7 @@ export function Scene({
   reversing = false,
   walkDuration = 1300,
   heroImage,
+  baked = false,
   priority = false,
   className = "",
   still = false,
@@ -120,7 +123,7 @@ export function Scene({
 
   return (
     <div
-      className={`zf-scene${heroImage ? " has-photo" : ""}${walking ? " is-walking" : ""}${reversing ? " is-reversing" : ""}${still ? " is-still" : ""}${sky ? " is-sky" : ""} ${className}`}
+      className={`zf-scene${heroImage ? " has-photo" : ""}${baked ? " is-baked" : ""}${walking ? " is-walking" : ""}${reversing ? " is-reversing" : ""}${still ? " is-still" : ""}${sky ? " is-sky" : ""} ${className}`}
       data-phase={phase}
       style={style}
       aria-hidden="true"
