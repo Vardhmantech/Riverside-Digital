@@ -19,10 +19,8 @@ export default async function ContactPage() {
             {intro?.headline || "Tell us about the river ahead."}
           </h1>
           <p className="lead">
-            Share a few details and we reply within one business day with next
-            steps and — if it is a fit — a start date. No forms that ask for your
-            life story: five fields, one message, straight to the people who do
-            the work.
+            Four fields about you, two picks about the work, one message — we
+            reply with a plan, not a pitch.
           </p>
           <div className="grid g2 mt" style={{ alignItems: "start" }}>
             <div className="card zf-form--cols">

@@ -77,8 +77,7 @@ export default async function PortfolioPage() {
             <p className="kicker">03 · Trusted by</p>
             <h2 className="section-title" id="trusted-h">Quiet, long partnerships.</h2>
             <p className="lead">
-              The names below round out the case studies above — every client
-              with a live story is written up in full, challenge to results.
+              Six engagements. Four industries. Two years median tenure.
             </p>
             <div className="logo-wall mt">
               {content.clients.map((c: any) => (

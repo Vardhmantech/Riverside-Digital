@@ -20,11 +20,15 @@ const MORE = [
   { href: "/pages", label: "Site map" },
 ];
 
-// Route-first nav: the bar is the site map on every page; the deck keeps
-// its own zf-dots for in-deck jumps, so active state needs pathname only.
-function activeFromPath(pathname: string) {
+// Route-first nav: the bar is the site map on every page; on the deck the
+// active pill follows the slide hash so the two navigators agree.
+function activeFromLocation(pathname: string, hash: string) {
   const p = pathname || "/";
-  if (p === "/") return "home";
+  if (p === "/") {
+    const h = (hash || "").replace(/^#/, "");
+    if (h === "about" || h === "services" || h === "audit" || h === "contact") return h;
+    return "home";
+  }
   if (p.startsWith("/portfolio")) return "work";
   if (p.startsWith("/about")) return "about";
   if (p.startsWith("/services")) return "services";
@@ -35,7 +39,7 @@ function activeFromPath(pathname: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [active, setActive] = useState(() => activeFromPath(pathname || "/"));
+  const [active, setActive] = useState(() => activeFromLocation(pathname || "/", ""));
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -76,8 +80,11 @@ export function SiteHeader() {
   }, [measure]);
 
   useEffect(() => {
-    setActive(activeFromPath(pathname || "/"));
+    const sync = () => setActive(activeFromLocation(pathname || "/", window.location.hash));
+    sync();
     setOpen(false);
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, [pathname]);
 
   useLayoutEffect(() => {

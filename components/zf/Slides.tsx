@@ -193,15 +193,6 @@ export function AboutSlide({ story, principles }: { story: PageDoc; principles?:
         </div>
       )}
 
-      <a href="#services" className="zf-about__scroll" aria-label="Scroll to services">
-        <span className="zf-about__scroll-label">Scroll</span>
-        <span className="zf-about__scroll-track" aria-hidden="true">
-          <i />
-        </span>
-        <span className="zf-about__scroll-arrow" aria-hidden="true">
-          ↓
-        </span>
-      </a>
     </div>
   );
 }

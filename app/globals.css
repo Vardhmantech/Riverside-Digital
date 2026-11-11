@@ -539,14 +539,6 @@ details.faq > *:not(summary) { animation: fadein var(--t-base) var(--ease); }
   overflow: clip;
   isolation: isolate;
 }
-.luxe-hero::before {
-  content: "";
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(720px 460px at 30% 20%, #000 30%, transparent 75%);
-}
 .luxe-hero::after {
   content: "";
   position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
@@ -833,7 +825,6 @@ html.lenis, html.lenis body { height: auto; }
 .audit-steps span { color: #BFD6EC; font-size: 14px; }
 /* Proof glow-up */
 .metric-card { position: relative; overflow: clip; }
-.metric-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--river), var(--foam), var(--spark)); }
 /* (retired: home proof logo-marquee — replaced by the Our-clients brand wall) */
 .proof-note { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; font-family: var(--font-display); color: var(--current); background: var(--mist); border-radius: 999px; padding: 6px 14px; }
 /* Begin glow-up */
@@ -885,8 +876,6 @@ html.lenis, html.lenis body { height: auto; }
   margin: 18px 0 0; max-width: 14ch; color: #fff;
   font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; text-wrap: balance;
   font-size: clamp(40px, 7vw, 76px); line-height: 1.02;
-  background: linear-gradient(180deg, #FFFFFF 30%, #BFE6FF 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 18px rgba(3,12,28,.55));
 }
 .lamp-sub { color: #D3E6F7; font-size: 19px; max-width: 52ch; margin: 20px 0 0; text-shadow: 0 1px 12px rgba(3,12,28,.6); }
@@ -1020,7 +1009,7 @@ html.lenis, html.lenis body { height: auto; }
 .book-stat-cell { border-top: 2px solid var(--line); padding-top: 10px; }
 .book-stat-cell .book-stat-value { display: block; font-size: clamp(24px, 2.2vw, 32px); }
 .book-stat-cell .book-stat-label { display: block; margin-top: 4px; line-height: 1.45; }
-.book-quote { margin: 8px 0 0; border-left: 3px solid var(--river); padding-left: 14px; }
+.book-quote { margin: 8px 0 0; padding-left: 14px; }
 .book-quote .stars { display: block; margin-bottom: 6px; }
 .book-quote blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(15px, 1.35vw, 19px); font-weight: 600; line-height: 1.4; }
 .book-quote figcaption { margin-top: 7px; font-size: 11.5px; color: var(--muted); }
@@ -3563,7 +3552,7 @@ html.zf-deck-active .zf-footer { display: none; }
   font-family: var(--zf-body-font);
   font-size: 12px;
   line-height: 1.6;
-  color: rgba(246, 241, 231, .62);
+  color: rgba(246, 241, 231, .8);
   text-shadow: 0 1px 10px rgba(4, 8, 14, .85), 0 0 26px rgba(4, 8, 14, .7);
 }
 .zf-sample { width: 100%; max-width: 470px; justify-self: end; }
@@ -3681,7 +3670,7 @@ html.zf-deck-active .zf-footer { display: none; }
   font-size: 12px;
   letter-spacing: .02em;
   line-height: 1.5;
-  color: rgba(246, 241, 231, .34);
+  color: rgba(246, 241, 231, .6);
 }
 .zf-sample__link { margin-top: 16px; }
 
@@ -3812,6 +3801,13 @@ html.zf-deck-active .zf-footer { display: none; }
   background: rgba(255, 255, 255, .08);
   box-shadow: 0 0 0 3px rgba(246, 184, 99, .12);
 }
+/* The .field base rule sets outline:none at (0,2,1) — beat it for keyboard focus. */
+:is(.zf-slide, .zf-page) .field input:focus-visible,
+:is(.zf-slide, .zf-page) .field textarea:focus-visible,
+:is(.zf-slide, .zf-page) .field select:focus-visible {
+  outline: 2px solid var(--zf-amber);
+  outline-offset: 2px;
+}
 :is(.zf-slide, .zf-page) .field select { appearance: none; padding-right: 30px; background-image: linear-gradient(45deg, transparent 50%, rgba(246, 241, 231, .55) 50%), linear-gradient(135deg, rgba(246, 241, 231, .55) 50%, transparent 50%); background-position: calc(100% - 15px) 17px, calc(100% - 10px) 17px; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
 :is(.zf-slide, .zf-page) .field select option { background: #171b20; color: var(--zf-cream); }
 :is(.zf-slide, .zf-page) .field textarea { min-height: 66px; resize: vertical; }
@@ -3820,7 +3816,7 @@ html.zf-deck-active .zf-footer { display: none; }
   font-family: var(--zf-body-font);
   font-size: 12px;
   line-height: 1.4;
-  color: rgba(246, 241, 231, .32);
+  color: rgba(246, 241, 231, .6);
 }
 :is(.zf-slide, .zf-page) .field .error {
   margin: 4px 0 0;
@@ -4434,7 +4430,6 @@ html.zf-deck-active .zf-footer { display: none; }
   margin: 18px 0 0;
   padding: clamp(24px, 3vw, 34px);
   border: 1px solid rgba(246, 241, 231, .14);
-  border-left: 2px solid var(--zf-amber);
   border-radius: 18px;
   background: rgba(8, 12, 19, .45);
   backdrop-filter: blur(12px);
@@ -4462,10 +4457,10 @@ html.zf-deck-active .zf-footer { display: none; }
   margin: 14px 0 0;
   max-width: 58ch;
   font-family: var(--zf-body-font);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 300;
   line-height: 1.65;
-  color: rgba(246, 241, 231, .36);
+  color: rgba(246, 241, 231, .68);
 }
 .zf-page .zf-contact-begin { padding: clamp(26px, 4vw, 46px); }
 .zf-page .zf-contact-begin .section-title { max-width: 20ch; margin-bottom: 10px; }
@@ -4630,8 +4625,16 @@ html.zf-deck-active .zf-footer { display: none; }
   #home .zf-home { display: block; }
   #home .zf-home__copy { max-width: none; }
   #home .zf-display--hero { font-size: clamp(2.3rem, 8.4vw, 3.75rem); }
-  .zf-dots { display: none; }
-  .zf-rail { padding-bottom: 14px; background: linear-gradient(0deg, rgba(5, 8, 12, .82), rgba(5, 8, 12, 0)); padding-top: 34px; }
+  .zf-dots { right: 8px; }
+  .zf-dots button { width: 32px; height: 22px; }
+  .zf-rail {
+    padding-bottom: 14px;
+    padding-top: 48px;
+    background: linear-gradient(0deg, rgba(5, 8, 12, .92) 0%, rgba(5, 8, 12, .78) 32%, rgba(5, 8, 12, .42) 64%, rgba(5, 8, 12, 0) 100%);
+  }
+  /* Deck-only mascot boost: 0.36 × 1.7 ≈ 0.6 so the mascot stays visible on
+     phones; standalone pages keep their own scale. */
+  .zf-deck .zf-scene__mascot { transform: translateX(-50%) scale(calc(var(--zf-mascot-scale, 1) * 1.7)); }
   .zf-rail__tags { font-size: 8.5px; letter-spacing: .16em; }
   .zf-rail__progress { width: 56px; }
 

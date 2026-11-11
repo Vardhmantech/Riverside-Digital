@@ -17,22 +17,9 @@ const site: [string, string][] = [
   ["/pages", "This page — index of every route"],
 ];
 
-const admin: [string, string][] = [
-  ["/admin", "Admin dashboard"],
-  ["/admin/login", "Admin login"],
-  ["/admin/pages", "Edit page content — headlines, body copy, CTAs"],
-  ["/admin/services", "Manage services"],
-  ["/admin/portfolio", "Manage portfolio projects"],
-  ["/admin/clients", "Manage client logos"],
-  ["/admin/leads", "View contact leads"],
-  ["/admin/audit", "View audit submissions"],
-  ["/admin/media", "Media library"],
-  ["/admin/settings", "Site settings"],
-];
-
 export default async function PageIndex() {
   const content = await getPublicContent();
-  const work: [string, string][] = content.allPortfolio.map((p) => [
+  const work: [string, string][] = content.portfolio.map((p) => [
     `/portfolio/${p.slug}`,
     `${p.client} — ${p.sector} case study`,
   ]);
@@ -45,9 +32,9 @@ export default async function PageIndex() {
           <p className="kicker">Index</p>
           <h1 className="section-title" id="ix-h">Every page on this site.</h1>
           <p className="lead">
-            A map of everything built so far — the public site first, then the
-            tools behind it. Every public page below follows the same design:
-            the desert at its own hour of day, and the same quiet structure.
+            A map of everything built so far. Every public page below follows
+            the same design: the desert at its own hour of day, and the same
+            quiet structure.
           </p>
         </section>
       </div>
@@ -83,20 +70,6 @@ export default async function PageIndex() {
                   ))}
                 </ul>
               )}
-            </div>
-          </section>
-
-          <section className="block" id="admin-index" aria-labelledby="ad-h" style={{ paddingTop: 24 }}>
-            <p className="kicker">03 · Admin</p>
-            <h2 className="section-title" id="ad-h">The room behind the site.</h2>
-            <div className="card mt">
-              <ul>
-                {admin.map(([href, label]) => (
-                  <li key={href}>
-                    <a href={href}>{href}</a> — {label}
-                  </li>
-                ))}
-              </ul>
             </div>
           </section>
         </div>

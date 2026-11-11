@@ -23,8 +23,8 @@ export default async function CaseStudy({ params }: { params: { slug: string } }
   const content = await getPublicContent();
   const item = content.allPortfolio.find((x: any) => x.slug === params.slug);
   if (!item || item.visible === false) notFound();
-  const idx = content.allPortfolio.findIndex((x: any) => x.slug === params.slug);
-  const next = content.allPortfolio[(idx + 1) % content.allPortfolio.length];
+  const idx = content.portfolio.findIndex((x: any) => x.slug === params.slug);
+  const next = content.portfolio[(idx + 1) % content.portfolio.length];
   const quote = content.testimonials.find((t: any) => t.id === item.testimonialId);
   const cta: any = content.page("shared", "cta");
 

@@ -34,7 +34,7 @@ export default function Privacy() {
               <div className="card">
                 <h3>Forms you send us</h3>
                 <ul>
-                  <li>Contact form: name, email, company, website, and your message.</li>
+                  <li>Contact form: name, email, company, website, service, budget, and your message.</li>
                   <li>Audit form: your website or social handle — and your email only if you ask for the report.</li>
                 </ul>
               </div>

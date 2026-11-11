@@ -41,8 +41,6 @@ function slideIdFromHref(href: string) {
       "/home": "home",
       "/about": "about",
       "/services": "services",
-      "/portfolio": "work",
-      "/work": "work",
       "/audit": "audit",
       "/contact": "contact",
     };
@@ -502,8 +500,7 @@ export function ZebrafantDeck({
         ))}
       </div>
 
-      {activeSlide.id !== "about" && (
-        <nav className="zf-dots" aria-label="Slides">
+      <nav className="zf-dots" aria-label="Slides">
           {slides.map((slide, i) => (
             <button
               key={slide.id}
@@ -520,7 +517,6 @@ export function ZebrafantDeck({
             </button>
           ))}
         </nav>
-      )}
 
       <footer className={`zf-rail${isHome ? " is-home" : ""}`}>
         <div className="zf-rail__left">
