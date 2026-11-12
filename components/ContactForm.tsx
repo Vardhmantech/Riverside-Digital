@@ -96,7 +96,7 @@ export function ContactForm() {
       </div>
       {errors.form && <p className="error">{errors.form}</p>}
       <button className="btn primary" type="submit" disabled={sending}>
-        {sending ? "Sending…" : "Send message"}
+        {sending ? "Sending…" : "Start a Conversation"}
       </button>
     </form>
   );

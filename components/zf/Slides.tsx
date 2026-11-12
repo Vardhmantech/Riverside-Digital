@@ -206,7 +206,7 @@ export function ServicesSlide({
         <div>
           <Eyebrow d={0}>{intro?.kicker || "Services"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accented text={intro?.headline || "Three disciplines. One unified system."} phrase="One unified system." />
+            <Accented text={intro?.headline || "Three disciplines. One unified system."} phrase="One Distinctive Direction." />
           </h2>
         </div>
         <div className="zf-slide-head__side">
@@ -321,7 +321,7 @@ export function AuditSlide({
         <div className="zf-audit__copy">
           <Eyebrow d={0}>{audit?.kicker || "Free AI audit"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accented text={audit?.headline || "An honest marketing audit. In 60 seconds."} phrase="In 60 seconds." />
+            <Accented text={audit?.headline || "An honest marketing audit. In 60 seconds."} phrase="in 60 Seconds" />
           </h2>
           <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
             {audit?.body ||
@@ -405,7 +405,7 @@ export function ContactSlide({ contact }: { contact: PageDoc }) {
         <div className="zf-contact__head">
           <Eyebrow d={0}>{contact?.kicker || "Contact"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accented text={contact?.headline || "Tell us about the river ahead."} phrase="river ahead." />
+            <Accented text={contact?.headline || "Tell us about the river ahead."} phrase="Let's Give It Momentum." />
           </h2>
           <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
             {contact?.body || "Share a few details and we reply within one business day with next steps and a start date."}
