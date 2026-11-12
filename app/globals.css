@@ -1495,7 +1495,11 @@ body.zf-menu-open { overflow: hidden; }
 }
 #home .zf-eyebrow { gap: 0; }
 #home .zf-eyebrow__mark { display: none; }
-#home .zf-display--hero { font-size: clamp(2.6rem, 4.8vw, 5rem); }
+/* One display scale for every deck headline — hero, about, services, audit,
+   contact — so no slide out-shouts the opener. Breakpoints mirror the hero. */
+.zf-deck { --zf-head-size: clamp(2.6rem, 4.8vw, 5rem); }
+.zf-slide .zf-h2 { font-size: var(--zf-head-size); line-height: 1.04; }
+#home .zf-display--hero { font-size: var(--zf-head-size); }
 .zf-display em,
 .zf-h2 em,
 .zf-panel__title em,
@@ -4572,7 +4576,7 @@ html.zf-deck-active .zf-footer { display: none; }
 @media (min-width: 901px) and (max-width: 1120px) {
   #home .zf-slide__inner { padding-left: 48px; padding-right: 48px; }
   #home .zf-home__copy { max-width: 520px; }
-  #home .zf-display--hero { font-size: clamp(2.4rem, 4.6vw, 3.3rem); }
+  .zf-deck { --zf-head-size: clamp(2.4rem, 4.6vw, 3.3rem); }
 }
 
 @media (max-width: 900px) {
@@ -4624,7 +4628,7 @@ html.zf-deck-active .zf-footer { display: none; }
   }
   #home .zf-home { display: block; }
   #home .zf-home__copy { max-width: none; }
-  #home .zf-display--hero { font-size: clamp(2.3rem, 8.4vw, 3.75rem); }
+  .zf-deck { --zf-head-size: clamp(2.3rem, 8.4vw, 3.75rem); }
   .zf-dots { right: 8px; }
   .zf-dots button { width: 32px; height: 22px; }
   .zf-rail {
@@ -4635,11 +4639,14 @@ html.zf-deck-active .zf-footer { display: none; }
   /* Deck-only mascot boost: 0.36 × 1.7 ≈ 0.6 so the mascot stays visible on
      phones; standalone pages keep their own scale. */
   .zf-deck .zf-scene__mascot { transform: translateX(-50%) scale(calc(var(--zf-mascot-scale, 1) * 1.7)); }
+  /* Audit's pull line runs full-width at mascot height on phones — park the
+     mascot at the right edge so it doesn't cover the words. */
+  [data-slide="audit"] .zf-scene__mascot { left: 88%; }
   .zf-rail__tags { font-size: 8.5px; letter-spacing: .16em; }
   .zf-rail__progress { width: 56px; }
 
   .zf-display { font-size: clamp(2.35rem, 7.4vw, 3.5rem); }
-  .zf-display--hero { font-size: clamp(2.5rem, 8.4vw, 3.75rem); max-width: 15ch; }
+  .zf-display--hero { max-width: 15ch; }
   .zf-h2 { font-size: clamp(1.9rem, 5.6vw, 2.6rem); }
   .zf-home__aside { display: none; }
   .zf-home__copy { max-width: none; }
@@ -4665,11 +4672,7 @@ html.zf-deck-active .zf-footer { display: none; }
     font-size: 12px;
   }
   .zf-about__copy .zf-eyebrow__mark { width: 38px; }
-  .zf-about__headline {
-    margin-bottom: 22px;
-    font-size: clamp(3rem, 10.6vw, 4rem);
-    line-height: .94;
-  }
+  .zf-about__headline { margin-bottom: 22px; }
   .zf-about__line { white-space: normal; }
   .zf-about__body { max-width: 34rem; font-size: 1rem; line-height: 1.65; }
   .zf-about__actions { margin-top: 24px; }
@@ -4745,7 +4748,7 @@ html.zf-deck-active .zf-footer { display: none; }
   .zf-menu { padding-top: calc(var(--zf-header-h) + 30px); }
 
   .zf-slide__inner { padding-left: 20px; padding-right: 20px; }
-  .zf-display--hero { font-size: clamp(2.3rem, 10.6vw, 3.2rem); }
+  .zf-deck { --zf-head-size: clamp(2.3rem, 10.6vw, 3.2rem); }
   .zf-home__body { max-width: none; font-size: .98rem; }
   .zf-home__trust { font-size: 10px; gap: 9px; }
   .zf-home__stat { margin-top: 14px; }
@@ -4849,9 +4852,8 @@ html.zf-deck-active .zf-footer { display: none; }
     padding-bottom: calc(var(--zf-rail-h) + 66px);
   }
   #home .zf-slide__inner { padding-top: clamp(96px, 15vh, 132px); }
-  .zf-display--hero { font-size: clamp(2.7rem, 4.5vw, 4.1rem); }
+  .zf-deck { --zf-head-size: clamp(2.7rem, 4.5vw, 4.1rem); }
   .zf-h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); }
-  .zf-about__headline { font-size: clamp(2.9rem, 4.7vw, 4.6rem); }
   .zf-home__body { margin-top: 18px; }
   .zf-home .zf-actions { margin-top: 22px; }
   .zf-home__trust { margin-top: 18px; }
@@ -5243,7 +5245,7 @@ html.zf-reduced [data-reveal] { opacity: 1; transform: none; transition: none; }
   .zf-home__trust { display: none; }
   .zf-home__stat { display: none; }
   .zf-about__copy .zf-eyebrow { margin-bottom: 20px; }
-  .zf-about__headline { margin-bottom: 20px; font-size: clamp(2.65rem, 4.9vw, 4.4rem); }
+  .zf-about__headline { margin-bottom: 20px; }
   .zf-about__actions { margin-top: 22px; }
   .zf-facts { margin-top: 16px; }
   .zf-fact { padding-top: 10px; padding-bottom: 10px; }
