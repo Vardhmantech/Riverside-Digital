@@ -5,27 +5,9 @@ import { PageShell } from "@/components/zf/PageShell";
 
 export const metadata: Metadata = { title: "About", description: "Founded 2013, remote-first. What we believe, what we hold steady, and how the work actually runs." };
 
-function splitAtComma(text: string): [string, string] {
-  const at = text.lastIndexOf(",");
-  return at === -1 ? [text, ""] : [text.slice(0, at + 1), text.slice(at + 1).trim()];
-}
-
 function splitAtSentence(text: string): [string, string] {
   const at = text.indexOf(". ");
   return at === -1 ? [text, ""] : [text.slice(0, at + 1), text.slice(at + 2)];
-}
-
-const RHYTHMS = /(weekly notes|monthly reviews|a shared board|any time)/i;
-
-function Rhythms({ text }: { text?: string }) {
-  if (!text) return null;
-  return (
-    <>
-      {text.split(RHYTHMS).map((part, i) =>
-        RHYTHMS.test(part) ? <em key={i}>{part}</em> : <span key={i}>{part}</span>,
-      )}
-    </>
-  );
 }
 
 export default async function AboutPage() {
@@ -37,11 +19,14 @@ export default async function AboutPage() {
   const cta: any = content.page("shared", "cta");
 
   const bodyParas = (story?.body || "").split("\n").filter(Boolean);
+  const visionParas = (vision?.body || "").split("\n").filter(Boolean);
+  const howParas = (how?.body || "").split("\n").filter(Boolean);
+  const howItems = how?.items || [];
   const [visionLead, visionTail] = splitAtSentence(
     vision?.headline || "We don't run campaigns. We build engines.",
   );
   const pullLine = vision?.pullLine || "Calm surface, deep current.";
-  const [howLead, howTail] = splitAtComma(how?.headline || "Small team, senior hands.");
+  const [howLead, howTail] = splitAtSentence(how?.headline || "Small team, senior hands.");
 
   return (
     <PageShell phase="sunset" mascotX={66} mascotScale={0.8}>
@@ -76,9 +61,13 @@ export default async function AboutPage() {
                 <span>{visionLead}</span>
                 {visionTail ? <em> {visionTail}</em> : null}
               </h2>
-              <p className="lead">
-                {vision.body}
-              </p>
+              {visionParas.map((line: string, i: number) =>
+                i === 0 ? (
+                  <p className="lead" key={i}>{line}</p>
+                ) : (
+                  <p className="lead mt" key={i}>{line}</p>
+                ),
+              )}
               {pullLine ? <p className="zf-pull mt">{pullLine}</p> : null}
             </section>
           ) : null}
@@ -87,10 +76,11 @@ export default async function AboutPage() {
             <section className="block" id="principles" aria-labelledby="pr-h" style={{ paddingTop: 24 }}>
               <p className="kicker">02 · {principles.kicker || "Principles"}</p>
               <h2 className="section-title" id="pr-h">{principles.headline || "What we hold steady."}</h2>
-              <p className="lead">{principles.body}</p>
+              {principles.body ? <p className="lead">{principles.body}</p> : null}
               <div className="grid g3 mt">
-                {(principles.items || []).map((item: any) => (
+                {(principles.items || []).map((item: any, i: number) => (
                   <div className="card" key={item.title}>
+                    <p className="zf-page__cardnum">{String(i + 1).padStart(2, "0")}</p>
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
                   </div>
@@ -106,31 +96,24 @@ export default async function AboutPage() {
                 <span>{howLead}</span>
                 {howTail ? <em> {howTail}</em> : null}
               </h2>
-              <p className="lead reading">
-                <Rhythms text={how.body} />
-              </p>
-              <div className="grid g2 mt">
-                <div className="card">
-                  <h3>What you can always check</h3>
-                  <ul>
-                    <li>Weekly notes — what moved, what stalled, what is next.</li>
-                    <li>Monthly reviews — what changed for customers, plainly written.</li>
-                    <li>A shared board — the live state of the work, any time.</li>
-                  </ul>
+              {howParas.map((line: string, i: number) =>
+                i === 0 ? (
+                  <p className="lead reading" key={i}>{line}</p>
+                ) : (
+                  <p className="lead reading mt" key={i}>{line}</p>
+                ),
+              )}
+              {howItems.length > 0 ? (
+                <div className="grid g3 mt">
+                  {howItems.map((item: any, i: number) => (
+                    <div className="card" key={item.title}>
+                      <p className="zf-page__cardnum">{String(i + 1).padStart(2, "0")}</p>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                  ))}
                 </div>
-                <div className="card">
-                  <h3>Who you work with</h3>
-                  <p>
-                    The people doing the work — no account layer, no hand-offs, no
-                    junior shadow doing the real thinking. Small team, senior hands,
-                    on every engagement we take.
-                  </p>
-                  <p className="mt">
-                    It is why we keep a short client list on purpose: attention you
-                    can feel is the product.
-                  </p>
-                </div>
-              </div>
+              ) : null}
             </section>
           ) : null}
         </div>

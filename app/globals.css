@@ -4188,6 +4188,15 @@ html.zf-deck-active .zf-footer { display: none; }
   line-height: 1.2;
   color: var(--zf-white);
 }
+/* Numbered cards echo the deck's 01/02/03 motif (about principles + philosophy). */
+.zf-page__cardnum {
+  margin: 0 0 10px;
+  font-family: var(--zf-body-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  color: var(--zf-amber);
+}
 .zf-page .card p,
 .zf-page .card li {
   font-weight: 300;
