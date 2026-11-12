@@ -37,7 +37,6 @@ export default async function Home() {
   const story = content.page("home", "about") ?? content.page("about", "story");
   const services = content.page("services", "intro");
   const contact = content.page("contact", "intro");
-  const auditPage = content.page("audit", "intro");
 
   const heroImage = findHeroImage();
 
@@ -94,7 +93,6 @@ export default async function Home() {
       content: (
         <AuditSlide
           audit={{ ...audit, buttonLabel: audit?.buttonLabel || "Run the audit", buttonLink: audit?.buttonLink || "/audit" }}
-          privacy={auditPage?.privacy}
         />
       ),
     },

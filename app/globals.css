@@ -3558,10 +3558,10 @@ html.zf-deck-active .zf-footer { display: none; }
 }
 .zf-sample__head > span {
   font-family: var(--zf-body-font);
-  font-size: 12px;
-  letter-spacing: .2em;
+  font-size: 11px;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  color: rgba(246, 241, 231, .35);
+  color: rgba(246, 241, 231, .42);
 }
 /* The scorecard reads like a moonlit gauge: overall ring on the left,
    the five signal bars filling in sequence beside it. Values animate
@@ -3574,10 +3574,12 @@ html.zf-deck-active .zf-footer { display: none; }
 }
 .zf-sample__ring {
   position: relative;
-  width: 116px;
+  width: 128px;
   aspect-ratio: 1;
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  row-gap: 7px;
 }
 .zf-sample__ring svg {
   position: absolute;
@@ -3586,7 +3588,7 @@ html.zf-deck-active .zf-footer { display: none; }
   height: 100%;
   transform: rotate(-90deg);
 }
-.zf-sample__ring circle { fill: none; stroke-width: 7; }
+.zf-sample__ring circle { fill: none; stroke-width: 6; }
 .zf-sample__ring-track { stroke: rgba(246, 241, 231, .12); }
 .zf-sample__ring-fill {
   stroke: var(--zf-amber);
@@ -3602,9 +3604,9 @@ html.zf-deck-active .zf-footer { display: none; }
 .zf-sample__ring-value {
   display: flex;
   align-items: baseline;
-  gap: 3px;
+  gap: 4px;
   font-family: var(--zf-display-font);
-  font-size: 27px;
+  font-size: 34px;
   line-height: 1;
   color: var(--zf-cream);
 }
@@ -3613,34 +3615,46 @@ html.zf-deck-active .zf-footer { display: none; }
   font-style: normal;
   font-size: 12px;
   letter-spacing: .04em;
-  color: rgba(246, 241, 231, .42);
+  color: rgba(246, 241, 231, .45);
 }
 .zf-sample__ring-label {
-  position: absolute;
-  bottom: 16px;
   font-family: var(--zf-body-font);
-  font-size: 12px;
-  letter-spacing: .26em;
+  font-size: 10px;
+  letter-spacing: .32em;
+  margin-right: -.32em;
   text-transform: uppercase;
-  color: rgba(246, 241, 231, .4);
+  color: rgba(246, 241, 231, .48);
 }
-.zf-sample__rows { display: grid; gap: 11px 0; }
+.zf-sample__rows { display: grid; gap: 14px 0; }
 .zf-sample__row { margin: 0; }
 .zf-sample__meta {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   font-family: var(--zf-body-font);
   font-size: 13px;
   font-weight: 300;
-  color: rgba(246, 241, 231, .74);
+  color: rgba(246, 241, 231, .8);
 }
-.zf-sample__meta span:last-child { font-size: 12px; color: var(--zf-amber); letter-spacing: .04em; }
+.zf-sample__meta span:last-child {
+  font-family: var(--zf-display-font);
+  font-size: 15px;
+  color: var(--zf-amber);
+  letter-spacing: .02em;
+}
+.zf-sample__meta em {
+  font-family: var(--zf-body-font);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: .04em;
+  margin-left: 1px;
+  color: rgba(246, 241, 231, .45);
+}
 .zf-sample__track {
   display: block;
-  height: 4px;
+  height: 3px;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(246, 241, 231, .12);

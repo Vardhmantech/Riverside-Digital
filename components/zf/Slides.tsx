@@ -378,7 +378,10 @@ export function AuditSlide({
                   <div className="zf-sample__row" key={cat}>
                     <div className="zf-sample__meta">
                       <span>{cat}</span>
-                      <span>{value}/100</span>
+                      <span>
+                        {value}
+                        <em>/100</em>
+                      </span>
                     </div>
                     <span className="zf-sample__track" aria-hidden="true">
                       <i style={{ "--w": `${value}%`, "--wd": `${0.55 + i * 0.16}s` } as CSSProperties} />
