@@ -5174,6 +5174,21 @@ html.zf-deck-active .zf-footer { display: none; }
 }
 [data-reveal].is-in { opacity: 1; transform: none; }
 
+/* Card reveal: scoped so the card's own transition (higher specificity) doesn't snap the opacity; hover lifts via `translate` so it never fights the reveal's `transform`. */
+.zf-page--about .card[data-reveal] {
+  transition:
+    opacity .8s var(--zf-ease-expo) var(--d, 0ms),
+    transform .8s var(--zf-ease-expo) var(--d, 0ms),
+    translate .35s var(--zf-ease-expo),
+    border-color .3s ease,
+    background .3s ease;
+}
+.zf-page--about .card:hover {
+  translate: 0 -4px;
+  border-color: rgba(246, 184, 99, .5);
+  background: linear-gradient(158deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04) 54%, rgba(4, 8, 14, .5));
+}
+
 /* — Reading progress — */
 .zf-ab-meter {
   position: fixed;
@@ -5291,7 +5306,7 @@ html.zf-reduced [data-reveal] { opacity: 1; transform: none; transition: none; }
   .zf-about__scroll-track i,
   .zf-about__scroll-arrow { transition: none !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .zf-ab-cover { animation: none !important; }
+  .zf-page--about .card:hover { translate: none; }
   .zf-ab-cue i { animation: none !important; }
   html { scroll-behavior: auto; }
 }
@@ -5326,6 +5341,7 @@ html.zf-reduced .zf-ticker__track { animation: none !important; transform: none;
 html.zf-reduced .zf-slide,
 html.zf-reduced .zf-reveal { transition-duration: .01ms !important; }
 html.zf-reduced [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.zf-reduced .zf-page--about .card:hover { translate: none; }
 html.zf-reduced .zf-ab-cover,
 html.zf-reduced .zf-ab-cue i { animation: none !important; }
 
