@@ -1,51 +1,65 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { getPublicContent } from "@/lib/site";
 import { CloseCta, Marquee } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
+import { AboutMotion } from "@/components/zf/AboutMotion";
+
+const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
 export const metadata: Metadata = { title: "Services", description: "Three disciplines. One unified system: social media, AI automation, and brand." };
 
 export default async function ServicesPage() {
   const content = await getPublicContent();
-  const intro = content.page("services", "intro");
+  const intro = content.page("services", "pintro") || content.page("services", "intro");
   const how = content.page("services", "how");
   const cta: any = content.page("shared", "cta");
+  const introParas = (intro?.body || "").split("\n").filter(Boolean);
+  const howParas = (how?.body || "").split("\n").filter(Boolean);
 
   return (
-    <PageShell phase="dusk" mascotX={68} mascotScale={0.82}>
+    <PageShell phase="dusk" mascotX={68} mascotScale={0.82} className="zf-page--services">
+      <AboutMotion />
       <div className="wrap">
         <section className="block" aria-labelledby="svc-h">
-          <p className="kicker">{intro?.kicker || "Services"}</p>
-          <h1 className="section-title" id="svc-h">
-            {intro?.headline || "Three disciplines. One unified system."}
+          <p className="kicker" data-reveal>{intro?.kicker || "OUR AREAS OF EXPERTISE"}</p>
+          <h1 className="section-title" id="svc-h" data-reveal style={rv(90)}>
+            {intro?.headline || "Different Disciplines. One Bigger Picture."}
           </h1>
-          <p className="lead">{intro?.body}</p>
+          {introParas.map((line: string, i: number) =>
+            i === 0 ? (
+              <p className="lead" key={i} data-reveal style={rv(180)}>{line}</p>
+            ) : (
+              <p className="lead mt" key={i} data-reveal style={rv(180 + i * 80)}>{line}</p>
+            ),
+          )}
         </section>
       </div>
 
       <div className="band-mist">
         <div className="wrap">
           {content.services.map((s: any, i: number) => (
-            <section key={s.id} className="block" aria-labelledby={`svc-${s.slug}`} style={{ paddingTop: i === 0 ? 48 : 24 }}>
-              <p className="kicker">0{i + 1} · {s.title}</p>
-              <h2 className="section-title" id={`svc-${s.slug}`}>{s.title}</h2>
-              <p className="lead">{s.summary}</p>
-              <p className="reading">{s.description}</p>
+            <section key={s.id} className="block" id={`svc-${s.slug}`} aria-labelledby={`svc-${s.slug}-h`} style={{ paddingTop: i === 0 ? 48 : 24 }}>
+              <p className="kicker" data-reveal>0{i + 1} · {s.title}</p>
+              <h2 className="section-title" id={`svc-${s.slug}-h`} data-reveal style={rv(90)}>
+                {s.headline || s.title}
+              </h2>
+              {s.description ? <p className="lead" data-reveal style={rv(180)}>{s.description}</p> : null}
               <div className="grid g2 mt">
-                <div className="card">
-                  <h3>What is included</h3>
+                <div className="card" data-reveal style={rv(240)}>
+                  <h3>What we bring to the table</h3>
                   <ul>
                     {(s.included || []).map((x: string) => (
                       <li key={x}>{x}</li>
                     ))}
                   </ul>
                 </div>
-                <div className="card">
-                  <h3>Who it is for</h3>
-                  <p>{s.audience}</p>
+                <div className="card" data-reveal style={rv(360)}>
+                  <h3>The result</h3>
+                  {s.result ? <p className="zf-pull">{s.result}</p> : null}
                   <p className="mt">
-                    <Link href="/contact" className="btn primary small">Start a project</Link>
+                    <Link href="/contact" className="zf-btn">{s.ctaLabel || "Start a project"} <span className="zf-arrow" aria-hidden="true">→</span></Link>
                   </p>
                 </div>
               </div>
@@ -58,13 +72,17 @@ export default async function ServicesPage() {
 
       <div className="wrap">
         <section className="block" aria-labelledby="how-h">
-          <p className="kicker">{how?.kicker || "How we work"}</p>
-          <h2 className="section-title" id="how-h">{how?.headline || "A real sequence, not a menu."}</h2>
-          <p className="lead">{how?.body}</p>
+          <p className="kicker" data-reveal>{how?.kicker || "OUR WAY OF WORKING"}</p>
+          <h2 className="section-title" id="how-h" data-reveal style={rv(90)}>
+            {how?.headline || "A Little Method. A Lot of Imagination."}
+          </h2>
+          {howParas.map((line: string, i: number) => (
+            <p className={i === 0 ? "lead" : "lead mt"} key={i} data-reveal style={rv(180 + i * 80)}>{line}</p>
+          ))}
           <div className="steps mt">
-            {(how?.steps || []).map((st: any) => (
-              <div className="step" key={st.n}>
-                <span className="n" aria-hidden="true">{st.n}</span>
+            {(how?.steps || []).map((st: any, i: number) => (
+              <div className="step" key={st.n} data-reveal style={rv(380 + i * 120)}>
+                <span className="n" aria-hidden="true">{String(st.n).padStart(2, "0")}</span>
                 <div>
                   <strong>{st.title}</strong>
                   <p>{st.text}</p>
