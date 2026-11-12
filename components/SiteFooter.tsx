@@ -2,11 +2,13 @@ import { Logo } from "./Logo";
 
 export function SiteFooter({
   tagline,
+  mission,
   email,
   socials,
   legal,
 }: {
   tagline: string;
+  mission?: string;
   email: string;
   socials: { label: string; href: string }[];
   legal: string;
@@ -21,15 +23,14 @@ export function SiteFooter({
             <span className="zf-brand__name">Riverside Digital</span>
           </a>
           <p className="zf-footer__tagline">{tagline}</p>
-          <p className="zf-footer__meta">
-            <a href={`mailto:${email}`}>{email}</a>
-            <br />
-            Remote-first, built worldwide.
+          {mission ? <p className="zf-footer__mission">{mission}</p> : null}
+          <p className="zf-footer__hello">
+            <span>Say hello:</span> <a href={`mailto:${email}`}>{email}</a>
           </p>
         </div>
 
         <div className="zf-footer__col">
-          <h2>Visit</h2>
+          <h2>Explore</h2>
           <a href="/">Home</a>
           <a href="/about" data-zf-page>About</a>
           <a href="/services" data-zf-page>Services</a>
@@ -39,14 +40,13 @@ export function SiteFooter({
         </div>
 
         <div className="zf-footer__col">
-          <h2>More</h2>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/pages">Site map</a>
+          <h2>The essentials</h2>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
         </div>
 
         <div className="zf-footer__col">
-          <h2>Follow</h2>
+          <h2>Follow the current</h2>
           {socials?.map((s) => (
             <a key={s.label} href={s.href} rel="noopener noreferrer">
               {s.label}
@@ -57,7 +57,6 @@ export function SiteFooter({
 
       <div className="zf-footer__fine">
         <span>{legal}</span>
-        <span>Creating waves, not noise.</span>
         <a href="#main">Back to top ↑</a>
       </div>
     </footer>

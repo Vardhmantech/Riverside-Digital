@@ -41,6 +41,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   let footer = {
     tagline: "Creating waves, not noise.",
+    mission: "Where considered strategy meets unrestrained creativity and intelligent execution.",
     email: "hello@riverside.digital",
     socials: [] as { label: string; href: string }[],
     legal: "© 2026 Riverside Digital FZE LLC. All rights reserved.",
@@ -51,6 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     if (f) {
       footer = {
         tagline: f.tagline || footer.tagline,
+        mission: f.body || footer.mission,
         email: f.email || content.settings?.contactEmail || footer.email,
         socials: f.socials || content.settings?.socials || [],
         legal: f.legal || footer.legal,

@@ -1932,7 +1932,7 @@ html.zf-deck-active.zf-ready .zf-header { opacity: 1; transition-delay: .55s; }
 }
 .zf-footer__inner {
   display: grid;
-  grid-template-columns: minmax(240px, 1.5fr) minmax(120px, .75fr) minmax(120px, .75fr) minmax(120px, .75fr);
+  grid-template-columns: minmax(240px, 1.5fr) minmax(120px, .75fr) minmax(120px, .75fr) minmax(150px, .95fr);
   gap: clamp(32px, 6vw, 90px);
   max-width: 1200px;
   margin: 0 auto;
@@ -1940,25 +1940,51 @@ html.zf-deck-active.zf-ready .zf-header { opacity: 1; transition-delay: .55s; }
 }
 .zf-footer__brand .zf-brand { margin-bottom: 22px; }
 .zf-footer__tagline {
-  margin: 0 0 18px;
-  max-width: 30ch;
-  font-family: var(--zf-sans);
-  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
-  font-weight: 300;
-  letter-spacing: -.02em;
-  line-height: 1.12;
+  margin: 0 0 12px;
+  font-family: var(--zf-serif);
+  font-size: clamp(1.4rem, 1.9vw, 1.8rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.014em;
+  line-height: 1.15;
   color: var(--zf-cream);
 }
-.zf-footer__meta { margin: 0; font-size: 13px; line-height: 1.8; color: rgba(246, 241, 231, .5); }
-.zf-footer__meta a { color: rgba(246, 241, 231, .74); text-decoration: none; border-bottom: 1px solid rgba(246, 241, 231, .2); }
-.zf-footer__meta a:hover { color: var(--zf-amber); border-color: var(--zf-amber); }
+.zf-footer__mission {
+  margin: 0 0 18px;
+  max-width: 36ch;
+  font-family: var(--zf-body-font);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: rgba(246, 241, 231, .55);
+}
+.zf-footer__hello {
+  margin: 0;
+  font-family: var(--zf-body-font);
+  font-size: 13px;
+  color: rgba(246, 241, 231, .5);
+}
+.zf-footer__hello span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--zf-amber);
+  margin-right: 6px;
+}
+.zf-footer__hello a {
+  color: rgba(246, 241, 231, .74);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(246, 241, 231, .2);
+}
+.zf-footer__hello a:hover { color: var(--zf-amber); border-color: var(--zf-amber); }
 .zf-footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .zf-footer__col h2 {
   margin: 0 0 8px;
   font-family: var(--zf-body-font);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: .28em;
+  letter-spacing: .24em;
   text-transform: uppercase;
   color: var(--zf-amber);
 }
