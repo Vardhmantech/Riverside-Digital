@@ -421,21 +421,8 @@ export function ContactSlide({ contact }: { contact: PageDoc }) {
             <a href={`mailto:${contact?.email || "hello@riverside.digital"}`} className="zf-contact__email">
               {contact?.email || "hello@riverside.digital"}
             </a>
-            <p>{contact?.note || "Remote-first, built worldwide."}</p>
           </div>
 
-          <div className="zf-contact__next">
-            <p className="zf-panel__label">What happens next</p>
-            <ol>
-              <li>We reply within one business day.</li>
-              <li>A short call to map the current.</li>
-              <li>A clear plan and a start date within two weeks.</li>
-            </ol>
-          </div>
-
-          <a href="/contact" data-zf-page className="zf-link zf-contact__chip">
-            How an engagement runs — read the full page <span aria-hidden="true">→</span>
-          </a>
           <a href="#home" className="zf-link zf-contact__back">
             Back to start <span aria-hidden="true">↑</span>
           </a>
