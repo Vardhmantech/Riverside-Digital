@@ -65,7 +65,7 @@ export default async function Home() {
       mascotScale: 0.36,
       image: "/h2.webp",
       content: (
-        <AboutSlide story={story} principles={content.page("about", "principles")} />
+        <AboutSlide story={story} />
       ),
     },
     {

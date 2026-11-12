@@ -136,7 +136,7 @@ export function HomeSlide({ intro }: { intro: PageDoc }) {
   );
 }
 
-export function AboutSlide({ story, principles }: { story: PageDoc; principles?: PageDoc }) {
+export function AboutSlide({ story }: { story: PageDoc }) {
   const headline = story?.headline || "Calm agency, deep work.";
   const lower = headline.toLowerCase();
   const at = lower.indexOf("deep work.");
@@ -146,7 +146,6 @@ export function AboutSlide({ story, principles }: { story: PageDoc; principles?:
   const body = story?.body ||
     "Founded in 2013 and remote-first since the start. We are a small senior team that prefers fewer clients and longer rivers — work that compounds instead of campaigns that evaporate.";
   const ctaHref = story?.buttonLink || "/about";
-  const items = principles?.items?.slice(0, 3) ?? [];
 
   return (
     <div className="zf-slide-body zf-about">
@@ -181,17 +180,14 @@ export function AboutSlide({ story, principles }: { story: PageDoc; principles?:
         </div>
       </div>
 
-      {items.length > 0 && (
-        <div className="zf-about__bento zf-reveal" style={{ "--d": 3 } as CSSProperties}>
-          {items.map((item, i) => (
-            <article className="zf-bento" key={item.title}>
-              <span className="zf-bento__num">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="zf-bento__title">{item.title}</h3>
-              <p className="zf-bento__text">{item.text}</p>
-            </article>
-          ))}
-        </div>
-      )}
+      <div className="zf-about__bento zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+        {[0, 1, 2].map((i) => (
+          <article className="zf-bento zf-bento--media" key={i}>
+            <span className="zf-bento__num">{String(i + 1).padStart(2, "0")}</span>
+            {/* shortcut: image slots — drop <img> into each cell when the client art lands */}
+          </article>
+        ))}
+      </div>
 
     </div>
   );

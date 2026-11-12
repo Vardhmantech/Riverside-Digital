@@ -3042,27 +3042,16 @@ html.zf-deck-active .zf-footer { display: none; }
   box-shadow: 0 18px 44px rgba(4, 8, 14, .22);
 }
 .zf-bento:first-child { grid-column: 1 / -1; }
+/* Bento is an image wall now — cells are empty slots until client art lands;
+   drop <img> inside .zf-bento--media with object-fit: cover when it does. */
+.zf-bento--media { padding: 12px; aspect-ratio: 4 / 3; }
+.zf-bento--media:first-child { aspect-ratio: 16 / 9; }
 .zf-bento__num {
   font-family: var(--zf-sans);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: .22em;
   color: var(--zf-amber);
-}
-.zf-bento__title {
-  margin: 8px 0 6px;
-  font-family: var(--zf-serif);
-  font-weight: 400;
-  font-size: clamp(1.2rem, 1.5vw, 1.5rem);
-  line-height: 1.15;
-  color: var(--zf-white);
-}
-.zf-bento__text {
-  margin: 0;
-  font-family: var(--zf-body-font);
-  font-size: 13px;
-  line-height: 1.6;
-  color: rgba(253, 250, 244, .78);
 }
 @media (max-width: 1100px) {
   .zf-about { flex-direction: column; align-items: flex-start; gap: 30px; }
