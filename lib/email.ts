@@ -52,6 +52,53 @@ export async function notifyNewLead(lead: LeadPayload) {
   }
 }
 
+export async function sendAuditReport(
+  to: string,
+  r: { input: string; scores: Record<string, number>; quickWins: string[]; notes: string },
+) {
+  const t = transporter();
+  if (!t) {
+    console.log(`[audit] (no SMTP) would send report for ${r.input} to ${to}`);
+    return { delivered: false, to };
+  }
+  const rows = (
+    [
+      ["Brand Clarity", r.scores.brandClarity],
+      ["Social Presence", r.scores.socialPresence],
+      ["Content Strategy", r.scores.contentStrategy],
+      ["SEO Visibility", r.scores.seoVisibility],
+      ["Automation Readiness", r.scores.automationReadiness],
+    ] as [string, number | undefined][]
+  )
+    .filter(([, v]) => typeof v === "number")
+    .map(([k, v]) => `${k}: ${v}/100`);
+  const text = [
+    `Your Riverside marketing audit: ${r.input}`,
+    "",
+    ...rows,
+    "",
+    "Quick wins:",
+    ...r.quickWins.map((w, i) => `${i + 1}. ${w}`),
+    "",
+    r.notes,
+    "",
+    `Run another: ${process.env.NEXT_PUBLIC_SITE_URL || "https://riverside.digital"}/audit`,
+    "Questions? Just reply — a human reads these.",
+  ].join("\n");
+  try {
+    await t.sendMail({
+      from: process.env.CONTACT_FROM_EMAIL || "no-reply@riverside.digital",
+      to,
+      subject: `Your free marketing audit: ${r.input}`,
+      text,
+    });
+    return { delivered: true, to };
+  } catch (err) {
+    console.error("[audit] report email failed", err);
+    return { delivered: false, to, error: String(err) };
+  }
+}
+
 export async function sendPasswordReset(email: string, token: string) {
   const t = transporter();
   const link = `${process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"}/admin/login?reset=${token}&email=${encodeURIComponent(email)}`;

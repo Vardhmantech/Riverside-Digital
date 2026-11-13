@@ -102,6 +102,14 @@ persists in MySQL across deploys; there is nothing in Git to merge per deploy.
 The local build does not touch MySQL, so no allowlist is needed for it — but
 the deployed app must reach MySQL from the server (allowlist below).
 
+## Optional env keys (all graceful — absent means the feature runs on fallbacks)
+
+| Key | Effect |
+| --- | --- |
+| `OPENAI_API_KEY` | Audit scores/quick-wins get an LLM refinement pass (gpt-4o-mini, ~$0.01/audit). Without it the deterministic heuristics run alone. |
+| `PAGESPEED_API_KEY` | Real Google PageSpeed (mobile) performance data in audits. Works keyless at low volume; the key raises the quota and the wait budget. |
+| `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS` | Turns on lead notifications AND the "Email me this report" delivery. Without SMTP both just log to console. |
+
 ## Connecting the real domain later
 
 1. Point the domain to Hostinger (nameservers if bought elsewhere), or add it in

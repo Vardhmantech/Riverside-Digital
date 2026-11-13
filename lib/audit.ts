@@ -45,14 +45,18 @@ export function normalizeInput(input: string): string {
   }
 }
 
+function abortAfter(ms: number): AbortSignal {
+  const ctrl = new AbortController();
+  setTimeout(() => ctrl.abort(), ms);
+  return ctrl.signal;
+}
+
 async function fetchWithTimeout(url: string, ms = 12000): Promise<{ html: string; ms: number; finalUrl: string } | null> {
   const start = Date.now();
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), ms);
   try {
     let target = url.startsWith("http") ? url : `https://${url}`;
     const res = await fetch(target, {
-      signal: ctrl.signal,
+      signal: abortAfter(ms),
       headers: { "User-Agent": "RiversideAudit/1.0 (+https://riverside.digital)" },
       redirect: "follow",
     } as any);
@@ -63,61 +67,160 @@ async function fetchWithTimeout(url: string, ms = 12000): Promise<{ html: string
     return { html, ms: Date.now() - start, finalUrl: res.url || target };
   } catch {
     return null;
-  } finally {
-    clearTimeout(t);
   }
 }
 
-function scoreFromHtml(html: string, loadMs: number): { scores: AuditScores; wins: string[] } {
-  const lower = html.toLowerCase();
-  const has = (s: string) => lower.includes(s);
-  const count = (re: RegExp) => (html.match(re) || []).length;
+/** Visible text — script/style/noscript content and comments excluded. */
+function textOf(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]+>/g, " ");
+}
 
-  const title = (html.match(/<title[^>]*>([^<]{5,120})<\/title>/i)?.[1] || "").trim();
-  const desc = (html.match(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']{10,300})["']/i)?.[1] || "").trim();
-  const h1 = count(/<h1[\s>]/gi);
-  const h2 = count(/<h2[\s>]/gi);
-  const imgs = count(/<img[\s>]/gi);
-  const altImgs = count(/<img[^>]+alt=["'][^"']+["']/gi);
-  const links = count(/<a[\s>]/gi);
-  const hasViewport = has("viewport");
-  const hasOg = has("og:");
-  const hasSchema = has("schema.org") || has("application/ld+json");
-  const hasAnalytics = has("googletagmanager") || has("google-analytics") || has("plausible") || has("fathom");
-  const words = html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+function wordCount(html: string): number {
+  return textOf(html).split(/\s+/).filter(Boolean).length;
+}
+
+/** Up to 3 same-host pages worth reading, preferring about/contact/services/blog-type paths. */
+function pickInternalPages(html: string, origin: string): string[] {
+  const seen = new Set<string>();
+  const re = /<a[^>]+href=["']([^"'#?]+)["']/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html)) && seen.size < 40) {
+    const href = m[1];
+    if (/^(mailto:|tel:|javascript:)/i.test(href)) continue;
+    try {
+      const u = new URL(href, origin);
+      if (u.hostname !== new URL(origin).hostname) continue;
+      const path = u.pathname.replace(/\/+$/, "");
+      if (!path || /\.[a-z0-9]{2,5}$/i.test(path)) continue;
+      seen.add(u.origin + path);
+    } catch {
+      // malformed href — skip
+    }
+  }
+  const prefer = /about|contact|service|pricing|work|portfolio|blog|news|team|story|company|approach|studio/i;
+  return Array.from(seen).sort((a, b) => Number(prefer.test(b)) - Number(prefer.test(a))).slice(0, 3);
+}
+
+/** Minimal robots.txt courtesy: true only when a matching group disallows the root. */
+async function robotsDisallowsAll(origin: string): Promise<boolean> {
+  const res = await fetchWithTimeout(origin + "/robots.txt", 6000);
+  if (!res) return false;
+  const txt = res.html.toLowerCase();
+  if (!txt.includes("user-agent")) return false;
+  return txt
+    .split(/user-agent\s*:/)
+    .slice(1)
+    .some((block) => {
+      const ua = block.slice(0, block.indexOf("\n")).trim();
+      if (ua !== "*" && !ua.includes("riversideaudit")) return false;
+      return /^disallow\s*:\s*\/\s*$/m.test(block.slice(block.indexOf("\n")));
+    });
+}
+
+type Psi = { perf: number; lcp: string };
+
+/** Google PageSpeed (mobile). Works keyless at low volume; PAGESPEED_API_KEY raises the quota. Null = skip. */
+async function pagespeedInsights(url: string): Promise<Psi | null> {
+  try {
+    const u = new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
+    u.searchParams.set("url", url);
+    u.searchParams.set("strategy", "mobile");
+    u.searchParams.set("category", "performance");
+    if (process.env.PAGESPEED_API_KEY) u.searchParams.set("key", process.env.PAGESPEED_API_KEY);
+    // Keyless runs can be slow or quota-blocked: keep the wait short without a key.
+    const ms = process.env.PAGESPEED_API_KEY ? 30000 : 12000;
+    const res = await fetch(u.toString(), { signal: abortAfter(ms) } as any);
+    if (!res.ok) return null;
+    const lh = (await (res.json() as Promise<any>))?.lighthouseResult;
+    const perf = Math.round((lh?.categories?.performance?.score ?? -1) * 100);
+    if (perf < 0) return null;
+    return { perf, lcp: lh?.audits?.["largest-contentful-paint"]?.displayValue || "" };
+  } catch {
+    return null;
+  }
+}
+
+function scoreFromSite(
+  home: { html: string; ms: number },
+  extra: { url: string; html: string }[],
+  psi: Psi | null,
+): { scores: AuditScores; wins: string[]; homeWords: number } {
+  const all = [home.html, ...extra.map((p) => p.html)];
+  const lowerAll = all.map((h) => h.toLowerCase());
+  const hasAny = (s: string) => lowerAll.some((l) => l.includes(s));
+  const countAll = (re: RegExp) => all.reduce((n, h) => n + (h.match(re) || []).length, 0);
+
+  // First impression is the homepage's job — brand signals stay home-only.
+  const lower = lowerAll[0];
+  const title = (home.html.match(/<title[^>]*>([^<]{5,120})<\/title>/i)?.[1] || "").trim();
+  const desc = (home.html.match(/<meta[^>]+name=["']description["'][^>]*content=["']([^"']{10,300})["']/i)?.[1] || "").trim();
+  const h1 = (home.html.match(/<h1[\s>]/gi) || []).length;
+  const hasViewport = lower.includes("viewport");
+
+  // Depth is the whole site's job — these aggregate across pages.
+  const wordsHome = wordCount(home.html);
+  const words = all.reduce((n, h) => n + wordCount(h), 0);
+  const h2 = countAll(/<h2[\s>]/gi);
+  const imgs = countAll(/<img[\s>]/gi);
+  const altImgs = countAll(/<img[^>]+alt=["'][^"']+["']/gi);
+  const hasOg = hasAny("og:");
+  const hasSchema = hasAny("schema.org") || hasAny("application/ld+json");
+  const hasAnalytics = hasAny("googletagmanager") || hasAny("google-analytics") || hasAny("plausible") || hasAny("fathom");
+  const hasForm = all.some((h) => /<form[\s>]/i.test(h));
+  const socials = ["instagram.com", "linkedin.com", "facebook.com", "x.com", "twitter.com", "youtube.com", "tiktok.com"];
+  const found = socials.filter((s) => hasAny(s)).length;
+  const hasCapture = hasAny("newsletter") || hasAny("subscribe") || hasForm;
+  const thinInner = extra.filter((p) => wordCount(p.html) < 100).length;
 
   let brand = 55;
   if (title.length > 10) brand += 12;
   if (title.split(/[-|·]/).length >= 2) brand += 4;
-  if (h1 === 1) brand += 10; else if (h1 === 0) brand -= 12; else brand -= 6;
+  if (h1 === 1) brand += 10;
+  else if (h1 === 0) brand -= 12;
+  else brand -= 6;
   if (desc) brand += 6;
   if (hasOg) brand += 5;
 
   let social = 50;
-  const socials = ["instagram.com", "linkedin.com", "facebook.com", "x.com", "twitter.com", "youtube.com", "tiktok.com"];
-  const found = socials.filter((s) => lower.includes(s)).length;
   social += found * 8;
   if (hasOg) social += 6;
 
   let content = 52;
-  if (words > 800) content += 14; else if (words > 400) content += 8; else content -= 8;
-  if (h2 >= 3) content += 8; else if (h2 === 0) content -= 10;
+  if (words > 800) content += 14;
+  else if (words > 400) content += 8;
+  else content -= 8;
+  if (extra.length >= 2) content += 6;
+  else if (extra.length === 0) content -= 6;
+  if (extra.length > 0 && thinInner === extra.length) content -= 8;
+  if (h2 >= 3) content += 8;
+  else if (h2 === 0) content -= 10;
   if (imgs >= 3) content += 5;
 
   let seo = 50;
-  if (desc) seo += 12; else seo -= 10;
-  if (hasViewport) seo += 8; else seo -= 12;
-  if (altImgs >= Math.max(1, Math.floor(imgs * 0.6))) seo += 8;
+  if (desc) seo += 12;
+  else seo -= 10;
+  if (hasViewport) seo += 8;
+  else seo -= 12;
+  if (imgs > 0 && altImgs >= Math.max(1, Math.floor(imgs * 0.6))) seo += 8;
   if (hasSchema) seo += 8;
   if (title.length >= 30 && title.length <= 65) seo += 5;
-  if (loadMs > 0 && loadMs < 1500) seo += 6; else if (loadMs > 4000) seo -= 8;
+  if (psi) {
+    if (psi.perf >= 90) seo += 10;
+    else if (psi.perf < 50) seo -= 10;
+  } else if (home.ms > 0 && home.ms < 1500) seo += 6;
+  else if (home.ms > 4000) seo -= 8;
 
   let auto = 48;
   if (hasAnalytics) auto += 10;
-  if (lower.includes("newsletter") || lower.includes("subscribe")) auto += 8;
-  if (lower.includes("form")) auto += 8;
-  if (lower.includes("chat") || lower.includes("intercom") || lower.includes("crisp")) auto += 6;
-  if (lower.includes("hubspot") || lower.includes("mailchimp") || lower.includes("klaviyo") || lower.includes("customer.io")) auto += 8;
+  if (hasCapture) auto += 8;
+  if (hasForm) auto += 8;
+  if (hasAny("chat") || hasAny("intercom") || hasAny("crisp")) auto += 6;
+  if (hasAny("hubspot") || hasAny("mailchimp") || hasAny("klaviyo") || hasAny("customer.io")) auto += 8;
 
   const wins: string[] = [];
   if (!desc) wins.push("Add a one-line meta description that says who this is for and what changes for them.");
@@ -126,8 +229,14 @@ function scoreFromHtml(html: string, loadMs: number): { scores: AuditScores; win
   if (!hasViewport) wins.push("Add a responsive viewport tag so the page reads well on phones.");
   if (found === 0) wins.push("Link your active social profiles in the footer so visitors can follow the thread.");
   if (!hasAnalytics) wins.push("Add lightweight analytics so you can report outcomes, not visits.");
-  if (!(lower.includes("newsletter") || lower.includes("subscribe") || lower.includes("form"))) wins.push("Add one simple capture — newsletter or contact form — with an automated reply.");
+  if (!hasCapture) wins.push("Add one simple capture — newsletter or contact form — with an automated reply.");
   if (words < 400) wins.push("Add a short proof section: who you helped, what changed, and a named testimonial.");
+  if (psi?.lcp) {
+    const sec = parseFloat(psi.lcp);
+    if (sec > 2.5) wins.push(`Speed up your mobile load — largest content paints in ${psi.lcp}; aim under 2.5s.`);
+  }
+  if (extra.length === 0) wins.push("Link your other pages from the homepage — paths help visitors and search engines alike.");
+  if (extra.length > 0 && thinInner === extra.length) wins.push("Give your inner pages real words: each page should make one clear point.");
   while (wins.length < 4) {
     wins.push("Repurpose your best page into three short posts this week; link each back to the page.");
     if (wins.length >= 4) break;
@@ -144,7 +253,34 @@ function scoreFromHtml(html: string, loadMs: number): { scores: AuditScores; win
       automationReadiness: clamp(auto),
     },
     wins: wins.slice(0, 5),
+    homeWords: wordsHome,
   };
+}
+
+/** Plain-English verdict built from the real numbers — no hype, no invented facts. */
+function verdictText(scores: AuditScores, pages: number, homeWords: number, psi: Psi | null): string {
+  const list = scoreList(scores);
+  const avg = Math.round(list.reduce((n, x) => n + x.value, 0) / list.length);
+  const sorted = [...list].sort((a, b) => b.value - a.value);
+  const best = sorted[0];
+  const worst = sorted[sorted.length - 1];
+  const parts: string[] = [];
+  parts.push(
+    avg >= 75
+      ? `Solid foundation — ${avg}/100 overall.`
+      : avg >= 55
+        ? `A workable picture — ${avg}/100 overall, with clear gaps.`
+        : `Real room to improve — ${avg}/100 overall.`,
+  );
+  parts.push(`Your strongest card is ${best.label} (${best.value}/100); ${worst.label} is the soft spot at ${worst.value}/100 — start there.`);
+  if (psi) parts.push(`Google's PageSpeed puts your mobile performance at ${psi.perf}/100.`);
+  if (pages > 1) parts.push(`We read ${pages} pages, so this covers more than your homepage.`);
+  else parts.push("This read is homepage-only — link more pages from it so visitors (and this audit) can go deeper.");
+  if (homeWords < 60) {
+    parts.push("Worth knowing: your homepage delivers very little text without JavaScript — some visitors and search engines will see a near-empty page.");
+  }
+  parts.push("Automated first look at public pages. For a full review, start a project and we read the whole funnel.");
+  return parts.join(" ");
 }
 
 function scoreFromHandle(handle: string): { scores: AuditScores; wins: string[] } {
@@ -220,19 +356,42 @@ export async function runAudit(input: string): Promise<AuditResult> {
     };
   }
 
-  const fetched = await fetchWithTimeout(normalized);
-  if (!fetched) {
+  const homeUrl = "https://" + normalized;
+  let origin = homeUrl;
+  try {
+    origin = new URL(homeUrl).origin;
+  } catch {
+    // normalizeInput guarantees a parseable host; fall back to the raw string
+  }
+
+  const [home, psi, blocked] = await Promise.all([
+    fetchWithTimeout(normalized),
+    pagespeedInsights(homeUrl).catch(() => null),
+    robotsDisallowsAll(origin).catch(() => false),
+  ]);
+  if (!home) {
     throw new Error("We could not read that site. Check the address and try again — we never show a made-up score.");
   }
-  const base = scoreFromHtml(fetched.html, fetched.ms);
+
+  // JS-only site: no title and near-zero text means we'd be scoring an empty shell.
+  const wordsHome = wordCount(home.html);
+  if (!/<title[^>]*>[^<]{5,}<\/title>/i.test(home.html) && wordsHome < 30) {
+    throw new Error("This site renders with JavaScript only, so we can't read it fairly. Try a specific page, or email us for a manual review — we never show a made-up score.");
+  }
+
+  const extraUrls = blocked ? [] : pickInternalPages(home.html, origin);
+  const settled = await Promise.allSettled(extraUrls.map((u) => fetchWithTimeout(u, 9000)));
+  const extra = settled.flatMap((r) => (r.status === "fulfilled" && r.value ? [{ url: r.value.finalUrl, html: r.value.html }] : []));
+
+  const base = scoreFromSite(home, extra, psi);
   const refined = await refineWithOpenAI(input.trim(), base);
   const final = refined ?? base;
   return {
     input: input.trim(),
-    normalized: fetched.finalUrl || normalized,
+    normalized: home.finalUrl || normalized,
     scores: final.scores,
     quickWins: final.wins.slice(0, 5),
-    notes: "Automated first look at public pages. For a full review, start a project and we read the whole funnel.",
+    notes: verdictText(final.scores, 1 + extra.length, wordsHome, psi),
     fetched: true,
     durationMs: Date.now() - start,
   };

@@ -5,7 +5,7 @@ import { v4 as uuid } from "uuid";
 import { runAudit } from "@/lib/audit";
 import { readCollection, writeCollection, getSettingsDoc } from "@/lib/store";
 import { rateLimit, clientIp } from "@/lib/api";
-import { notifyNewLead } from "@/lib/email";
+import { notifyNewLead, sendAuditReport } from "@/lib/email";
 
 function isEmail(s: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
@@ -50,12 +50,13 @@ export async function POST(req: NextRequest) {
     await writeCollection("audits", audits);
 
     if (body.email) {
+      const email = String(body.email).toLowerCase();
       const leads = await readCollection<any>("leads");
       leads.push({
         id: `lead-${uuid().slice(0, 8)}`,
         type: "audit",
         name: "",
-        email: String(body.email).toLowerCase(),
+        email,
         company: "",
         website: input,
         service: "AI Audit",
@@ -67,7 +68,8 @@ export async function POST(req: NextRequest) {
         createdAt: new Date().toISOString(),
       });
       await writeCollection("leads", leads);
-      await notifyNewLead({ type: "audit", email: String(body.email), website: input, message: record.id, auditId: record.id }).catch(() => null);
+      await notifyNewLead({ type: "audit", email, website: input, message: record.id, auditId: record.id }).catch(() => null);
+      await sendAuditReport(email, { input, scores: result.scores, quickWins: result.quickWins, notes: result.notes }).catch(() => null);
     }
 
     return NextResponse.json({ scores: result.scores, quickWins: result.quickWins, notes: result.notes, id: record.id });
