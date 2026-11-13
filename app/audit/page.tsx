@@ -1,123 +1,111 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { AuditForm } from "@/components/Audit";
 import { CloseCta, Marquee } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
+import { AboutMotion } from "@/components/zf/AboutMotion";
+
+const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
 export const metadata: Metadata = { title: "Free AI audit", description: "An honest marketing audit in 60 seconds. Five scores and quick wins." };
-
-const SCORES: [string, string][] = [
-  ["Brand Clarity", "Whether a new visitor can tell in seconds what you do, who it is for, and why it matters."],
-  ["Social Presence", "Whether your channels show a rhythm someone could follow — and what replies actually look like."],
-  ["Content Strategy", "Content pillars, cadence, and whether posts map to a plan rather than a mood."],
-  ["SEO Visibility", "The basics a search engine needs: titles, structure, and pages that answer real questions."],
-  ["Automation Readiness", "How much of your follow-up depends on memory — and where flows could carry it instead."],
-];
 
 export default async function AuditPage() {
   const content = await getPublicContent();
   const intro = content.page("audit", "intro");
-  const cta: any = content.page("shared", "cta");
+  const dims = content.page("audit", "dimensions");
+  const how = content.page("audit", "how");
+  const close = content.page("audit", "close");
+  const dimensions = (dims?.items || []) as { title: string; text: string }[];
+  const steps = (how?.steps || []) as { n: number; title: string; text: string }[];
 
   return (
-    <PageShell phase="night" mascotX={76} mascotScale={0.76}>
+    <PageShell phase="night" mascotX={76} mascotScale={0.76} className="zf-page--audit">
+      <AboutMotion />
       <div className="wrap">
         <section className="block" aria-labelledby="au-h">
-          <p className="kicker">{intro?.kicker || "Free AI audit"}</p>
-          <h1 className="section-title" id="au-h">
-            {intro?.headline || "An honest first look at your marketing."}
+          <p className="kicker" data-reveal>{intro?.kicker || "AI Marketing Audit"}</p>
+          <h1 className="section-title" id="au-h" data-reveal style={rv(90)}>
+            {intro?.headline || "Is Your Marketing as Good as You Think It Is?"}
           </h1>
-          <p className="lead">{intro?.body}</p>
-          <div className="grid g2 mt" style={{ alignItems: "start" }}>
-            <div className="card">
-              <AuditForm />
-            </div>
-            <div>
-              <div className="card">
-                <h3>What you get</h3>
-                <ul>
-                  <li>Five scores: Brand Clarity, Social Presence, Content Strategy, SEO Visibility, Automation Readiness.</li>
-                  <li>Quick wins you can act on this week.</li>
-                  <li>Optional emailed report — only if you ask.</li>
-                </ul>
-              </div>
-              <p className="zf-fineprint">
-                {intro?.privacy || "We store your input and scores to improve the tool and follow up only if you ask."}
-              </p>
-              <p className="mt">
-                <Link href="/contact" className="btn ghost">Start a project instead</Link>
-              </p>
-            </div>
-          </div>
+          {intro?.pullLine ? <p className="zf-pull" data-reveal style={rv(180)}>{intro.pullLine}</p> : null}
+          {intro?.body ? <p className="lead mt" data-reveal style={rv(260)}>{intro.body}</p> : null}
+          <p className="mt" data-reveal style={rv(340)}>
+            <a href={intro?.buttonLink || "#audit-form"} className="zf-btn">
+              {intro?.buttonLabel || "Run My Free Audit"} <span className="zf-arrow" aria-hidden="true">→</span>
+            </a>
+          </p>
         </section>
       </div>
 
       <div className="band-mist">
         <div className="wrap">
-          <section className="block" id="how" aria-labelledby="au-how-h" style={{ paddingTop: 48 }}>
-            <p className="kicker">01 · How it works</p>
-            <h2 className="section-title" id="au-how-h">One field. About sixty seconds.</h2>
-            <p className="lead">
-              The audit is deliberately blunt: it looks at the same five things a
-              new customer would, then tells you where the gaps are — in plain
-              language, with no pitch attached.
-            </p>
-            <div className="steps mt">
-              <div className="step">
-                <span className="n" aria-hidden="true">1</span>
-                <div>
-                  <strong>Share your website or social handle</strong>
-                  <p>One field, no account, no sales call. Whatever you use most is the right answer.</p>
-                </div>
-              </div>
-              <div className="step">
-                <span className="n" aria-hidden="true">2</span>
-                <div>
-                  <strong>The audit reviews five dimensions</strong>
-                  <p>Clarity, presence, content, search, and follow-up — scored for what they signal to a real customer.</p>
-                </div>
-              </div>
-              <div className="step">
-                <span className="n" aria-hidden="true">3</span>
-                <div>
-                  <strong>Read the scores and quick wins</strong>
-                  <p>Results land in about sixty seconds. Anything you want to fix starts with the lowest score first.</p>
-                </div>
-              </div>
+          <section className="block" id="audit-form" style={{ paddingTop: 48 }} aria-label="Run the audit">
+            <div className="card zf-audit-formcard" data-reveal>
+              <AuditForm />
             </div>
+            {intro?.privacy ? (
+              <p className="zf-fineprint" data-reveal style={{ textAlign: "center", maxWidth: 620, margin: "16px auto 0" }}>
+                {intro.privacy}
+              </p>
+            ) : null}
           </section>
 
-          <section className="block" id="scores" aria-labelledby="au-scores-h" style={{ paddingTop: 24 }}>
-            <p className="kicker">02 · The five scores</p>
-            <h2 className="section-title" id="au-scores-h">What each score is looking at.</h2>
-            <p className="lead">
-              Every score asks one honest question. If the answer is weak, that is
-              the fastest place to start.
-            </p>
-            <div className="steps mt">
-              {SCORES.map(([label, text], i) => (
-                <div className="step" key={label}>
-                  <span className="n" aria-hidden="true">{i + 1}</span>
-                  <div>
-                    <strong>{label}</strong>
-                    <p>{text}</p>
+          {dimensions.length > 0 ? (
+            <section className="block" id="dimensions" aria-labelledby="au-dim-h" style={{ paddingTop: 24 }}>
+              <p className="kicker" data-reveal>{dims?.kicker || "What You'll Discover"}</p>
+              <h2 className="section-title" id="au-dim-h" data-reveal style={rv(90)}>
+                {dims?.headline || "Five Dimensions. Five Reasons to Look Closer."}
+              </h2>
+              <div className="steps mt">
+                {dimensions.map((d, i) => (
+                  <div className="step" key={d.title} data-reveal style={rv(180 + i * 120)}>
+                    <span className="n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <div>
+                      <strong>{d.title}</strong>
+                      <p>{d.text}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </section>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          {steps.length > 0 ? (
+            <section className="block" id="how" aria-labelledby="au-how-h" style={{ paddingTop: 24 }}>
+              <p className="kicker" data-reveal>{how?.kicker || "How It Works"}</p>
+              <h2 className="section-title" id="au-how-h" data-reveal style={rv(90)}>
+                {how?.headline || "Simplicity Is a Virtue. So Is Saving Time."}
+              </h2>
+              <div className="steps mt">
+                {steps.map((st, i) => (
+                  <div className="step" key={st.n} data-reveal style={rv(180 + i * 120)}>
+                    <span className="n" aria-hidden="true">{String(st.n).padStart(2, "0")}</span>
+                    <div>
+                      <strong>{st.title}</strong>
+                      <p>{st.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt" data-reveal style={rv(340)}>
+                <a href={how?.buttonLink || "#audit-form"} className="zf-btn">
+                  {how?.buttonLabel || "Put My Marketing to the Test"} <span className="zf-arrow" aria-hidden="true">→</span>
+                </a>
+              </p>
+            </section>
+          ) : null}
         </div>
       </div>
 
-      <Marquee words={SCORES.map(([label]) => label)} />
+      <Marquee words={dimensions.map((d) => d.title)} />
 
       <CloseCta
-        kicker={cta?.kicker || "Start"}
-        headline={cta?.headline || "Let's build the engine."}
-        body={cta?.body || "A short call, a clear plan, and a start date within two weeks."}
-        primaryLabel={cta?.buttonLabel || "Start a project"}
-        primaryHref={cta?.buttonLink || "/contact"}
+        kicker={close?.kicker || "Start"}
+        headline={close?.headline || "Knowledge Is Power. Knowing What to Do With It Is Better."}
+        body={close?.body || "Your audit is a starting point, not a final verdict. Use the insights to refine your approach, strengthen your digital presence and make more informed marketing decisions. And if you'd like a second opinion, we're only a conversation away."}
+        primaryLabel={close?.buttonLabel || "Let's Talk Strategy"}
+        primaryHref={close?.buttonLink || "/contact"}
       />
     </PageShell>
   );
