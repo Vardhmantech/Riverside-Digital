@@ -19,19 +19,45 @@ touched by the one-time seed script.
 | Application mode | Production |
 | Application URL | temporary `*.hostingersite.com` subdomain first; real domain later |
 
-## Server setup (SSH)
+## Deploying over SSH (the repo is private — no git clone on the server)
 
-Enable SSH in hPanel (Advanced → SSH access), then in the application root:
+Ship a tarball of tracked files plus a locally-built `.next` (the server cannot
+build: the SWC rayon thread pool panics on Hostinger's shared cgroups — see
+Common issues).
+
+```powershell
+# local, repo root
+git archive -o riverside-deploy.tar.gz HEAD
+npm run build                       # fresh production build first
+tar -czf riverside-next.tar.gz .next
+scp -i ~/.ssh/hostinger_deploy -P 65002 riverside-deploy.tar.gz riverside-next.tar.gz u389649113@62.72.28.23:~/
+```
+
+On the server, Hostinger's Node.js panel does NOT run `~/domains/<sub>/nodejs`
+directly — it runs `~/domains/<sub>/hbuilds/current/nodejs` (`current` is a
+symlink into `hbuilds/versions/<uuid>/`, which also carries a
+`.metadata.json`). Deploy as a new version so the old one stays as rollback:
 
 ```bash
-git clone <your-org-repo-url> .
-cp .env.example .env
-nano .env          # fill: NEXT_PUBLIC_SITE_URL, ADMIN_JWT_SECRET, SMTP_*, OPENAI_API_KEY
-                   # plus the MySQL block below — BEFORE first start
-npm ci
-node scripts/seed-sql.mjs    # one-time: creates the tables + seeds from data/*.json
-npm run build
+D=~/domains/olivedrab-sardine-103981.hostingersite.com   # app subdomain
+UUID=<new-uuid>                                          # uuidgen or any unique id
+V=$D/hbuilds/versions/$UUID
+mkdir -p $V/nodejs $V/public_html
+tar -xzf ~/riverside-deploy.tar.gz -C $V/nodejs
+tar -xzf ~/riverside-next.tar.gz  -C $V/nodejs
+printf {"build_id":"$UUID","node_version":20,"entry_file":"server.js","app_type":"express","package_manager":"npm"} > $V/.metadata.json
+cp -a $D/nodejs/.env $V/nodejs/.env      # runtime secrets (never in git)
+ln -sfn versions/$UUID $D/hbuilds/current
+# bounce the supervisor — Restart button also works; tmp/restart.txt does NOT:
+for p in $(pgrep -f lsnode:); do case $(readlink /proc/$p/cwd 2>/dev/null) in
+  *olivedrab*) kill $p;; esac; done
 ```
+
+The supervisor (`lsnode`) respawns the app from `current/nodejs` within seconds.
+`.env` for production: same as local, but `MYSQL_HOST=srv1090.hstgr.io` and
+`NEXT_PUBLIC_SITE_URL=https://<subdomain>`. Node 20 lives off-PATH on the
+server: `export PATH=/opt/alt/alt-nodejs20/root/usr/bin:$PATH` (needed for
+`npm ci`, which still runs fine server-side — only `npm run build` cannot).
 
 MYSQL_* environment variables (values live in hPanel → Databases):
 
@@ -70,15 +96,11 @@ the first password change, the account in `admins` (MySQL) is the only one
 
 ## Redeploy
 
-```bash
-git pull
-npm ci
-npm run build
-```
-
-Then Node.js panel → **Restart**. Content now persists in MySQL across deploys;
-there is nothing in Git to merge per deploy. `npm run build` needs the MySQL
-allowlist (above) because public pages are prerendered from the database.
+Same tarball flow as above: fresh local build, new `hbuilds/versions/<uuid>`,
+repoint `current`, kill the `lsnode` process (or panel → **Restart**). Content
+persists in MySQL across deploys; there is nothing in Git to merge per deploy.
+The local build does not touch MySQL, so no allowlist is needed for it — but
+the deployed app must reach MySQL from the server (allowlist below).
 
 ## Connecting the real domain later
 
@@ -91,6 +113,13 @@ allowlist (above) because public pages are prerendered from the database.
 
 ## Common issues
 
+- **Server build panics — "The global thread pool has not been initialized."**
+  → SWC's rayon pool on a 64-core host exceeds the account's cgroup limits
+  (`RAYON_NUM_THREADS`/`SWC_NUM_THREADS` do not fix it). Don't build on the
+  server: build locally and ship `.next` (procedure above).
+- **Old app still served after replacing files** → `lsnode` keeps the old
+  process in memory; killing it (or panel Restart) is the only way it re-reads
+  `current`. Check which copy is live via `readlink /proc/<pid>/cwd`.
 - **Build fails / killed (out of memory)** → shared plans can OOM on build.
   Fallback: build locally (`npm ci && npm run build`), then upload the repo's
   `.next/` folder via SFTP alongside the source, and only run `node server.js`
