@@ -307,8 +307,10 @@ function scoreFromHandle(handle: string): { scores: AuditScores; wins: string[] 
 async function refineWithOpenAI(input: string, base: { scores: AuditScores; wins: string[] }): Promise<typeof base | null> {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return null;
+  // Any OpenAI-compatible endpoint works: Gemini AI Studio, Groq, OpenRouter.
+  const baseUrl = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\/+$/, "");
   try {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    const res = await fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({

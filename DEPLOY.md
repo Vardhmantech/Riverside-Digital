@@ -106,7 +106,8 @@ the deployed app must reach MySQL from the server (allowlist below).
 
 | Key | Effect |
 | --- | --- |
-| `OPENAI_API_KEY` | Audit scores/quick-wins get an LLM refinement pass (gpt-4o-mini, ~$0.01/audit). Without it the deterministic heuristics run alone. |
+| `OPENAI_API_KEY` | Audit scores/quick-wins get an LLM refinement pass (~$0.01/audit on OpenAI; free on Gemini/Groq). Without it the deterministic heuristics run alone. |
+| `OPENAI_BASE_URL` / `OPENAI_MODEL` | Point the refinement at a free OpenAI-compatible provider instead of OpenAI. Gemini AI Studio: `https://generativelanguage.googleapis.com/v1beta/openai` + `gemini-2.5-flash`. Groq: `https://api.groq.com/openai/v1` + `llama-3.3-70b-versatile`. |
 | `PAGESPEED_API_KEY` | Real Google PageSpeed (mobile) performance data in audits. Works keyless at low volume; the key raises the quota and the wait budget. |
 | `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS` | Turns on lead notifications AND the "Email me this report" delivery. Without SMTP both just log to console. |
 
