@@ -5179,7 +5179,8 @@ html.zf-deck-active .zf-footer { display: none; }
 /* Card reveal: scoped so the card's own transition (higher specificity) doesn't snap the opacity; hover lifts via `translate` so it never fights the reveal's `transform`. */
 .zf-page--about .card[data-reveal],
 .zf-page--services .card[data-reveal],
-.zf-page--audit .card[data-reveal] {
+.zf-page--audit .card[data-reveal],
+.zf-page--contact .card[data-reveal] {
   transition:
     opacity .8s var(--zf-ease-expo) var(--d, 0ms),
     transform .8s var(--zf-ease-expo) var(--d, 0ms),
@@ -5189,7 +5190,8 @@ html.zf-deck-active .zf-footer { display: none; }
 }
 .zf-page--about .card:hover,
 .zf-page--services .card:hover,
-.zf-page--audit .card:not(.zf-audit-formcard):hover {
+.zf-page--audit .card:not(.zf-audit-formcard):hover,
+.zf-page--contact .card:not(.zf-contact-formcard):hover {
   translate: 0 -4px;
   border-color: rgba(246, 184, 99, .5);
   background: linear-gradient(158deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04) 54%, rgba(4, 8, 14, .5));
@@ -5314,7 +5316,8 @@ html.zf-reduced [data-reveal] { opacity: 1; transform: none; transition: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   .zf-page--about .card:hover,
   .zf-page--services .card:hover,
-  .zf-page--audit .card:not(.zf-audit-formcard):hover { translate: none; }
+  .zf-page--audit .card:not(.zf-audit-formcard):hover,
+  .zf-page--contact .card:not(.zf-contact-formcard):hover { translate: none; }
   .zf-ab-cue i { animation: none !important; }
   html { scroll-behavior: auto; }
 }
@@ -5351,7 +5354,8 @@ html.zf-reduced .zf-reveal { transition-duration: .01ms !important; }
 html.zf-reduced [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 html.zf-reduced .zf-page--about .card:hover,
 html.zf-reduced .zf-page--services .card:hover,
-html.zf-reduced .zf-page--audit .card:not(.zf-audit-formcard):hover { translate: none; }
+html.zf-reduced .zf-page--audit .card:not(.zf-audit-formcard):hover,
+html.zf-reduced .zf-page--contact .card:not(.zf-contact-formcard):hover { translate: none; }
 html.zf-reduced .zf-ab-cover,
 html.zf-reduced .zf-ab-cue i { animation: none !important; }
 

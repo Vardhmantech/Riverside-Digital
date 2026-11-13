@@ -49,18 +49,18 @@ export function ContactForm() {
   return (
     <form onSubmit={submit} noValidate aria-label="Project enquiry form">
       <div className="field">
-        <label htmlFor="cf-name">Name</label>
+        <label htmlFor="cf-name">Your Name</label>
         <input id="cf-name" value={state.name} onChange={set("name")} autoComplete="name" required />
         {errors.name && <p className="error">{errors.name}</p>}
       </div>
       <div className="field">
-        <label htmlFor="cf-email">Email</label>
+        <label htmlFor="cf-email">Email Address</label>
         <input id="cf-email" type="email" value={state.email} onChange={set("email")} autoComplete="email" required />
         {errors.email && <p className="error">{errors.email}</p>}
       </div>
       <div className="grid g2">
         <div className="field">
-          <label htmlFor="cf-company">Company</label>
+          <label htmlFor="cf-company">Company Name</label>
           <input id="cf-company" value={state.company} onChange={set("company")} autoComplete="organization" />
         </div>
         <div className="field">
@@ -71,7 +71,7 @@ export function ContactForm() {
       </div>
       <div className="grid g2">
         <div className="field">
-          <label htmlFor="cf-service">Service interest</label>
+          <label htmlFor="cf-service">What Are You Looking For?</label>
           <select id="cf-service" value={state.service} onChange={set("service")}>
             <option value="">Choose one</option>
             {SERVICES.map((s) => (
@@ -80,7 +80,7 @@ export function ContactForm() {
           </select>
         </div>
         <div className="field">
-          <label htmlFor="cf-budget">Budget range</label>
+          <label htmlFor="cf-budget">Estimated Budget</label>
           <select id="cf-budget" value={state.budget} onChange={set("budget")}>
             <option value="">Choose one</option>
             {BUDGETS.map((b) => (
@@ -90,13 +90,13 @@ export function ContactForm() {
         </div>
       </div>
       <div className="field">
-        <label htmlFor="cf-message">What should change?</label>
+        <label htmlFor="cf-message">Tell Us What You Have in Mind</label>
         <textarea id="cf-message" value={state.message} onChange={set("message")} required />
         {errors.message && <p className="error">{errors.message}</p>}
       </div>
       {errors.form && <p className="error">{errors.form}</p>}
       <button className="btn primary" type="submit" disabled={sending}>
-        {sending ? "Sending…" : "Start a Conversation"}
+        {sending ? "Sending…" : "Send Us a Note"}
       </button>
     </form>
   );
