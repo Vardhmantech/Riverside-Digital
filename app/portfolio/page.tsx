@@ -1,87 +1,93 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
-import { PortfolioGrid } from "@/components/PortfolioGrid";
 import { CloseCta } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
+import { AboutMotion } from "@/components/zf/AboutMotion";
+import { WorkGrid } from "@/components/WorkGrid";
 
-export const metadata: Metadata = { title: "Portfolio", description: "Case studies by sector and service. Outcomes, not activity reports." };
+const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
+
+export const metadata: Metadata = {
+  title: "Work",
+  description:
+    "Six engagements, six industries. Brand, website, social and automation built as one engine — each tied to a number the owner cares about.",
+};
 
 export default async function PortfolioPage() {
   const content = await getPublicContent();
-  const sectors = ["Technology", "Agri", "Lifestyle", "Education", "Wellness", "Startup"];
+  const intro = content.page("portfolio", "intro");
+  const approach = content.page("portfolio", "approach");
+  const approachParas = (approach?.body || "")
+    .split("\n")
+    .filter(Boolean);
   const cta: any = content.page("shared", "cta");
+  const items = content.portfolio;
 
   return (
-    <PageShell phase="blue-hour" mascotX={69} mascotScale={0.8}>
+    <PageShell phase="blue-hour" mascotX={69} mascotScale={0.8} className="zf-page--portfolio">
+      <AboutMotion />
       <div className="wrap">
         <section className="block" aria-labelledby="pf-h">
-          <p className="kicker">Portfolio</p>
-          <h1 className="section-title" id="pf-h">Outcomes, not activity reports.</h1>
-          <p className="lead">
-            A story for each sector we work in. Every card carries a real
-            number — what actually changed — and opens into the full case study:
-            the challenge as we found it, what we did about it, and the results.
+          <p className="kicker" data-reveal>{intro?.kicker || "Work"}</p>
+          <h1 className="section-title" id="pf-h" data-reveal style={rv(90)}>
+            {intro?.headline || "Proof, Not Promises."}
+          </h1>
+          <p className="zf-pull" data-reveal style={rv(180)}>
+            {intro?.pullLine || "The numbers our clients can point at."}
+          </p>
+          <p className="lead mt" data-reveal style={rv(260)}>
+            {intro?.body ||
+              "Six engagements, six industries — brand, website, social and automation built as one engine, each tied to a metric the owner actually cares about. Open any card for the full story: what we walked into, what we changed, and what it moved."}
           </p>
         </section>
       </div>
 
       <div className="band-mist">
         <div className="wrap">
-          <section className="block" id="work" aria-labelledby="grid-h" style={{ paddingTop: 48 }}>
-            <p className="kicker">01 · Selected work</p>
-            <h2 className="section-title" id="grid-h">Filter by sector or service.</h2>
-            <p className="lead">
-              Every engagement below started the same way: one clear positioning
-              call, then a system that carries it — social, automation, brand —
-              until the numbers moved.
-            </p>
-            <div className="mt">
-              <PortfolioGrid items={content.portfolio} sectors={sectors} />
-            </div>
-          </section>
+          {items.length > 0 ? (
+            <section className="block" id="work" aria-label="Selected work" style={{ paddingTop: 48 }}>
+              <p className="kicker" data-reveal>01 · Selected work</p>
+              <div className="mt" data-reveal>
+                <WorkGrid items={items} />
+              </div>
+            </section>
+          ) : null}
 
-          <section className="block" id="how-to-read" aria-labelledby="read-h" style={{ paddingTop: 24 }}>
-            <p className="kicker">02 · How to read a case study</p>
-            <h2 className="section-title" id="read-h">Three parts, in order.</h2>
-            <p className="lead">
-              Each story is built the same way, so you can compare engagements
-              fairly — what we walked into, what we actually did, and what the
-              client could measure afterwards.
-            </p>
-            <div className="steps mt">
-              <div className="step">
-                <span className="n" aria-hidden="true">1</span>
-                <div>
-                  <strong>Challenge</strong>
-                  <p>The situation as we found it — unvarnished, in the client's own words before we changed anything.</p>
-                </div>
-              </div>
-              <div className="step">
-                <span className="n" aria-hidden="true">2</span>
-                <div>
-                  <strong>What we did</strong>
-                  <p>The specific moves: positioning, content systems, automations, and the cadence we ran them on.</p>
-                </div>
-              </div>
-              <div className="step">
-                <span className="n" aria-hidden="true">3</span>
-                <div>
-                  <strong>Results</strong>
-                  <p>Outcomes tied to the metric at the top of every card. Not posts shipped — what changed for customers.</p>
-                </div>
-              </div>
-            </div>
+          <section className="block" id="approach" aria-labelledby="approach-h" style={{ paddingTop: items.length > 0 ? 24 : 48 }}>
+            <p className="kicker" data-reveal>{approach?.kicker || "02 · How we work"}</p>
+            <h2 className="section-title" id="approach-h" data-reveal style={rv(90)}>
+              {approach?.headline || "One Call. One System. One Number."}
+            </h2>
+            {approachParas.length > 0
+              ? approachParas.map((line: string, i: number) => (
+                  <p className="zf-pf-manifesto" key={i} data-reveal style={rv(180 + i * 90)}>{line}</p>
+                ))
+              : (
+                <>
+                  <p className="zf-pf-manifesto" data-reveal style={rv(180)}>
+                    Every engagement starts the same way: a positioning call that settles what the brand should stand
+                    for, then a single system to carry it — content rhythm, site, follow-up automation — measured
+                    against one metric the owner cares about.
+                  </p>
+                  <p className="zf-pf-manifesto" data-reveal style={rv(270)}>
+                    No vanity post counts. When the number moves, the system keeps compounding.
+                  </p>
+                </>
+              )}
           </section>
 
           <section className="block" id="trusted" aria-labelledby="trusted-h" style={{ paddingTop: 24 }}>
-            <p className="kicker">03 · Trusted by</p>
-            <h2 className="section-title" id="trusted-h">Quiet, long partnerships.</h2>
-            <p className="lead">
-              Six engagements. Four industries. Two years median tenure.
+            <p className="kicker" data-reveal>03 · Trusted by</p>
+            <h2 className="section-title" id="trusted-h" data-reveal style={rv(90)}>
+              The Names Behind the Numbers.
+            </h2>
+            <p className="lead" data-reveal style={rv(180)}>
+              Six brands, six industries — the quiet part of the résumé.
             </p>
             <div className="logo-wall mt">
-              {content.clients.map((c: any) => (
-                <div className="logo-cell" key={c.id}>{c.name}</div>
+              {content.clients.map((c: any, i: number) => (
+                <div className="logo-cell" key={c.id} data-reveal style={rv(240 + i * 70)}>{c.name}</div>
               ))}
             </div>
           </section>

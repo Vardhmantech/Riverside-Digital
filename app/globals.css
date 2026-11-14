@@ -5197,6 +5197,218 @@ html.zf-deck-active .zf-footer { display: none; }
   background: linear-gradient(158deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04) 54%, rgba(4, 8, 14, .5));
 }
 
+/* — Work page: campaign cards — */
+.zf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 36px;
+}
+.zf-chip {
+  padding: 9px 18px;
+  border-radius: var(--zf-radius-pill, 999px);
+  border: 1px solid rgba(246, 241, 231, .22);
+  background: transparent;
+  color: rgba(246, 241, 231, .78);
+  font-family: var(--zf-body-font);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: border-color .3s ease, color .3s ease, background .3s ease;
+}
+.zf-chip:hover { color: var(--zf-white); border-color: rgba(246, 241, 231, .45); }
+.zf-chip.is-on { background: var(--zf-amber); border-color: var(--zf-amber); color: #17120a; }
+.zf-chip:focus-visible { outline: 2px solid var(--zf-amber); outline-offset: 2px; }
+
+.zf-pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 30px);
+}
+.zf-pf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(246, 241, 231, .12);
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(246, 241, 231, .03);
+  transition: translate .35s var(--zf-ease-expo), border-color .3s ease, background .3s ease;
+}
+.zf-pf-card:hover {
+  translate: 0 -6px;
+  border-color: rgba(246, 241, 231, .28);
+  background: rgba(246, 241, 231, .05);
+}
+/* Stretched link: the whole card navigates; slideshow controls sit above it. */
+.zf-pf-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.zf-pf-cover:focus-visible { outline: 3px solid var(--zf-amber); outline-offset: -3px; }
+
+.zf-pf-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b1018; }
+.zf-pf-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: clamp(18px, 2.4vw, 30px);
+  opacity: 0;
+  transition: opacity .6s var(--zf-ease-expo);
+}
+.zf-pf-slide.is-on { opacity: 1; }
+.zf-pf-slide--image,
+.zf-pf-slide--video { padding: 0; }
+.zf-pf-slide--image img,
+.zf-pf-slide--video video { width: 100%; height: 100%; object-fit: cover; }
+
+/* Authored cover slide — one tinted light sweep per sector until real media lands. */
+.zf-pf-slide--cover { background: linear-gradient(155deg, #141c28, #0a0f16 72%); }
+.zf-pf-card[data-sector="Technology"] .zf-pf-slide--cover { background: linear-gradient(160deg, rgba(56, 182, 255, .18), transparent 54%), linear-gradient(155deg, #131c29, #0a0f16); }
+.zf-pf-card[data-sector="Education"] .zf-pf-slide--cover { background: linear-gradient(160deg, rgba(246, 184, 99, .16), transparent 54%), linear-gradient(155deg, #1c1a12, #0a0f16); }
+.zf-pf-card[data-sector="Agri"] .zf-pf-slide--cover { background: linear-gradient(160deg, rgba(127, 176, 105, .17), transparent 54%), linear-gradient(155deg, #131c16, #0a0f16); }
+.zf-pf-card[data-sector="Lifestyle"] .zf-pf-slide--cover { background: linear-gradient(160deg, rgba(224, 135, 156, .16), transparent 54%), linear-gradient(155deg, #1c1318, #0a0f16); }
+.zf-pf-card[data-sector="Wellness"] .zf-pf-slide--cover { background: linear-gradient(160deg, rgba(95, 200, 184, .16), transparent 54%), linear-gradient(155deg, #121c1a, #0a0f16); }
+.zf-pf-card[data-sector="Startup"] .zf-pf-slide--cover { background: linear-gradient(160deg, rgba(155, 140, 255, .16), transparent 54%), linear-gradient(155deg, #15121f, #0a0f16); }
+
+.zf-pf-slide__sec {
+  font-family: var(--zf-body-font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--zf-amber);
+}
+.zf-pf-slide__name {
+  font-family: var(--zf-serif);
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+  line-height: 1.05;
+  color: var(--zf-white);
+}
+.zf-pf-slide__metric {
+  font-family: var(--zf-serif);
+  font-style: italic;
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  line-height: 1;
+  color: var(--zf-amber);
+}
+.zf-pf-slide__label {
+  max-width: 30ch;
+  font-family: var(--zf-body-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(246, 241, 231, .62);
+}
+.zf-pf-slide__tags {
+  font-family: var(--zf-serif);
+  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+  line-height: 1.3;
+  color: rgba(246, 241, 231, .85);
+}
+
+/* Slideshow controls */
+.zf-pf-ui {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.zf-pf-nav {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 241, 231, .28);
+  background: rgba(10, 14, 20, .55);
+  color: var(--zf-white);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background .3s ease, border-color .3s ease;
+}
+.zf-pf-nav:hover { background: rgba(10, 14, 20, .8); border-color: rgba(246, 241, 231, .5); }
+.zf-pf-nav:focus-visible { outline: 2px solid var(--zf-amber); outline-offset: 2px; }
+.zf-pf-dots { display: flex; gap: 7px; }
+.zf-pf-dot {
+  width: 8px;
+  height: 8px;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(246, 241, 231, .35);
+  background-clip: content-box;
+  cursor: pointer;
+  transition: width .3s var(--zf-ease-expo), background .3s ease;
+}
+.zf-pf-dot.is-on { width: 26px; background: var(--zf-amber); }
+.zf-pf-dot:focus-visible { outline: 2px solid var(--zf-amber); outline-offset: 2px; }
+
+.zf-pf-body { display: grid; gap: 6px; padding: clamp(16px, 2vw, 22px); }
+.zf-pf-sector {
+  margin: 0;
+  font-family: var(--zf-body-font);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--zf-amber);
+}
+.zf-pf-client {
+  margin: 0;
+  font-family: var(--zf-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--zf-white);
+}
+.zf-pf-tags {
+  margin: 0;
+  font-family: var(--zf-body-font);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(246, 241, 231, .55);
+}
+.zf-pf-proof {
+  margin: 4px 0 0;
+  font-family: var(--zf-body-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(246, 241, 231, .75);
+}
+.zf-pf-proof em {
+  margin-right: 6px;
+  font-family: var(--zf-serif);
+  font-style: italic;
+  font-size: 1.5em;
+  line-height: 1;
+  color: var(--zf-amber);
+}
+.zf-pf-manifesto {
+  max-width: 58ch;
+  margin: 0 0 16px;
+  font-family: var(--zf-serif);
+  font-size: clamp(1.28rem, 1.9vw, 1.66rem);
+  line-height: 1.55;
+  color: rgba(246, 241, 231, .85);
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .zf-pf-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* — Reading progress — */
 .zf-ab-meter {
   position: fixed;
@@ -5317,7 +5529,9 @@ html.zf-reduced [data-reveal] { opacity: 1; transform: none; transition: none; }
   .zf-page--about .card:hover,
   .zf-page--services .card:hover,
   .zf-page--audit .card:not(.zf-audit-formcard):hover,
-  .zf-page--contact .card:not(.zf-contact-formcard):hover { translate: none; }
+  .zf-page--contact .card:not(.zf-contact-formcard):hover,
+  .zf-page--portfolio .zf-pf-card:hover { translate: none; }
+  .zf-pf-slide { transition: none; }
   .zf-ab-cue i { animation: none !important; }
   html { scroll-behavior: auto; }
 }
@@ -5355,7 +5569,9 @@ html.zf-reduced [data-reveal] { opacity: 1 !important; transform: none !importan
 html.zf-reduced .zf-page--about .card:hover,
 html.zf-reduced .zf-page--services .card:hover,
 html.zf-reduced .zf-page--audit .card:not(.zf-audit-formcard):hover,
-html.zf-reduced .zf-page--contact .card:not(.zf-contact-formcard):hover { translate: none; }
+html.zf-reduced .zf-page--contact .card:not(.zf-contact-formcard):hover,
+html.zf-reduced .zf-page--portfolio .zf-pf-card:hover { translate: none; }
+html.zf-reduced .zf-pf-slide { transition: none; }
 html.zf-reduced .zf-ab-cover,
 html.zf-reduced .zf-ab-cue i { animation: none !important; }
 
