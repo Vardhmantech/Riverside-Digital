@@ -11,7 +11,7 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Campaigns grouped by brand: Anaptyss, WAGO India, Kajaria, Jindal Textile Industries — plus topical days, doodle explainers and emailers for IBM, HCLTech and Mastech.",
+    "Campaigns grouped by brand: Anaptyss, WAGO India, Kajaria, Jindal Textile Industries and Stylam — social-first creative with results tied to numbers.",
 };
 
 export default async function PortfolioPage() {
@@ -38,7 +38,7 @@ export default async function PortfolioPage() {
           </p>
           <p className="lead mt" data-reveal style={rv(260)}>
             {intro?.body ||
-              "Campaigns grouped by brand — Anaptyss, WAGO India, Kajaria, Jindal Textile Industries, plus topical days, doodle explainers and emailers for global tech brands. Every campaign, tied to a number or a named outcome. Open any card for the full story."}
+              "Campaigns grouped by brand — Anaptyss, WAGO India, Kajaria, Jindal Textile Industries and Stylam. Every campaign, tied to a number or a named outcome. Open any card for the full story: the challenge, the creative, and what it moved."}
           </p>
         </section>
       </div>
