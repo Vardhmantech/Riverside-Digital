@@ -127,18 +127,25 @@ function Card({ p }: { p: PfCardItem }) {
             <button type="button" className="zf-pf-nav" onClick={() => go(active - 1)} aria-label={`Previous slide — ${p.client}`}>
               ‹
             </button>
-            <div className="zf-pf-dots" role="group" aria-label={`${p.client} slides`}>
-              {slides.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className={`zf-pf-dot${i === active ? " is-on" : ""}`}
-                  aria-label={`Slide ${i + 1} of ${slides.length}`}
-                  aria-current={i === active}
-                  onClick={() => go(i)}
-                />
-              ))}
-            </div>
+            {slides.length > 12 ? (
+              // a 26-dot row would overflow the frame — swap dots for a counter
+              <span className="zf-pf-count" aria-live="polite">
+                {active + 1} / {slides.length}
+              </span>
+            ) : (
+              <div className="zf-pf-dots" role="group" aria-label={`${p.client} slides`}>
+                {slides.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`zf-pf-dot${i === active ? " is-on" : ""}`}
+                    aria-label={`Slide ${i + 1} of ${slides.length}`}
+                    aria-current={i === active}
+                    onClick={() => go(i)}
+                  />
+                ))}
+              </div>
+            )}
             <button type="button" className="zf-pf-nav" onClick={() => go(active + 1)} aria-label={`Next slide — ${p.client}`}>
               ›
             </button>

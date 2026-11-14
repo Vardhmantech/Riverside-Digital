@@ -5338,6 +5338,18 @@ html.zf-deck-active .zf-footer { display: none; }
 .zf-pf-nav:hover { background: rgba(10, 14, 20, .8); border-color: rgba(246, 241, 231, .5); }
 .zf-pf-nav:focus-visible { outline: 2px solid var(--zf-amber); outline-offset: 2px; }
 .zf-pf-dots { display: flex; gap: 7px; }
+.zf-pf-count {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--zf-white);
+  background: rgba(10, 14, 20, .55);
+  border: 1px solid rgba(246, 241, 231, .28);
+  border-radius: 999px;
+  padding: 7px 14px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
 .zf-pf-dot {
   width: 8px;
   height: 8px;
