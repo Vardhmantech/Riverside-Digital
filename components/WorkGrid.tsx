@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 
 /**
@@ -21,6 +22,7 @@ export type PfCardItem = {
   headlineMetric: string;
   metricLabel: string;
   media?: PfSlide[];
+  ratio?: string; // optional frame aspect (e.g. "16 / 9"); default 1:1
 };
 
 const AUTOPLAY_MS = 4200;
@@ -89,7 +91,7 @@ function Card({ p }: { p: PfCardItem }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="zf-pf-media">
+      <div className="zf-pf-media" style={p.ratio ? ({ aspectRatio: p.ratio } as CSSProperties) : undefined}>
         {slides.map((s, i) => (
           <div
             key={i}

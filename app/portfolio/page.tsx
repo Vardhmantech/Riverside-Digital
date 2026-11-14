@@ -11,7 +11,7 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Campaigns for Anaptyss, WAGO India and Mastech Digital — social-first creative and copywriting tied to numbers the business can point at.",
+    "Campaigns for Anaptyss, WAGO India, IBM and HCLTech — plus doodle explainers, emailers, music videos and independent film.",
 };
 
 export default async function PortfolioPage() {
