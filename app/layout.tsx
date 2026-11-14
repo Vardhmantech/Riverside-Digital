@@ -1,26 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, Figtree, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getPublicContent } from "@/lib/site";
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+// Self-hosted (latin): the Hostinger build box cannot reach fonts.googleapis.com
+const outfit = localFont({
+  src: "./fonts/outfit-var.woff2",
+  weight: "300 700",
   display: "swap",
   variable: "--font-outfit",
 });
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const figtree = localFont({
+  src: "./fonts/figtree-var.woff2",
+  weight: "300 600",
   display: "swap",
   variable: "--font-figtree",
 });
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const instrument = localFont({
+  src: [
+    { path: "./fonts/instrument-serif-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-400-italic.woff2", weight: "400", style: "italic" },
+  ],
   display: "swap",
   variable: "--font-instrument",
 });
