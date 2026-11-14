@@ -11,7 +11,7 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Six engagements, six industries. Brand, website, social and automation built as one engine — each tied to a number the owner cares about.",
+    "Campaigns for Anaptyss, WAGO India and Mastech Digital — social-first creative and copywriting tied to numbers the business can point at.",
 };
 
 export default async function PortfolioPage() {
@@ -38,7 +38,7 @@ export default async function PortfolioPage() {
           </p>
           <p className="lead mt" data-reveal style={rv(260)}>
             {intro?.body ||
-              "Six engagements, six industries — brand, website, social and automation built as one engine, each tied to a metric the owner actually cares about. Open any card for the full story: what we walked into, what we changed, and what it moved."}
+              "Five campaigns, three industries — social-first creative, copywriting and campaign systems, each tied to a number the business actually cares about. Open any card for the full story: the challenge, the creative, and what it moved."}
           </p>
         </section>
       </div>
@@ -83,7 +83,7 @@ export default async function PortfolioPage() {
               The Names Behind the Numbers.
             </h2>
             <p className="lead" data-reveal style={rv(180)}>
-              Six brands, six industries — the quiet part of the résumé.
+              The brands behind the campaigns — the quiet part of the résumé.
             </p>
             <div className="logo-wall mt">
               {content.clients.map((c: any, i: number) => (

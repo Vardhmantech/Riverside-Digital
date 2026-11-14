@@ -5245,7 +5245,7 @@ html.zf-deck-active .zf-footer { display: none; }
 .zf-pf-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .zf-pf-cover:focus-visible { outline: 3px solid var(--zf-amber); outline-offset: -3px; }
 
-.zf-pf-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b1018; }
+.zf-pf-media { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #0b1018; }
 .zf-pf-slide {
   position: absolute;
   inset: 0;
