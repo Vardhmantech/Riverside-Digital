@@ -128,8 +128,9 @@ function Card({ p }: { p: PfCardItem }) {
             {s.kind === "video" && (
               <video src={(s as any).src} poster={(s as any).poster} muted loop playsInline preload="metadata" />
             )}
-            {s.kind === "youtube" && i === active && (s as any).id && (
-              // mounted only while active so leaving the slide stops playback
+            {s.kind === "youtube" && visible && i === active && (s as any).id && (
+              // mounted only while the card is on screen and its slide is active —
+              // leaving the viewport or the slide unmounts it and stops playback
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${(s as any).id}?autoplay=1&mute=1&loop=1&playlist=${(s as any).id}&playsinline=1&rel=0`}
                 title={(s as any).title || `${p.client} film`}
