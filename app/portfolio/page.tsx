@@ -11,7 +11,7 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Campaigns grouped by brand: Anaptyss, WAGO India, Kajaria, Jindal Textile Industries and Stylam — social-first creative with results tied to numbers.",
+    "Campaigns grouped by brand: Anaptyss, WAGO India, Kajaria, Jindal Textile Industries, Stylam and Prism7 Group — plus brand films for Dettol, Rallis India and Dhanuka Agritech.",
 };
 
 export default async function PortfolioPage() {
@@ -38,7 +38,7 @@ export default async function PortfolioPage() {
           </p>
           <p className="lead mt" data-reveal style={rv(260)}>
             {intro?.body ||
-              "Campaigns grouped by brand — Anaptyss, WAGO India, Kajaria, Jindal Textile Industries and Stylam. Every campaign, tied to a number or a named outcome. Open any card for the full story: the challenge, the creative, and what it moved."}
+              "Campaigns grouped by brand — Anaptyss, WAGO India, Kajaria, Jindal Textile Industries, Stylam and Prism7 Group, plus brand films for Dettol, Rallis India and Dhanuka Agritech. Every campaign, tied to a number or a named outcome. Open any card for the full story: the challenge, the creative, and what it moved."}
           </p>
         </section>
       </div>
