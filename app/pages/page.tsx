@@ -19,10 +19,6 @@ const site: [string, string][] = [
 
 export default async function PageIndex() {
   const content = await getPublicContent();
-  const work: [string, string][] = content.portfolio.map((p) => [
-    `/portfolio/${p.slug}`,
-    `${p.client} — ${p.sector} case study`,
-  ]);
   const cta: any = content.page("shared", "cta");
 
   return (
@@ -52,24 +48,6 @@ export default async function PageIndex() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </section>
-
-          <section className="block" id="cases" aria-labelledby="cs-h" style={{ paddingTop: 24 }}>
-            <p className="kicker">02 · Case studies</p>
-            <h2 className="section-title" id="cs-h">Every live write-up.</h2>
-            <div className="card mt">
-              {work.length === 0 ? (
-                <p>No projects published yet — add them in /admin/portfolio.</p>
-              ) : (
-                <ul>
-                  {work.map(([href, label]) => (
-                    <li key={href}>
-                      <a href={href}>{href}</a> — {label}
-                    </li>
-                  ))}
-                </ul>
-              )}
             </div>
           </section>
         </div>

@@ -71,7 +71,7 @@ export default function PortfolioAdmin() {
           <div className="row">
             <button className="btn primary small" onClick={() => save(p)}>Save</button>
             <button className="btn ghost small" onClick={() => del(p.id)}>Delete</button>
-            <a className="btn ghost small" href={p.slug ? `/portfolio/${p.slug}` : "/portfolio"} target="_blank" rel="noreferrer">View on site</a>
+            <a className="btn ghost small" href="/portfolio" target="_blank" rel="noreferrer">View on site</a>
           </div>
         </div>
       ))}

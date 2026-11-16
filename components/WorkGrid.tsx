@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import Link from "next/link";
 
 /**
  * Work page campaign cards — MCG-style media-first grid.
@@ -179,7 +178,6 @@ function Card({ p }: { p: PfCardItem }) {
           <em>{p.headlineMetric}</em> {p.metricLabel}
         </p>
       </div>
-      <Link href={`/portfolio/${p.slug}`} className="zf-pf-cover" aria-label={`${p.client} — ${p.headlineMetric} ${p.metricLabel}`} />
     </article>
   );
 }

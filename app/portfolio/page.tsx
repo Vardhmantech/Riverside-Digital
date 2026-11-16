@@ -38,7 +38,7 @@ export default async function PortfolioPage() {
           </p>
           <p className="lead mt" data-reveal style={rv(260)}>
             {intro?.body ||
-              "Campaigns grouped by brand — Anaptyss, WAGO India, Prism7 Group, Kajaria, Jindal Textile Industries, plus brand films for Dettol, Rallis India and Dhanuka Agritech. Every campaign, tied to a number or a named outcome. Open any card for the full story: the challenge, the creative, and what it moved."}
+              "Campaigns grouped by brand — Anaptyss, WAGO India, Prism7 Group, Kajaria, Jindal Textile Industries, plus brand films for Dettol, Rallis India and Dhanuka Agritech. Every campaign, tied to a number or a named outcome."}
           </p>
         </section>
       </div>
