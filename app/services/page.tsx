@@ -5,8 +5,11 @@ import { getPublicContent } from "@/lib/site";
 import { CloseCta, Marquee } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
+import { PointIcon } from "@/components/zf/icons";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
+// How-we-work steps: Define, Design, Deliver, Develop.
+const HOW_KINDS = ["define", "design", "deliver", "develop"];
 
 export const metadata: Metadata = { title: "Services", description: "Three disciplines. One unified system: social media, AI automation, and brand." };
 
@@ -82,7 +85,7 @@ export default async function ServicesPage() {
           <div className="steps mt">
             {(how?.steps || []).map((st: any, i: number) => (
               <div className="step" key={st.n} data-reveal style={rv(380 + i * 120)}>
-                <span className="n" aria-hidden="true">{String(st.n).padStart(2, "0")}</span>
+                <span className="n" aria-hidden="true"><PointIcon kind={HOW_KINDS[i] || "define"} /></span>
                 <div>
                   <strong>{st.title}</strong>
                   <p>{st.text}</p>

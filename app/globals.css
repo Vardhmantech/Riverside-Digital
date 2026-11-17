@@ -314,6 +314,7 @@ a.card:hover, .card.lift:hover { transform: translateY(-2px); border-color: var(
 .steps { counter-reset: step; display: grid; gap: 14px; }
 .step { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 18px; }
 .step .n { width: 44px; height: 44px; border-radius: 50%; background: var(--abyss); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; }
+.step .n svg { display: block; width: 20px; height: 20px; color: var(--zf-amber, #f6b863); }
 
 /* ── Admin panel — clean white theme ─────────────────────────────────────── */
 body:has(.admin-shell) .site-chrome { display: none; }
@@ -821,6 +822,8 @@ html.lenis, html.lenis body { height: auto; }
 .audit-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0; }
 @media (max-width: 760px) { .audit-steps { grid-template-columns: 1fr; } }
 .audit-steps div { background: rgba(255,255,255,.06); border: 1px solid rgba(191,230,255,.18); border-radius: 16px; padding: 14px 16px; }
+.audit-steps .aj-step__ico { display: inline-flex; width: 20px; height: 20px; margin-bottom: 6px; color: var(--zf-amber, #f6b863); }
+.audit-steps .aj-step__ico svg { display: block; width: 100%; height: 100%; }
 .audit-steps strong { display: block; font-family: var(--font-display); color: #fff; }
 .audit-steps span { color: #BFD6EC; font-size: 14px; }
 /* Proof glow-up */
@@ -3068,16 +3071,27 @@ html.zf-deck-active .zf-footer { display: none; }
   box-shadow: 0 18px 44px rgba(4, 8, 14, .22);
 }
 .zf-bento:first-child { grid-column: 1 / -1; }
-/* Bento is an image wall now — cells are empty slots until client art lands;
-   drop <img> inside .zf-bento--media with object-fit: cover when it does. */
-.zf-bento--media { padding: 12px; aspect-ratio: 4 / 3; }
+/* Bento is an image wall — real campaign art with a caption tag per cell. */
+.zf-bento--media { padding: 0; aspect-ratio: 4 / 3; position: relative; overflow: hidden; }
 .zf-bento--media:first-child { aspect-ratio: 16 / 9; }
-.zf-bento__num {
+.zf-bento--media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.zf-bento--media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 17, 0) 46%, rgba(7, 11, 17, .58) 100%);
+}
+.zf-bento__tag {
+  position: absolute;
+  left: 16px;
+  bottom: 13px;
+  z-index: 1;
   font-family: var(--zf-sans);
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: .22em;
-  color: var(--zf-amber);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--zf-white);
 }
 @media (max-width: 1100px) {
   .zf-about { flex-direction: column; align-items: flex-start; gap: 30px; }
@@ -3236,12 +3250,6 @@ html.zf-deck-active .zf-footer { display: none; }
   transform: translateY(-6px);
   border-color: rgba(246, 184, 99, .52);
   background: linear-gradient(158deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .045));
-}
-.zf-service-card__num {
-  font-family: var(--zf-body-font);
-  font-size: 12px;
-  letter-spacing: .2em;
-  color: rgba(246, 241, 231, .42);
 }
 .zf-service-card__icon { display: block; width: 34px; height: 34px; margin: 16px 0 auto; color: var(--zf-amber); }
 .zf-service-card__icon svg { display: block; width: 100%; height: 100%; }
@@ -3522,16 +3530,13 @@ html.zf-deck-active .zf-footer { display: none; }
   border-radius: 50%;
   border: 1px solid rgba(246, 184, 99, .6);
   background: linear-gradient(160deg, rgba(30, 24, 15, .94), rgba(12, 10, 7, .94));
-  font-family: var(--zf-display-font);
-  font-style: normal;
-  font-size: 12px;
-  letter-spacing: .08em;
   color: var(--zf-amber);
   box-shadow:
     0 0 0 5px rgba(7, 11, 17, .55),
     0 4px 14px rgba(0, 0, 0, .35),
     inset 0 1px 0 rgba(255, 235, 200, .14);
 }
+.zf-audit__coin svg { width: 18px; height: 18px; }
 .zf-audit__steps strong {
   font-family: var(--zf-body-font);
   font-size: 12px;
@@ -4672,13 +4677,13 @@ html.zf-deck-active .zf-footer { display: none; }
   }
   .zf-about__copy .zf-eyebrow {
     gap: 14px;
-    margin-bottom: 22px;
+    margin-bottom: 16px;
     font-size: 12px;
   }
   .zf-about__copy .zf-eyebrow__mark { width: 38px; }
-  .zf-about__headline { margin-bottom: 22px; }
+  .zf-about__headline { margin-bottom: 16px; }
   .zf-about__line { white-space: normal; }
-  .zf-about__body { max-width: 34rem; font-size: 1rem; line-height: 1.65; }
+  .zf-about__body { max-width: 34rem; font-size: .95rem; line-height: 1.55; }
   .zf-about__actions { margin-top: 24px; }
   .zf-about__scroll { display: none; }
   .zf-facts { grid-template-columns: 1fr 1fr; }
@@ -4752,8 +4757,11 @@ html.zf-deck-active .zf-footer { display: none; }
   .zf-menu { padding-top: calc(var(--zf-header-h) + 30px); }
 
   .zf-slide__inner { padding-left: 20px; padding-right: 20px; }
-  .zf-deck { --zf-head-size: clamp(2.3rem, 10.6vw, 3.2rem); }
-  .zf-home__body { max-width: none; font-size: .98rem; }
+  /* Quieter mobile voice: smaller headline, calmer body, tighter vertical gaps. */
+  .zf-deck { --zf-head-size: clamp(1.9rem, 8.6vw, 2.7rem); }
+  .zf-slide .zf-h2 { margin-bottom: 18px; }
+  .zf-body { font-size: .95rem; line-height: 1.6; }
+  .zf-home__body { max-width: none; font-size: .93rem; line-height: 1.6; }
   .zf-home__trust { font-size: 10px; gap: 9px; }
   .zf-home__stat { margin-top: 14px; }
   .zf-home__stat-value { font-size: 24px; }
@@ -4800,7 +4808,8 @@ html.zf-deck-active .zf-footer { display: none; }
   .zf-sample__rows { width: 100%; }
 
   /* Work: keep the results strip above the fixed rail on phones */
-  .zf-slide-head { margin-bottom: 20px; gap: 12px; }
+  .zf-slide-head { margin-bottom: 16px; gap: 10px; }
+  .zf-service-card p { line-height: 1.5; }
   .zf-work__main { gap: 12px; }
   .zf-carousel__track { padding-bottom: 6px; }
   .zf-carousel__controls { padding-top: 0; }
@@ -4873,6 +4882,10 @@ html.zf-deck-active .zf-footer { display: none; }
    A bright paper spread. The living landscape opens the page; the reading
    happens on warm paper in an asymmetric editorial grid.
    ========================================================================== */
+
+/* Engagement details sit tight under the what-happens-next steps, not adrift. */
+.zf-page--contact #next { padding-bottom: 28px; }
+.zf-page--contact #details { padding-top: 6px; padding-bottom: 72px; }
 
 .zf-page--about {
   background: transparent;

@@ -5,8 +5,12 @@ import { AuditForm } from "@/components/Audit";
 import { CloseCta, Marquee } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
+import { PointIcon } from "@/components/zf/icons";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
+// Five audit dimensions share the score categories; the how-steps mirror the deck.
+const DIM_KINDS = ["eye", "people", "layout", "search", "bot"];
+const HOW_KINDS = ["enter", "scan", "star"];
 
 export const metadata: Metadata = { title: "Free AI audit", description: "An honest marketing audit in 60 seconds. Five scores and quick wins." };
 
@@ -60,7 +64,7 @@ export default async function AuditPage() {
               <div className="steps mt">
                 {dimensions.map((d, i) => (
                   <div className="step" key={d.title} data-reveal style={rv(180 + i * 120)}>
-                    <span className="n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="n" aria-hidden="true"><PointIcon kind={DIM_KINDS[i] || "search"} /></span>
                     <div>
                       <strong>{d.title}</strong>
                       <p>{d.text}</p>
@@ -80,7 +84,7 @@ export default async function AuditPage() {
               <div className="steps mt">
                 {steps.map((st, i) => (
                   <div className="step" key={st.n} data-reveal style={rv(180 + i * 120)}>
-                    <span className="n" aria-hidden="true">{String(st.n).padStart(2, "0")}</span>
+                    <span className="n" aria-hidden="true"><PointIcon kind={HOW_KINDS[i] || "star"} /></span>
                     <div>
                       <strong>{st.title}</strong>
                       <p>{st.text}</p>

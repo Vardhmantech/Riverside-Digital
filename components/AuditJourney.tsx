@@ -4,6 +4,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Currents } from "./RealWaves";
+import { StepIcon } from "./zf/Slides";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,9 +17,9 @@ const CATS = [
 ];
 
 const STEPS = [
-  { t: "01 · Enter", d: "Website or handle. No signup." },
-  { t: "02 · Scan", d: "Five scores in about a minute." },
-  { t: "03 · Win", d: "Quick wins for this week." },
+  { t: "Enter", d: "Website or handle. No signup." },
+  { t: "Scan", d: "Five scores in about a minute." },
+  { t: "Win", d: "Quick wins for this week." },
 ];
 
 export type AuditJourneyCopy = {
@@ -102,8 +103,11 @@ export function AuditJourney({
                 {copy.body}
               </p>
               <div className="audit-steps">
-                {STEPS.map((s) => (
+                {STEPS.map((s, i) => (
                   <div key={s.t} className="aj-step on">
+                    <i className="aj-step__ico" aria-hidden="true">
+                      <StepIcon i={i} />
+                    </i>
                     <strong>{s.t}</strong>
                     <span>{s.d}</span>
                   </div>

@@ -4,8 +4,11 @@ import { getPublicContent } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
+import { PointIcon } from "@/components/zf/icons";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
+// Icons per "what happens next" step — reply, conversation, course.
+const STEP_KINDS = ["reply", "chat", "compass"];
 
 export const metadata: Metadata = { title: "Contact", description: "Tell us where you are, where you'd like to go and what's standing in the way. We reply within one business day." };
 
@@ -64,7 +67,7 @@ export default async function ContactPage() {
               <div className="steps mt">
                 {steps.map((st, i) => (
                   <div className="step" key={st.n} data-reveal style={rv(180 + i * 120)}>
-                    <span className="n" aria-hidden="true">{String(st.n).padStart(2, "0")}</span>
+                    <span className="n" aria-hidden="true"><PointIcon kind={STEP_KINDS[i] || "chat"} /></span>
                     <div>
                       <strong>{st.title}</strong>
                       <p>{st.text}</p>

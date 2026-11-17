@@ -98,6 +98,35 @@ function ServiceIcon({ i }: { i: number }) {
   );
 }
 
+/* Step icons for the audit journey — points carry icons, not numbers. */
+export function StepIcon({ i }: { i: number }) {
+  if (i % 3 === 1) {
+    // scan — radar sweep
+    return (
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="3" stroke="currentColor" strokeWidth="1.3" />
+        <path d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M4.7 4.7l2 2M13.3 13.3l2 2" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" opacity=".55" />
+      </svg>
+    );
+  }
+  if (i % 3 === 2) {
+    // win — laurel star
+    return (
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 3l1.9 3.9 4.3.6-3.1 3 .7 4.2L10 12.7l-3.8 2 .7-4.2-3.1-3 4.3-.6L10 3z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  // enter — door with arrow
+  return (
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M8 3.5h8.5v13H8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 10h8M8.5 7.5L11 10l-2.5 2.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function HomeSlide({ intro }: { intro: PageDoc }) {
   const headline = intro?.headline || "We Turn Brands Into Movements.";
   const lower = headline.toLowerCase();
@@ -181,10 +210,10 @@ export function AboutSlide({ story }: { story: PageDoc }) {
       </div>
 
       <div className="zf-about__bento zf-reveal" style={{ "--d": 3 } as CSSProperties}>
-        {[0, 1, 2].map((i) => (
-          <article className="zf-bento zf-bento--media" key={i}>
-            <span className="zf-bento__num">{String(i + 1).padStart(2, "0")}</span>
-            {/* shortcut: image slots — drop <img> into each cell when the client art lands */}
+        {BENTO.map((b) => (
+          <article className="zf-bento zf-bento--media" key={b.tag}>
+            <img src={b.src} alt={b.alt} loading="lazy" />
+            <span className="zf-bento__tag">{b.tag}</span>
           </article>
         ))}
       </div>
@@ -192,6 +221,13 @@ export function AboutSlide({ story }: { story: PageDoc }) {
     </div>
   );
 }
+
+/* Real campaign art in the About image wall — pulled from the live portfolio. */
+const BENTO = [
+  { src: "/work/kajaria/kajaria-1.jpeg", tag: "Kajaria · Crayons Series", alt: "Kajaria Crayons Series laminate campaign creative" },
+  { src: "/work/jindal/jindal-1.jpeg", tag: "Jindal Textile · Brand campaign", alt: "Jindal Textile yarn-heart brand campaign creative" },
+  { src: "/work/stylm/stylm-1.jpeg", tag: "Stylam · Laminate art", alt: "Stylam awareness-ribbon laminate creative" },
+];
 
 export function ServicesSlide({
   intro,
@@ -230,9 +266,6 @@ export function ServicesSlide({
             style={{ "--d": 2 + i, "--arc": i } as CSSProperties}
             aria-label={`${s.title}. Read more about this service.`}
           >
-            <span className="zf-service-card__num" aria-hidden="true">
-              0{i + 1}
-            </span>
             <span className="zf-service-card__icon" aria-hidden="true">
               <ServiceIcon i={i} />
             </span>
@@ -310,9 +343,9 @@ export function AuditSlide({
   const scores: number[] = audit?.sampleScores || [78, 64, 71, 69, 58];
   const overall = Math.round(scores.reduce((a: number, b: number) => a + b, 0) / Math.max(scores.length, 1));
   const steps = [
-    { n: "01", title: "Enter", desc: "Website or handle. No signup." },
-    { n: "02", title: "Scan", desc: "Five scores in about a minute." },
-    { n: "03", title: "Win", desc: "Quick wins for this week." },
+    { title: "Enter", desc: "Website or handle. No signup." },
+    { title: "Scan", desc: "Five scores in about a minute." },
+    { title: "Win", desc: "Quick wins for this week." },
   ];
 
   return (
@@ -329,10 +362,10 @@ export function AuditSlide({
           </p>
 
           <div className="zf-audit__steps zf-reveal" style={{ "--d": 3 } as CSSProperties}>
-            {steps.map((s) => (
-              <div key={s.n}>
+            {steps.map((s, i) => (
+              <div key={s.title}>
                 <i className="zf-audit__coin" aria-hidden="true">
-                  {s.n}
+                  <StepIcon i={i} />
                 </i>
                 <strong>{s.title}</strong>
                 <span>{s.desc}</span>
