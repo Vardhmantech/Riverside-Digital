@@ -69,6 +69,32 @@ function scrollableAt(target: EventTarget | null, deltaY: number) {
   return null;
 }
 
+/* Fit each slide to one screen so a scroll always means "next slide":
+   scale the slide body down (never below MIN_FIT) until it fits; a slide
+   that still can't fit keeps an inner scroll as a last resort. */
+const MIN_FIT = 0.72;
+function fitSlides(sections: (HTMLElement | null)[]) {
+  for (const sec of sections) {
+    const sc = sec?.querySelector<HTMLElement>(".zf-slide__scroll");
+    const inner = sc?.firstElementChild as HTMLElement | null;
+    const body = inner?.querySelector<HTMLElement>(".zf-slide-body");
+    if (!sc || !inner || !body) continue;
+    body.style.zoom = "";
+    sc.classList.remove("is-overflowing");
+    const cs = window.getComputedStyle(inner);
+    const avail = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    let z = 1;
+    for (let i = 0; i < 5; i++) {
+      const h = body.getBoundingClientRect().height;
+      if (h <= avail + 1 || z <= MIN_FIT) break;
+      z = Math.max(MIN_FIT, z * (avail / h) - 0.005);
+      body.style.zoom = String(z);
+    }
+    if (body.getBoundingClientRect().height > avail + 1) sc.classList.add("is-overflowing");
+    sc.scrollTop = 0;
+  }
+}
+
 function anyScrollable(target: EventTarget | null) {
   let el = target as HTMLElement | null;
   while (el && el !== document.body && el !== document.documentElement) {
@@ -280,6 +306,7 @@ export function ZebrafantDeck({
 
     // The mascot always arrives from the left: start it just off-screen and
     // walk it in once the boot veil lifts.
+    fitSlides(slideRefs.current);
     const bootFit = measureFit(start);
     if (isReduced) {
       setDisplayX(slide.mascotX);
@@ -294,7 +321,9 @@ export function ZebrafantDeck({
       });
     }
     // Fonts and images can shift text after boot; settle the spot again.
+    document.fonts?.ready.then(() => fitSlides(slideRefs.current));
     after(3300, () => {
+      fitSlides(slideRefs.current);
       if (animatingRef.current) return;
       setWalkDuration(700);
       setFit(measureFit(currentRef.current));
@@ -303,6 +332,7 @@ export function ZebrafantDeck({
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
+        fitSlides(slideRefs.current);
         if (animatingRef.current) return;
         setWalkDuration(500);
         setFit(measureFit(currentRef.current));

@@ -5724,3 +5724,66 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
     bottom .7s var(--zf-ease-sine),
     width .7s var(--zf-ease-sine);
 }
+
+/* One scroll = one slide: slides no longer scroll inside. The deck's fit step
+   (Deck.tsx fitSlides) scales a slide down a little when it is still too tall;
+   only a slide that cannot fit even then keeps an inner scroll. */
+.zf-deck .zf-slide__scroll { overflow-y: hidden; }
+.zf-deck .zf-slide__scroll.is-overflowing { overflow-y: auto; }
+@media (max-width: 1100px) {
+  .zf-founders__copy { flex: none; }
+}
+@media (max-width: 640px) {
+  .zf-deck .zf-slide .zf-slide__inner,
+  .zf-deck #about .zf-slide__inner {
+    padding-top: calc(var(--zf-header-h) + 14px);
+    padding-bottom: calc(var(--zf-rail-h) + 56px);
+  }
+  /* About: the image wall becomes one row of thumbnails. */
+  .zf-deck .zf-about { gap: 18px; }
+  .zf-deck .zf-about__bento { grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+  .zf-deck .zf-about__bento .zf-bento:first-child { grid-column: auto; }
+  .zf-deck .zf-about__bento .zf-bento--media,
+  .zf-deck .zf-about__bento .zf-bento--media:first-child { aspect-ratio: 1; border-radius: 12px; }
+  .zf-deck .zf-about__bento .zf-bento__tag { display: none; }
+  .zf-deck .zf-about__actions { margin-top: 18px; }
+  /* Services: compact rows — icon beside the title. */
+  .zf-deck .zf-service-card {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+  .zf-deck .zf-service-card__icon { grid-row: 1 / span 3; margin: 2px 0 0; width: 30px; }
+  .zf-deck .zf-service-card h3,
+  .zf-deck .zf-service-card p { margin: 0; }
+  .zf-deck .zf-service-card__link { margin-top: 2px; }
+  .zf-deck .zf-service-row { gap: 10px; }
+  /* Audit: the sample score panel is decoration — phones keep the steps. */
+  .zf-deck .zf-audit .zf-sample { display: none; }
+  /* Contact: pair the fields and put the direct line on one row. */
+  .zf-deck .zf-contact__aside { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; }
+  .zf-deck .zf-contact__aside { margin-top: 14px; }
+  .zf-deck .zf-contact { gap: 14px; }
+  .zf-deck .zf-contact__form { padding: 14px 16px; }
+  .zf-deck .zf-contact__form form { grid-template-columns: 1fr 1fr; gap: 8px 10px; align-items: end; }
+  .zf-deck .zf-contact__form form .grid.g2 { display: contents; }
+  .zf-deck .zf-contact__form form > .field:has(textarea),
+  .zf-deck .zf-contact__form form > button { grid-column: 1 / -1; }
+  .zf-deck .zf-contact__form .field { margin: 0; }
+  .zf-deck .zf-contact__form label { font-size: 10px; letter-spacing: .1em; margin-bottom: 4px; }
+  .zf-deck .zf-contact__form .help { display: none; }
+  .zf-deck .zf-contact__form input,
+  .zf-deck .zf-contact__form select { height: 38px; min-height: 38px; }
+  .zf-deck .zf-contact__form textarea { min-height: 50px; height: 50px; }
+}
+/* Short laptop screens: give the slide body the height, not the padding. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .zf-deck .zf-slide .zf-slide__inner,
+  .zf-deck #about .zf-slide__inner {
+    padding-top: calc(var(--zf-header-h) + 8px);
+    padding-bottom: calc(var(--zf-rail-h) + 22px);
+  }
+}
