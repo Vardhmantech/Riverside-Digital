@@ -21,6 +21,8 @@ type SceneProps = {
   still?: boolean;
   /** Photo-and-starlight only: no dunes, no mascot, no sun. */
   sky?: boolean;
+  /** inline: inside the scene; none: omit; only: render just the mascot (a top layer above slides). */
+  mascot?: "inline" | "none" | "only";
 };
 
 function rand(i: number, salt: number) {
@@ -101,6 +103,7 @@ export function Scene({
   className = "",
   still = false,
   sky = false,
+  mascot = "inline",
 }: SceneProps) {
   const prints = 18;
   const [photo, setPhoto] = useState<{ current?: string; previous?: string; key: number }>(() => ({
@@ -121,9 +124,85 @@ export function Scene({
     "--zf-walk-duration": `${walkDuration}ms`,
   } as CSSProperties;
 
+  const mascotEl = (
+        <div className="zf-scene__mascot">
+        <span className="zf-mascot__shadow" />
+        <div className="zf-mascot__dust">
+          {Array.from({ length: 8 }, (_, i) => (
+            <span key={i} style={{ "--i": i } as CSSProperties} />
+          ))}
+        </div>
+        <div className="zf-mascot__bob">
+          <div className="zf-mascot__turn">
+            <img
+              className="zf-leg zf-leg--fb"
+              src="/zebrafant-rig/leg-fb.webp"
+              alt=""
+              width={245}
+              height={233}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
+              draggable={false}
+            />
+            <img
+              className="zf-leg zf-leg--ff"
+              src="/zebrafant-rig/leg-ff.webp"
+              alt=""
+              width={145}
+              height={218}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
+              draggable={false}
+            />
+            <img
+              className="zf-leg zf-leg--nb"
+              src="/zebrafant-rig/leg-nb.webp"
+              alt=""
+              width={163}
+              height={248}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
+              draggable={false}
+            />
+            <img
+              className="zf-leg zf-leg--nf"
+              src="/zebrafant-rig/leg-nf.webp"
+              alt=""
+              width={208}
+              height={245}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
+              draggable={false}
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="zf-mascot__img"
+              src="/zebrafant-rig/body.webp"
+              alt=""
+              width={1000}
+              height={563}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
+              draggable={false}
+            />
+          </div>
+        </div>
+      </div>
+  );
+
+  const rootClass = `zf-scene${heroImage ? " has-photo" : ""}${baked ? " is-baked" : ""}${walking ? " is-walking" : ""}${reversing ? " is-reversing" : ""}${still ? " is-still" : ""}${sky ? " is-sky" : ""} ${className}`;
+
+  if (mascot === "only") {
+    return (
+      <div className={rootClass} data-phase={phase} style={style} aria-hidden="true">
+        {mascotEl}
+      </div>
+    );
+  }
+
   return (
     <div
-      className={`zf-scene${heroImage ? " has-photo" : ""}${baked ? " is-baked" : ""}${walking ? " is-walking" : ""}${reversing ? " is-reversing" : ""}${still ? " is-still" : ""}${sky ? " is-sky" : ""} ${className}`}
+      className={rootClass}
       data-phase={phase}
       style={style}
       aria-hidden="true"
@@ -259,71 +338,7 @@ export function Scene({
         })}
       </div>
 
-      {!sky && (
-        <div className="zf-scene__mascot">
-        <span className="zf-mascot__shadow" />
-        <div className="zf-mascot__dust">
-          {Array.from({ length: 8 }, (_, i) => (
-            <span key={i} style={{ "--i": i } as CSSProperties} />
-          ))}
-        </div>
-        <div className="zf-mascot__bob">
-          <div className="zf-mascot__turn">
-            <img
-              className="zf-leg zf-leg--fb"
-              src="/zebrafant-rig/leg-fb.webp"
-              alt=""
-              width={245}
-              height={233}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : "auto"}
-              draggable={false}
-            />
-            <img
-              className="zf-leg zf-leg--ff"
-              src="/zebrafant-rig/leg-ff.webp"
-              alt=""
-              width={145}
-              height={218}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : "auto"}
-              draggable={false}
-            />
-            <img
-              className="zf-leg zf-leg--nb"
-              src="/zebrafant-rig/leg-nb.webp"
-              alt=""
-              width={163}
-              height={248}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : "auto"}
-              draggable={false}
-            />
-            <img
-              className="zf-leg zf-leg--nf"
-              src="/zebrafant-rig/leg-nf.webp"
-              alt=""
-              width={208}
-              height={245}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : "auto"}
-              draggable={false}
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="zf-mascot__img"
-              src="/zebrafant-rig/body.webp"
-              alt=""
-              width={1000}
-              height={563}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : "auto"}
-              draggable={false}
-            />
-          </div>
-        </div>
-      </div>
-      )}
+      {mascot === "inline" && !sky && mascotEl}
 
       <div className="zf-scene__foreground">
         <svg viewBox="0 0 1440 1000" preserveAspectRatio="none" focusable="false">

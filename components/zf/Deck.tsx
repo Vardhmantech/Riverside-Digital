@@ -22,6 +22,9 @@ type GoOptions = {
 };
 
 const WHEEL_THRESHOLD = 40;
+const WALK_MS_PER_PCT = 85;
+/* Swallow trackpad momentum right after a slide lands so one flick = one slide. */
+const WHEEL_COOLDOWN_MS = 550;
 
 function slideIndexFromHash(slides: DeckSlide[], hash: string) {
   const id = hash.replace(/^#/, "");
@@ -106,6 +109,7 @@ export function ZebrafantDeck({
   const walkTokenRef = useRef(0);
   const timersRef = useRef<number[]>([]);
   const wheelAccRef = useRef(0);
+  const unlockedAtRef = useRef(0);
   const wheelTimerRef = useRef<number | null>(null);
   const touchRef = useRef<{ x: number; y: number; scrollTop: number; target: EventTarget | null } | null>(null);
   const baseTitleRef = useRef("");
@@ -164,7 +168,8 @@ export function ZebrafantDeck({
       // walking left to right as the deck advances, and flips to face left
       // when scrolling back.
       const walkDistance = Math.abs(slides[index].mascotX - slides[from].mascotX);
-      const walkMs = reducedRef.current ? 300 : Math.min(1500 + walkDistance * 24, 3000);
+      // Steady pace (ms per % of screen) so every step reads the same speed.
+      const walkMs = reducedRef.current ? 300 : Math.min(Math.max(walkDistance * WALK_MS_PER_PCT, 1250), 3200);
       const walkToken = ++walkTokenRef.current;
       const swapAt = reducedRef.current ? 60 : 420;
 
@@ -206,8 +211,9 @@ export function ZebrafantDeck({
         setReversing(false);
       });
 
-      after(duration + (reducedRef.current ? 100 : 240), () => {
+      after(Math.max(duration, walkMs) + (reducedRef.current ? 100 : 240), () => {
         animatingRef.current = false;
+        unlockedAtRef.current = Date.now();
         if (opts.focus) {
           const el = slideRefs.current[index]?.querySelector<HTMLElement>("h1, h2");
           el?.focus({ preventScroll: true });
@@ -325,7 +331,10 @@ export function ZebrafantDeck({
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) return;
       if (scrollableAt(e.target, e.deltaY)) return;
       e.preventDefault();
-      if (animatingRef.current) return;
+      if (animatingRef.current || Date.now() - unlockedAtRef.current < WHEEL_COOLDOWN_MS) {
+        wheelAccRef.current = 0;
+        return;
+      }
       wheelAccRef.current += e.deltaY;
       if (wheelTimerRef.current) window.clearTimeout(wheelTimerRef.current);
       wheelTimerRef.current = window.setTimeout(() => {
@@ -477,6 +486,7 @@ export function ZebrafantDeck({
         baked
         priority
         still={reduced}
+        mascot="none"
       />
 
       <div className="zf-slides">
@@ -499,6 +509,20 @@ export function ZebrafantDeck({
           </section>
         ))}
       </div>
+
+      {/* Mascot rides its own layer above the slides so cards never hide it. */}
+      <Scene
+        phase={phase}
+        mascotX={displayX}
+        mascotScale={displayScale}
+        walking={walking}
+        reversing={reversing}
+        walkDuration={walkDuration}
+        priority
+        still={reduced}
+        mascot="only"
+        className="zf-scene--mascot-layer"
+      />
 
       <nav className="zf-dots" aria-label="Slides">
           {slides.map((slide, i) => (

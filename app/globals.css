@@ -4648,9 +4648,18 @@ html.zf-deck-active .zf-footer { display: none; }
   /* Deck-only mascot boost: 0.36 × 1.7 ≈ 0.6 so the mascot stays visible on
      phones; standalone pages keep their own scale. */
   .zf-deck .zf-scene__mascot { transform: translateX(-50%) scale(calc(var(--zf-mascot-scale, 1) * 1.7)); }
-  /* Audit's pull line runs full-width at mascot height on phones — park the
-     mascot at the right edge so it doesn't cover the words. */
-  [data-slide="audit"] .zf-scene__mascot { left: 88%; }
+  /* Phones: the mascot walks a lane just above the rail, inside the
+     bottom padding every slide reserves, so it never sits on copy at rest. */
+  .zf-deck .zf-scene--mascot-layer .zf-scene__mascot {
+    bottom: 46px;
+    left: calc((18 + var(--zf-mascot-x, 48) * .7) * 1%);
+    transform: translateX(-50%) scale(calc(var(--zf-mascot-scale, 1) * 1.45));
+  }
+  /* The rail becomes the mascot's ground: a taller, deeper band. */
+  .zf-deck .zf-rail {
+    padding-top: 104px;
+    background: linear-gradient(0deg, rgba(5, 8, 12, .95) 0%, rgba(5, 8, 12, .86) 38%, rgba(5, 8, 12, .55) 70%, rgba(5, 8, 12, 0) 100%);
+  }
   .zf-rail__tags { font-size: 8.5px; letter-spacing: .16em; }
   .zf-rail__progress { width: 56px; }
 
@@ -5691,4 +5700,15 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
   .zf-founder__name { font-size: 1.1rem; }
   .zf-founder__role { margin: 2px 0 4px; font-size: 9.5px; }
   .zf-founder__bio { font-size: .82rem; line-height: 1.4; }
+}
+
+/* Mascot top layer — above slides (20) and rail (35), under header (90). */
+.zf-scene--mascot-layer {
+  z-index: 36;
+  background: none;
+  isolation: auto;
+}
+.zf-scene--mascot-layer .zf-mascot__turn { filter: drop-shadow(0 8px 16px rgba(4, 8, 14, .4)); }
+@media (max-width: 1100px) {
+  .zf-founders { justify-content: flex-start; }
 }
