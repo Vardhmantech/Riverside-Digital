@@ -222,6 +222,50 @@ export function AboutSlide({ story }: { story: PageDoc }) {
   );
 }
 
+/* Founders & Directors — CMS section home/founders. Each `body` line is
+   "Name | Role | One-line bio | /optional-photo.jpg". Placeholders until filled from /admin. */
+const FOUNDERS_DEFAULT =
+  "Founder Name | Founder & Creative Director | Shapes the voice of every brand we touch — copy first, then craft.\n" +
+  "Co-founder Name | Co-founder & Strategy Director | Turns positioning into plans that a team can actually run.\n" +
+  "Director Name | Director, Growth & Automation | Builds the systems that keep campaigns moving after launch.";
+
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+
+export function FoundersSlide({ founders }: { founders?: PageDoc }) {
+  const people = (founders?.body || FOUNDERS_DEFAULT)
+    .split("\n")
+    .map((l) => l.split("|").map((x) => x.trim()))
+    .filter((f) => f[0]);
+
+  return (
+    <div className="zf-slide-body zf-founders">
+      <div className="zf-founders__copy">
+        <Eyebrow d={0}>{founders?.kicker || "The minds behind it"}</Eyebrow>
+        <h2 className="zf-h2 zf-founders__headline zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
+          {founders?.headline || "Founders"} <em>&amp; Directors.</em>
+        </h2>
+        <p className="zf-body zf-founders__lead zf-reveal" style={{ "--d": 2 } as CSSProperties}>
+          {founders?.pullLine || "Senior people on every account. The ones who pitch the work are the ones who make it."}
+        </p>
+      </div>
+      <ul className="zf-founders__grid zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+        {people.map(([name, role, bio, photo], i) => (
+          <li className="zf-founder" key={name + i}>
+            <div className="zf-founder__portrait" aria-hidden={!photo}>
+              {photo ? <img src={photo} alt={`Portrait of ${name}`} loading="lazy" /> : <span>{initials(name)}</span>}
+            </div>
+            <div>
+              <h3 className="zf-founder__name">{name}</h3>
+              {role ? <p className="zf-founder__role">{role}</p> : null}
+              {bio ? <p className="zf-founder__bio">{bio}</p> : null}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /* Real campaign art in the About image wall — pulled from the live portfolio. */
 const BENTO = [
   { src: "/work/kajaria/kajaria-1.jpeg", tag: "Kajaria · Crayons Series", alt: "Kajaria Crayons Series laminate campaign creative" },

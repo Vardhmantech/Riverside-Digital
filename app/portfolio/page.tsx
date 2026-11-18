@@ -22,7 +22,12 @@ export default async function PortfolioPage() {
     .split("\n")
     .filter(Boolean);
   const cta: any = content.page("shared", "cta");
-  const items = content.portfolio;
+  // Client ask: Prism7 Group and Dhanuka Agritech always lead the Work grid.
+  const pin = (c: string) => [/prism/i, /dhanuka/i].findIndex((r) => r.test(c || ""));
+  const items = [...content.portfolio].sort((a: any, b: any) => {
+    const pa = pin(a.client), pb = pin(b.client);
+    return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb);
+  });
 
   return (
     <PageShell phase="blue-hour" mascotX={69} mascotScale={0.8} className="zf-page--portfolio">

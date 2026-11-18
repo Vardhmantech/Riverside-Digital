@@ -7,6 +7,7 @@ import {
   AboutSlide,
   AuditSlide,
   ContactSlide,
+  FoundersSlide,
   HomeSlide,
   ServicesSlide,
 } from "@/components/zf/Slides";
@@ -37,6 +38,7 @@ export default async function Home() {
   const story = content.page("home", "about") ?? content.page("about", "story");
   const services = content.page("services", "intro");
   const contact = content.page("contact", "intro");
+  const founders = content.page("home", "founders");
 
   const heroImage = findHeroImage();
 
@@ -60,7 +62,7 @@ export default async function Home() {
       label: "About",
       journey: "The Ridge",
       phase: "sunset",
-      mascotX: 30,
+      mascotX: 26,
       mascotScale: 0.36,
       image: "/h2.webp",
       content: (
@@ -68,11 +70,21 @@ export default async function Home() {
       ),
     },
     {
+      id: "founders",
+      label: "Founders",
+      journey: "The Lookout",
+      phase: "sunset",
+      mascotX: 40,
+      mascotScale: 0.36,
+      image: "/h2.webp",
+      content: <FoundersSlide founders={founders} />,
+    },
+    {
       id: "services",
       label: "Services",
       journey: "The Caravan Road",
       phase: "dusk",
-      mascotX: 48,
+      mascotX: 54,
       mascotScale: 0.36,
       image: "/h3.webp",
       content: (
