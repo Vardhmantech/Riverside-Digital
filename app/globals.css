@@ -5712,3 +5712,15 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
 @media (max-width: 1100px) {
   .zf-founders { justify-content: flex-start; }
 }
+
+/* Measured mascot spot (components/zf/mascotFit.ts): never over text. */
+.zf-deck .zf-scene--mascot-layer.is-fitted .zf-scene__mascot {
+  left: var(--fit-left);
+  bottom: var(--fit-bottom);
+  width: var(--fit-w);
+  transform: translateX(-50%);
+  transition:
+    left var(--zf-walk-duration, 1300ms) var(--zf-ease-sine),
+    bottom .7s var(--zf-ease-sine),
+    width .7s var(--zf-ease-sine);
+}

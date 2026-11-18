@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/Logo";
 import { Scene, type ZfPhase } from "./Scene";
+import { fitMascot, type MascotFit } from "./mascotFit";
 
 export type DeckSlide = {
   id: string;
@@ -110,6 +111,16 @@ export function ZebrafantDeck({
   const timersRef = useRef<number[]>([]);
   const wheelAccRef = useRef(0);
   const unlockedAtRef = useRef(0);
+  const [fit, setFitState] = useState<MascotFit | null>(null);
+  const fitRef = useRef<MascotFit | null>(null);
+  const setFit = useCallback((f: MascotFit | null) => {
+    fitRef.current = f;
+    setFitState(f);
+  }, []);
+  const measureFit = useCallback(
+    (index: number) => fitMascot(slideRefs.current[index], slides[index].mascotX, slides[index].mascotScale),
+    [slides]
+  );
   const wheelTimerRef = useRef<number | null>(null);
   const touchRef = useRef<{ x: number; y: number; scrollTop: number; target: EventTarget | null } | null>(null);
   const baseTitleRef = useRef("");
@@ -167,7 +178,13 @@ export function ZebrafantDeck({
       // The mascot keeps to its journey: it sets off from wherever it stands,
       // walking left to right as the deck advances, and flips to face left
       // when scrolling back.
-      const walkDistance = Math.abs(slides[index].mascotX - slides[from].mascotX);
+      // Measured spot on the next slide that keeps the mascot off all text.
+      const prevFit = fitRef.current;
+      const nextFit = measureFit(index);
+      const walkDistance =
+        prevFit && nextFit
+          ? (Math.abs(nextFit.left - prevFit.left) / window.innerWidth) * 100
+          : Math.abs(slides[index].mascotX - slides[from].mascotX);
       // Steady pace (ms per % of screen) so every step reads the same speed.
       const walkMs = reducedRef.current ? 300 : Math.min(Math.max(walkDistance * WALK_MS_PER_PCT, 1250), 3200);
       const walkToken = ++walkTokenRef.current;
@@ -182,8 +199,9 @@ export function ZebrafantDeck({
       }
 
       setWalking(!reducedRef.current);
-      setReversing(dir === -1 && !reducedRef.current);
+      setReversing(!reducedRef.current && (prevFit && nextFit ? nextFit.left < prevFit.left : dir === -1));
       setWalkDuration(walkMs);
+      setFit(nextFit);
       setDisplayX(slides[index].mascotX);
       setDisplayScale(slides[index].mascotScale);
 
@@ -214,6 +232,13 @@ export function ZebrafantDeck({
       after(Math.max(duration, walkMs) + (reducedRef.current ? 100 : 240), () => {
         animatingRef.current = false;
         unlockedAtRef.current = Date.now();
+        // Re-check once the slide's reveal has settled.
+        const settledFit = measureFit(index);
+        const f = fitRef.current;
+        if (settledFit && f && (Math.abs(settledFit.left - f.left) > 8 || Math.abs(settledFit.width - f.width) > 8 || settledFit.bottom !== f.bottom)) {
+          setWalkDuration(700);
+          setFit(settledFit);
+        }
         if (opts.focus) {
           const el = slideRefs.current[index]?.querySelector<HTMLElement>("h1, h2");
           el?.focus({ preventScroll: true });
@@ -223,7 +248,7 @@ export function ZebrafantDeck({
         if (pending) goRef.current(pending.index, { focus: pending.focus });
       });
     },
-    [after, applyIndex, slides]
+    [after, applyIndex, slides, measureFit, setFit]
   );
 
   goRef.current = goTo;
@@ -255,15 +280,35 @@ export function ZebrafantDeck({
 
     // The mascot always arrives from the left: start it just off-screen and
     // walk it in once the boot veil lifts.
+    const bootFit = measureFit(start);
     if (isReduced) {
       setDisplayX(slide.mascotX);
+      setFit(bootFit);
     } else {
       setDisplayX(-14);
+      if (bootFit) setFit({ ...bootFit, left: -bootFit.width });
       after(520, () => {
         setWalkDuration(2600);
         setDisplayX(slide.mascotX);
+        setFit(measureFit(start));
       });
     }
+    // Fonts and images can shift text after boot; settle the spot again.
+    after(3300, () => {
+      if (animatingRef.current) return;
+      setWalkDuration(700);
+      setFit(measureFit(currentRef.current));
+    });
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (animatingRef.current) return;
+        setWalkDuration(500);
+        setFit(measureFit(currentRef.current));
+      }, 180);
+    };
+    window.addEventListener("resize", onResize);
 
     const readyTimer = window.setTimeout(() => {
       setReady(true);
@@ -277,6 +322,8 @@ export function ZebrafantDeck({
 
     return () => {
       media.removeEventListener("change", onMotion);
+      window.removeEventListener("resize", onResize);
+      window.clearTimeout(resizeTimer);
       html.classList.remove("zf-deck-active", "zf-ready", "zf-reduced");
       clearTimers();
     };
@@ -521,6 +568,7 @@ export function ZebrafantDeck({
         priority
         still={reduced}
         mascot="only"
+        mascotFit={fit}
         className="zf-scene--mascot-layer"
       />
 

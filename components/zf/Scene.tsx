@@ -23,6 +23,8 @@ type SceneProps = {
   sky?: boolean;
   /** inline: inside the scene; none: omit; only: render just the mascot (a top layer above slides). */
   mascot?: "inline" | "none" | "only";
+  /** Measured px spot/size for the mascot layer (keeps it off text). */
+  mascotFit?: { left: number; bottom: number; width: number } | null;
 };
 
 function rand(i: number, salt: number) {
@@ -104,6 +106,7 @@ export function Scene({
   still = false,
   sky = false,
   mascot = "inline",
+  mascotFit = null,
 }: SceneProps) {
   const prints = 18;
   const [photo, setPhoto] = useState<{ current?: string; previous?: string; key: number }>(() => ({
@@ -122,6 +125,9 @@ export function Scene({
     "--zf-mascot-x": mascotX,
     "--zf-mascot-scale": mascotScale,
     "--zf-walk-duration": `${walkDuration}ms`,
+    ...(mascotFit
+      ? { "--fit-left": `${mascotFit.left}px`, "--fit-bottom": `${mascotFit.bottom}px`, "--fit-w": `${mascotFit.width}px` }
+      : {}),
   } as CSSProperties;
 
   const mascotEl = (
@@ -190,7 +196,7 @@ export function Scene({
       </div>
   );
 
-  const rootClass = `zf-scene${heroImage ? " has-photo" : ""}${baked ? " is-baked" : ""}${walking ? " is-walking" : ""}${reversing ? " is-reversing" : ""}${still ? " is-still" : ""}${sky ? " is-sky" : ""} ${className}`;
+  const rootClass = `zf-scene${heroImage ? " has-photo" : ""}${baked ? " is-baked" : ""}${walking ? " is-walking" : ""}${reversing ? " is-reversing" : ""}${still ? " is-still" : ""}${sky ? " is-sky" : ""}${mascotFit ? " is-fitted" : ""} ${className}`;
 
   if (mascot === "only") {
     return (
