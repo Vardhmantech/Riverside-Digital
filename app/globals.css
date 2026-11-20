@@ -5787,3 +5787,87 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
     padding-bottom: calc(var(--zf-rail-h) + 22px);
   }
 }
+
+/* Navbar brand: "Riverside" over "Digital", stacked to the logo's height. */
+.zf-header .zf-brand__name {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+  gap: 1px;
+}
+.zf-header .zf-brand__name em { display: block; line-height: .95; }
+
+/* Contact hero: a pair of eyes that watch the cursor / follow the scroll. */
+.zf-ct-hero { position: relative; }
+.zf-eyes {
+  --eye: clamp(64px, 7.4vw, 118px);
+  display: flex;
+  gap: calc(var(--eye) * .16);
+  pointer-events: none;
+  filter: drop-shadow(0 14px 30px rgba(4, 8, 14, .45));
+}
+.zf-ct-hero__eyes {
+  position: absolute;
+  right: clamp(0px, 4vw, 72px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-4deg);
+}
+.zf-eye {
+  position: relative;
+  width: var(--eye);
+  height: var(--eye);
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 38% 32%, #fffdf7 0%, #f6efe0 55%, #dccfb4 100%);
+  box-shadow:
+    inset 0 -8px 16px rgba(120, 92, 52, .28),
+    inset 0 6px 10px rgba(255, 255, 255, .6),
+    0 0 0 3px rgba(20, 16, 12, .85),
+    0 0 0 5px rgba(232, 176, 98, .55);
+}
+.zf-eye__iris {
+  position: relative;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 38%, rgba(60, 30, 8, .5) 72%, rgba(40, 20, 6, .85) 100%),
+    conic-gradient(from 0deg, #e3a24c, #c97a2c, #f1bd6a, #b8691f, #e3a24c);
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+.zf-eye__pupil {
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background: #0d0a08;
+  position: relative;
+}
+.zf-eye__pupil::after {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 18%;
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+}
+.zf-eye__lid {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1c1611 0%, #2a2018 100%);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform .09s ease-in;
+}
+.zf-eyes.is-blinking .zf-eye__lid { transform: scaleY(1); }
+html.zf-reduced .zf-eye__lid { transition: none; }
+/* Small screens: the eyes peek over the hero's bottom edge, watching the form. */
+@media (max-width: 900px) {
+  .zf-ct-hero__eyes { --eye: 60px; top: auto; bottom: calc(var(--eye) * -.5); right: 4px; z-index: 3; transform: rotate(-4deg); }
+}

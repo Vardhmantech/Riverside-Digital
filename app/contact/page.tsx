@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { PointIcon } from "@/components/zf/icons";
+import { WatchingEyes } from "@/components/zf/WatchingEyes";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // Icons per "what happens next" step — reply, conversation, course.
@@ -26,7 +27,8 @@ export default async function ContactPage() {
     <PageShell phase="oasis-night" mascotX={80} mascotScale={0.72} className="zf-page--contact">
       <AboutMotion />
       <div className="wrap">
-        <section className="block" aria-labelledby="ct-h">
+        <section className="block zf-ct-hero" aria-labelledby="ct-h">
+          <WatchingEyes className="zf-ct-hero__eyes" />
           <p className="kicker" data-reveal>{intro?.kicker || "Contact"}</p>
           <h1 className="section-title" id="ct-h" data-reveal style={rv(90)}>
             {intro?.headline || "Let's Put Some Ideas in Motion."}
