@@ -6072,61 +6072,110 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
   .zf-bot *, .zf-bot__bubble, .zf-orbit, .zf-orbit * { animation: none !important; }
 }
 
-/* — About hero: sunrise summit (components/zf/SummitScene.tsx) —
-   Base styles are the final frame, so reduced motion shows the finished scene. */
-.zf-summit {
-  width: clamp(300px, 36vw, 500px);
-  aspect-ratio: 4 / 3;
-  border-radius: 28px;
+/* — About backdrop: sunrise summit (components/zf/SummitScene.tsx) —
+   Painted into the page background (PageShell backdrop slot). Base styles
+   are the final frame, so reduced motion shows the finished scene. */
+.zf-page__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 220, 170, .38);
-  box-shadow: 0 30px 70px rgba(4, 8, 14, .45), inset 0 0 0 1px rgba(255, 255, 255, .06);
-  background: #f6d6a8;
+  pointer-events: none;
 }
-.zf-summit svg { display: block; width: 100%; height: 100%; }
-.zf-summit [class^="zf-summit__"], .zf-summit [class*=" zf-summit__"] { transform-box: fill-box; }
-.zf-summit__dawn { opacity: 0; animation: zf-sm-dawn 4.4s .3s ease-out backwards; }
-.zf-summit__sun { animation: zf-sm-rise 4.6s .3s cubic-bezier(.22, .7, .3, 1) backwards; }
-.zf-summit .zf-summit__rays { transform-box: view-box; transform-origin: 338px 128px; animation: zf-sm-spin 60s linear infinite, zf-sm-fade 1.6s 3.4s ease backwards; }
-.zf-summit__cloud { animation: zf-sm-cloud 14s ease-in-out infinite alternate; }
-.zf-summit__cloud--slow { animation-duration: 22s; animation-direction: alternate-reverse; }
-.zf-summit__birds { animation: zf-sm-birds 16s 1s linear infinite backwards; }
-.zf-summit__trail { animation: zf-sm-steps 6s linear infinite; }
-.zf-summit__climber { animation: zf-sm-climb 1.9s .2s ease-out backwards; }
-.zf-summit__arm { transform-origin: 0% 100%; animation: zf-sm-arm .5s 1.8s ease-out backwards; }
-.zf-summit__pole { animation: zf-sm-plant .45s 2s cubic-bezier(.5, 0, .75, 0) backwards; }
-.zf-summit__flag {
+.zf-scene.zf-page__mascot { background: none; isolation: auto; }
+.zf-sunrise, .zf-sunrise > * { position: absolute; }
+.zf-sunrise { inset: 0; overflow: hidden; }
+.zf-sunrise__sky { inset: 0; background: linear-gradient(180deg, #86b9de 0%, #bcd6e6 30%, #f7dcb0 62%, #ffbf78 100%); }
+.zf-sunrise__dawn {
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(180deg, #1f1d3a 0%, #5b3b62 50%, #d8774f 100%);
+  animation: zf-sr-dawn 4.6s .3s ease-out backwards;
+}
+.zf-sunrise__sun {
+  --sun: clamp(84px, 9vw, 150px);
+  left: 79%;
+  top: 22%;
+  width: var(--sun);
+  height: var(--sun);
+  margin: calc(var(--sun) / -2) 0 0 calc(var(--sun) / -2);
+  animation: zf-sr-rise 4.8s .3s cubic-bezier(.22, .7, .3, 1) backwards;
+}
+.zf-sunrise__sun > span { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
+.zf-sunrise__glow { width: 520%; height: 520%; background: radial-gradient(circle, rgba(255, 242, 200, .9) 0%, rgba(255, 210, 122, .45) 30%, rgba(255, 180, 104, 0) 70%); }
+.zf-sunrise__rays {
+  width: 360%;
+  height: 360%;
+  background: repeating-conic-gradient(rgba(255, 241, 196, .26) 0deg 5deg, transparent 5deg 30deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 70%);
+  mask: radial-gradient(circle, #000 18%, transparent 70%);
+  animation: zf-sr-spin 70s linear infinite, zf-sr-fade 1.8s 3.6s ease backwards;
+}
+.zf-sunrise__disc { width: 100%; height: 100%; background: radial-gradient(circle at 42% 38%, #fffbe8, #ffe6a6 70%, #ffd27a); box-shadow: 0 0 0 10px rgba(255, 214, 138, .35), 0 0 60px 20px rgba(255, 214, 138, .5); }
+.zf-sunrise__clouds { left: 0; top: 0; width: 100%; height: 34vh; }
+.zf-sunrise__cloud { animation: zf-sr-cloud 18s ease-in-out infinite alternate; }
+.zf-sunrise__cloud--slow { animation-duration: 26s; animation-direction: alternate-reverse; }
+.zf-sunrise__birds { left: 0; top: 30%; width: clamp(48px, 5vw, 80px); animation: zf-sr-birds 22s 1.2s linear infinite backwards; }
+.zf-sunrise__far { left: 0; bottom: 0; width: 100%; height: 42vh; }
+.zf-sunrise__summit { right: -2vw; bottom: 0; width: min(64vw, 1180px); height: auto; }
+.zf-sunrise__front { left: 0; bottom: 0; width: 100%; height: 14vh; }
+.zf-sunrise__shade {
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 10, 16, .55) 0%, rgba(8, 10, 16, .32) 38%, rgba(8, 10, 16, 0) 64%),
+    linear-gradient(180deg, rgba(8, 10, 16, .45) 0%, rgba(8, 10, 16, 0) 22%);
+}
+.zf-sunrise svg * { transform-box: fill-box; }
+.zf-sunrise__trail { animation: zf-sr-steps 6s linear infinite; }
+.zf-sunrise__climber { animation: zf-sr-climb 1.9s .2s ease-out backwards; }
+.zf-sunrise__arm { transform-origin: 0% 100%; animation: zf-sr-arm .5s 1.8s ease-out backwards; }
+.zf-sunrise__pole { animation: zf-sr-plant .45s 2s cubic-bezier(.5, 0, .75, 0) backwards; }
+.zf-sunrise__flag {
   transform-origin: 0% 50%;
-  animation: zf-sm-unfurl .6s 2.5s cubic-bezier(.2, .8, .3, 1.2) backwards, zf-sm-wave 1.5s 3.1s ease-in-out infinite;
+  animation: zf-sr-unfurl .6s 2.5s cubic-bezier(.2, .8, .3, 1.2) backwards, zf-sr-wave 1.5s 3.1s ease-in-out infinite;
 }
-.zf-summit__puff { opacity: 0; transform-origin: 50% 100%; animation: zf-sm-puff .8s 2.42s ease-out; }
-.zf-summit__burst path { opacity: 0; transform-origin: center; animation: zf-sm-burst 7s ease-out infinite; }
-.zf-summit__drift circle { animation: zf-sm-drift 2.8s ease-in infinite; }
-.zf-summit__drift circle:nth-child(2) { animation-delay: .9s; }
-.zf-summit__drift circle:nth-child(3) { animation-delay: 1.8s; }
-@keyframes zf-sm-dawn { from { opacity: 1; } to { opacity: 0; } }
-@keyframes zf-sm-rise { from { transform: translateY(160px); } to { transform: none; } }
-@keyframes zf-sm-spin { to { transform: rotate(360deg); } }
-@keyframes zf-sm-fade { from { opacity: 0; } }
-@keyframes zf-sm-cloud { from { transform: translateX(-18px); } to { transform: translateX(22px); } }
-@keyframes zf-sm-birds { from { transform: translateX(-90px) translateY(10px); } to { transform: translateX(560px) translateY(-20px); } }
-@keyframes zf-sm-steps { to { stroke-dashoffset: -64; } }
-@keyframes zf-sm-climb {
+.zf-sunrise__puff { opacity: 0; transform-origin: 50% 100%; animation: zf-sr-puff .8s 2.42s ease-out; }
+.zf-sunrise__burst path { opacity: 0; transform-origin: center; animation: zf-sr-burst 7s ease-out infinite; }
+.zf-sunrise__drift circle { animation: zf-sr-drift 2.8s ease-in infinite; }
+.zf-sunrise__drift circle:nth-child(2) { animation-delay: .9s; }
+.zf-sunrise__drift circle:nth-child(3) { animation-delay: 1.8s; }
+@keyframes zf-sr-dawn { from { opacity: 1; } to { opacity: 0; } }
+@keyframes zf-sr-rise { from { transform: translateY(46vh); } to { transform: none; } }
+@keyframes zf-sr-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes zf-sr-fade { from { opacity: 0; } }
+@keyframes zf-sr-cloud { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
+@keyframes zf-sr-birds { from { transform: translate(-10vw, 4vh); } to { transform: translate(110vw, -6vh); } }
+@keyframes zf-sr-steps { to { stroke-dashoffset: -60; } }
+@keyframes zf-sr-climb {
   0% { transform: translate(-22px, 40px); }
   25% { transform: translate(-16px, 28px) translateY(-2px); }
   50% { transform: translate(-10px, 17px); }
   75% { transform: translate(-5px, 7px) translateY(-2px); }
   100% { transform: none; }
 }
-@keyframes zf-sm-arm { from { transform: rotate(70deg); } }
-@keyframes zf-sm-plant { from { transform: translateY(-34px); opacity: 0; } 30% { opacity: 1; } }
-@keyframes zf-sm-unfurl { from { transform: scaleX(0); } }
-@keyframes zf-sm-wave { 0%, 100% { transform: scaleX(1) skewY(0); } 50% { transform: scaleX(.9) skewY(7deg); } }
-@keyframes zf-sm-puff { 0% { opacity: .95; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.9) translateY(-4px); } }
-@keyframes zf-sm-burst { 0% { opacity: 0; transform: scale(0); } 5% { opacity: 1; transform: scale(1.4); } 14%, 100% { opacity: 0; transform: scale(0) rotate(45deg); } }
-@keyframes zf-sm-drift { 0% { opacity: 0; transform: none; } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(26px, -8px); } }
-@media (max-width: 999px) {
-  .zf-summit { width: min(100%, 440px); border-radius: 22px; }
+@keyframes zf-sr-arm { from { transform: rotate(70deg); } }
+@keyframes zf-sr-plant { from { transform: translateY(-34px); opacity: 0; } 30% { opacity: 1; } }
+@keyframes zf-sr-unfurl { from { transform: scaleX(0); } }
+@keyframes zf-sr-wave { 0%, 100% { transform: scaleX(1) skewY(0); } 50% { transform: scaleX(.9) skewY(7deg); } }
+@keyframes zf-sr-puff { 0% { opacity: .95; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.9) translateY(-4px); } }
+@keyframes zf-sr-burst { 0% { opacity: 0; transform: scale(0); } 5% { opacity: 1; transform: scale(1.4); } 14%, 100% { opacity: 0; transform: scale(0) rotate(45deg); } }
+@keyframes zf-sr-drift { 0% { opacity: 0; transform: none; } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(26px, -8px); } }
+/* Phones: the mountain shifts so its peak stays on screen; sun sits above the slope. */
+@media (max-width: 760px) {
+  .zf-sunrise__summit { width: 150vw; right: -40vw; }
+  .zf-sunrise__sun { left: 72%; top: 59%; --sun: 66px; }
+  .zf-sunrise__far { height: 46vh; }
+  .zf-sunrise__front { height: 10vh; }
+  .zf-sunrise__shade { background: linear-gradient(180deg, rgba(8, 10, 16, .6) 0%, rgba(8, 10, 16, .35) 40%, rgba(8, 10, 16, 0) 62%); }
 }
-html.zf-reduced .zf-summit * { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .zf-summit * { animation: none !important; } }
+html.zf-reduced .zf-sunrise *, html.zf-reduced .zf-sunrise svg * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .zf-sunrise *, .zf-sunrise svg * { animation: none !important; } }
+/* About opens on the full sunrise: the hero fills the first screen. */
+.zf-page--about section.block.zf-ab-sunrise-hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 22vh;
+}
+.zf-ab-sunrise-hero .lead { max-width: 34rem; }

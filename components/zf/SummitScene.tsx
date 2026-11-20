@@ -1,117 +1,109 @@
 /**
- * About hero art: a desert morning. The sun rises behind the dunes while a
- * climber reaches the summit of the tallest sand mountain and plants the
- * flag — a small achievement story. Pure SVG + CSS (see .zf-summit in
- * globals.css); plays once on load, then the flag, rays, birds and clouds
- * keep drifting. Holds still under reduced motion.
+ * About page backdrop: a full-bleed desert morning painted into the page
+ * background. Dawn fades to morning as the sun rises behind the dunes; a
+ * climber reaches the top of the tallest sand mountain and plants a flag,
+ * then the flag, rays, birds and clouds keep drifting. Pure SVG + CSS
+ * (.zf-sunrise in globals.css); final frame is the base style, so reduced
+ * motion shows the finished scene. Rendered by PageShell's `backdrop` slot.
  */
-export function SummitScene({ className = "" }: { className?: string }) {
+export function SummitScene() {
   return (
-    <div className={`zf-summit ${className}`} aria-hidden="true">
-      <svg viewBox="0 0 480 360" focusable="false" preserveAspectRatio="xMidYMid slice">
+    <div className="zf-sunrise" aria-hidden="true">
+      <div className="zf-sunrise__sky" />
+      <div className="zf-sunrise__dawn" />
+
+      <div className="zf-sunrise__sun">
+        <span className="zf-sunrise__glow" />
+        <span className="zf-sunrise__rays" />
+        <span className="zf-sunrise__disc" />
+      </div>
+
+      <svg className="zf-sunrise__clouds" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMin slice" focusable="false">
+        <g className="zf-sunrise__cloud" fill="#fffaf0" opacity=".7">
+          <ellipse cx="300" cy="120" rx="120" ry="22" />
+          <ellipse cx="370" cy="104" rx="70" ry="24" />
+        </g>
+        <g className="zf-sunrise__cloud zf-sunrise__cloud--slow" fill="#fffaf0" opacity=".5">
+          <ellipse cx="1180" cy="80" rx="96" ry="16" />
+          <ellipse cx="1236" cy="68" rx="52" ry="18" />
+        </g>
+      </svg>
+
+      <svg className="zf-sunrise__birds" viewBox="0 0 80 30" focusable="false">
+        <g fill="none" stroke="#3a2a1e" strokeWidth="2" strokeLinecap="round">
+          <path d="M4 18 q6 -6 12 0 q6 -6 12 0" />
+          <path d="M40 8 q4 -4 8 0 q4 -4 8 0" />
+        </g>
+      </svg>
+
+      {/* far dune range */}
+      <svg className="zf-sunrise__far" viewBox="0 0 1600 300" preserveAspectRatio="none" focusable="false">
+        <path d="M0 120 Q200 50 420 92 Q700 30 980 86 Q1260 40 1600 96 L1600 300 L0 300 Z" fill="#f2cd98" />
+        <path d="M0 190 Q260 120 520 170 Q820 110 1120 160 Q1380 130 1600 168 L1600 300 L0 300 Z" fill="#eab878" opacity=".9" />
+      </svg>
+
+      {/* the summit, the climber and the flag */}
+      <svg className="zf-sunrise__summit" viewBox="0 0 900 520" preserveAspectRatio="xMidYMax meet" focusable="false">
         <defs>
-          <linearGradient id="smSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#8fbfe0" />
-            <stop offset=".55" stopColor="#f6d6a8" />
-            <stop offset="1" stopColor="#ffb468" />
-          </linearGradient>
-          <linearGradient id="smDawn" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2b2546" />
-            <stop offset=".6" stopColor="#7a4a68" />
-            <stop offset="1" stopColor="#e07a52" />
-          </linearGradient>
-          <radialGradient id="smGlow">
-            <stop offset="0" stopColor="#fff2c8" stopOpacity=".95" />
-            <stop offset=".35" stopColor="#ffd27a" stopOpacity=".55" />
-            <stop offset="1" stopColor="#ffb468" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="smPeak" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#f2c084" />
-            <stop offset="1" stopColor="#d99550" />
+          <linearGradient id="srPeak" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#f3c287" />
+            <stop offset="1" stopColor="#d48f4c" />
           </linearGradient>
         </defs>
-
-        {/* sky: night-blue dawn fades into morning */}
-        <rect width="480" height="360" fill="url(#smSky)" />
-        <rect className="zf-summit__dawn" width="480" height="360" fill="url(#smDawn)" />
-
-        {/* sun, glow and slow rays */}
-        <g className="zf-summit__sun">
-          <circle cx="338" cy="128" r="120" fill="url(#smGlow)" />
-          <g className="zf-summit__rays">
-            {Array.from({ length: 12 }, (_, i) => (
-              <path key={i} d="M338 128 L332 30 L344 30 Z" fill="#fff1c4" opacity=".28" transform={`rotate(${i * 30} 338 128)`} />
-            ))}
-          </g>
-          <circle cx="338" cy="128" r="38" fill="#fff4d2" />
-          <circle cx="338" cy="128" r="38" fill="none" stroke="#ffd68a" strokeWidth="6" opacity=".6" />
+        <path d="M0 520 Q160 470 300 340 Q420 230 520 120 Q600 210 700 300 Q800 380 900 420 L900 520 Z" fill="url(#srPeak)" />
+        <path d="M520 120 Q600 210 700 300 Q800 380 900 420 L900 470 Q760 420 660 330 Q570 240 520 120 Z" fill="#b8763a" opacity=".45" />
+        <path className="zf-sunrise__trail" d="M250 400 Q330 330 400 260 Q460 200 512 132" fill="none" stroke="#fff3dc" strokeWidth="3" strokeDasharray="3 12" strokeLinecap="round" opacity=".75" />
+        <g className="zf-sunrise__drift" fill="#fff0d0">
+          <circle cx="526" cy="122" r="3" />
+          <circle cx="536" cy="118" r="2.2" />
+          <circle cx="546" cy="124" r="2.6" />
         </g>
 
-        {/* clouds + birds */}
-        <g className="zf-summit__cloud" fill="#fffaf0" opacity=".75">
-          <ellipse cx="90" cy="70" rx="38" ry="10" />
-          <ellipse cx="112" cy="62" rx="24" ry="10" />
-        </g>
-        <g className="zf-summit__cloud zf-summit__cloud--slow" fill="#fffaf0" opacity=".55">
-          <ellipse cx="410" cy="48" rx="30" ry="8" />
-          <ellipse cx="428" cy="42" rx="18" ry="8" />
-        </g>
-        <g className="zf-summit__birds" fill="none" stroke="#3a2a1e" strokeWidth="1.8" strokeLinecap="round">
-          <path d="M40 112 q6 -6 12 0 q6 -6 12 0" />
-          <path d="M70 100 q4 -4 8 0 q4 -4 8 0" />
-        </g>
-
-        {/* dunes: far range, the summit, the front ridge */}
-        <path d="M0 270 Q70 236 150 250 Q250 226 340 244 Q420 232 480 246 L480 360 L0 360 Z" fill="#f4cf9c" />
-        <path d="M0 300 Q80 262 132 190 Q156 150 172 128 Q188 150 214 186 Q262 248 352 270 Q420 284 480 276 L480 360 L0 360 Z" fill="url(#smPeak)" />
-        <path d="M172 128 Q188 150 214 186 Q262 248 352 270 Q420 284 480 276 L480 300 Q360 292 260 262 Q206 230 172 128 Z" fill="#c4813f" opacity=".45" />
-        <path d="M0 322 Q120 296 240 318 Q360 336 480 312 L480 360 L0 360 Z" fill="#cf8a48" />
-        <path className="zf-summit__trail" d="M96 300 Q118 260 132 226 Q148 188 166 136" fill="none" stroke="#fff3dc" strokeWidth="1.6" strokeDasharray="2 6" strokeLinecap="round" opacity=".7" />
-
-        {/* sand blowing off the crest */}
-        <g className="zf-summit__drift" fill="#fff0d0">
-          <circle cx="176" cy="128" r="1.4" />
-          <circle cx="182" cy="126" r="1" />
-          <circle cx="188" cy="130" r="1.2" />
-        </g>
-
-        {/* the climber + flag on the summit (feet at the peak) */}
-        <g transform="translate(172 129) scale(1.5)">
-          <g className="zf-summit__climber">
+        <g transform="translate(520 121) scale(2.1)">
+          <g className="zf-sunrise__climber">
             <g fill="none" stroke="#2a1d14" strokeLinecap="round" strokeLinejoin="round">
               <path d="M-5 0 L-1 -13 L4 0" strokeWidth="3.4" />
               <path d="M-1 -13 L0 -26" strokeWidth="4.4" />
               <path d="M0 -24 L-7 -16" strokeWidth="3" />
-              <g className="zf-summit__arm">
+              <g className="zf-sunrise__arm">
                 <path d="M0 -24 L8 -31" strokeWidth="3" />
               </g>
             </g>
             <circle cx="1" cy="-31.5" r="4.4" fill="#2a1d14" />
             <path d="M-3 -29 Q-9 -24 -8 -16" fill="none" stroke="#e8a24c" strokeWidth="2.4" strokeLinecap="round" />
           </g>
-
-          <g className="zf-summit__pole">
+          <g className="zf-sunrise__pole">
             <line x1="10" y1="2" x2="10" y2="-50" stroke="#3a2a1e" strokeWidth="2.2" strokeLinecap="round" />
             <circle cx="10" cy="-51" r="2" fill="#ffd27a" />
-            <g className="zf-summit__flag">
+            <g className="zf-sunrise__flag">
               <path d="M11 -49 L36 -45 L32 -40 L36 -35 L11 -36 Z" fill="#e8a24c" />
               <path d="M11 -45 L33 -42" stroke="#fff4d2" strokeWidth="1.4" />
             </g>
           </g>
-
-          <g className="zf-summit__puff" fill="#fff0d0">
+          <g className="zf-sunrise__puff" fill="#fff0d0">
             <circle cx="4" cy="1" r="3" />
             <circle cx="14" cy="0" r="2.6" />
             <circle cx="9" cy="-2" r="2" />
           </g>
-
-          <g className="zf-summit__burst" fill="#fff4d2">
+          <g className="zf-sunrise__burst" fill="#fff4d2">
             {[[-14, -58], [38, -60], [46, -30], [-20, -38], [22, -70]].map(([x, y], i) => (
-              <path key={i} style={{ animationDelay: `${3.1 + i * 0.12}s` }} d={`M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2} Z`} />
+              <path
+                key={i}
+                style={{ animationDelay: `${3.1 + i * 0.12}s` }}
+                d={`M${x} ${y - 4} L${x + 1.2} ${y - 1.2} L${x + 4} ${y} L${x + 1.2} ${y + 1.2} L${x} ${y + 4} L${x - 1.2} ${y + 1.2} L${x - 4} ${y} L${x - 1.2} ${y - 1.2} Z`}
+              />
             ))}
           </g>
         </g>
       </svg>
+
+      {/* front ridge */}
+      <svg className="zf-sunrise__front" viewBox="0 0 1600 200" preserveAspectRatio="none" focusable="false">
+        <path d="M0 90 Q300 40 640 84 Q980 124 1300 70 Q1460 48 1600 64 L1600 200 L0 200 Z" fill="#cf8a48" />
+      </svg>
+
+      {/* readability shade for the copy on the left */}
+      <div className="zf-sunrise__shade" />
     </div>
   );
 }

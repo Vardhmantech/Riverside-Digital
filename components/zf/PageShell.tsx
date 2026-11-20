@@ -9,6 +9,7 @@ export function PageShell({
   className = "",
   sky = false,
   heroImage,
+  backdrop,
 }: {
   phase: ZfPhase;
   mascotX?: number;
@@ -17,10 +18,20 @@ export function PageShell({
   className?: string;
   sky?: boolean;
   heroImage?: string;
+  /** Full-bleed animated art painted between the scene and the mascot. */
+  backdrop?: ReactNode;
 }) {
   return (
     <div className={`zf-page ${className}`} data-phase={phase}>
-      <Scene phase={phase} mascotX={mascotX} mascotScale={mascotScale} still sky={sky} heroImage={heroImage} />
+      {backdrop ? (
+        <>
+          <Scene phase={phase} still sky={sky} heroImage={heroImage} mascot="none" />
+          <div className="zf-page__backdrop" aria-hidden="true">{backdrop}</div>
+          <Scene phase={phase} mascotX={mascotX} mascotScale={mascotScale} still mascot="only" className="zf-page__mascot" />
+        </>
+      ) : (
+        <Scene phase={phase} mascotX={mascotX} mascotScale={mascotScale} still sky={sky} heroImage={heroImage} />
+      )}
       <div className="zf-page__fade" aria-hidden="true" />
       <div className="zf-page__content">{children}</div>
     </div>
