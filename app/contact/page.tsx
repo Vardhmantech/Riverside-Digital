@@ -27,14 +27,14 @@ export default async function ContactPage() {
     <PageShell phase="oasis-night" mascotX={80} mascotScale={0.72} className="zf-page--contact">
       <AboutMotion />
       <div className="wrap">
-        <section className="block zf-ct-hero" aria-labelledby="ct-h">
-          <WatchingEyes className="zf-ct-hero__eyes" />
+        <section className="block zf-hero-split" aria-labelledby="ct-h">
           <p className="kicker" data-reveal>{intro?.kicker || "Contact"}</p>
           <h1 className="section-title" id="ct-h" data-reveal style={rv(90)}>
             {intro?.headline || "Let's Put Some Ideas in Motion."}
           </h1>
           {intro?.pullLine ? <p className="zf-pull" data-reveal style={rv(180)}>{intro.pullLine}</p> : null}
           {intro?.body ? <p className="lead mt" data-reveal style={rv(260)}>{intro.body}</p> : null}
+          <WatchingEyes className="zf-hero-split__art zf-ct-eyes" />
         </section>
       </div>
 

@@ -5799,7 +5799,6 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
 .zf-header .zf-brand__name em { display: block; line-height: .95; }
 
 /* Contact hero: a pair of eyes that watch the cursor / follow the scroll. */
-.zf-ct-hero { position: relative; }
 .zf-eyes {
   --eye: clamp(64px, 7.4vw, 118px);
   display: flex;
@@ -5807,12 +5806,7 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
   pointer-events: none;
   filter: drop-shadow(0 14px 30px rgba(4, 8, 14, .45));
 }
-.zf-ct-hero__eyes {
-  position: absolute;
-  right: clamp(0px, 4vw, 72px);
-  top: 50%;
-  transform: translateY(-50%) rotate(-4deg);
-}
+.zf-ct-eyes { --eye: clamp(72px, 7vw, 112px); width: max-content; transform: rotate(-4deg); }
 .zf-eye {
   position: relative;
   width: var(--eye);
@@ -5867,9 +5861,8 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
 }
 .zf-eyes.is-blinking .zf-eye__lid { transform: scaleY(1); }
 html.zf-reduced .zf-eye__lid { transition: none; }
-/* Small screens: the eyes peek over the hero's bottom edge, watching the form. */
-@media (max-width: 900px) {
-  .zf-ct-hero__eyes { --eye: 60px; top: auto; bottom: calc(var(--eye) * -.5); right: 4px; z-index: 3; transform: rotate(-4deg); }
+@media (max-width: 999px) {
+  .zf-ct-eyes { --eye: 64px; }
 }
 
 /* Hero with art beside the copy (audit robot, services orbit). */
@@ -6179,3 +6172,5 @@ html.zf-reduced .zf-sunrise *, html.zf-reduced .zf-sunrise svg * { animation: no
   padding-bottom: 22vh;
 }
 .zf-ab-sunrise-hero .lead { max-width: 34rem; }
+/* Animated hero art (orbit badges, sparks) may rotate past the edge; never let it widen the page. */
+.zf-page { overflow-x: clip; }
