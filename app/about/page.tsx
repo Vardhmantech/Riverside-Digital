@@ -4,6 +4,7 @@ import { getPublicContent } from "@/lib/site";
 import { CloseCta, Marquee } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
+import { SummitScene } from "@/components/zf/SummitScene";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
@@ -33,10 +34,10 @@ export default async function AboutPage() {
   const [howLead, howTail] = splitAtSentence(how?.headline || "Small team, senior hands.");
 
   return (
-    <PageShell phase="sunset" mascotX={66} mascotScale={0.8} className="zf-page--about">
+    <PageShell phase="golden-hour" mascotX={66} mascotScale={0.8} className="zf-page--about">
       <AboutMotion />
       <div className="wrap">
-        <section className="block" aria-labelledby="ab-h">
+        <section className="block zf-hero-split" aria-labelledby="ab-h">
           <p className="kicker" data-reveal>{story?.kicker || "About"}</p>
           <h1 className="section-title" id="ab-h" data-reveal style={rv(90)}>
             {story?.headline || "A Different Current in Digital."}
@@ -54,6 +55,7 @@ export default async function AboutPage() {
               Riverside Digital believes great brands aren't merely built; they're thoughtfully imagined and distinctively expressed.
             </p>
           )}
+          <SummitScene className="zf-hero-split__art" />
         </section>
       </div>
 
