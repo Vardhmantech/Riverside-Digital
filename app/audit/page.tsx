@@ -6,6 +6,7 @@ import { CloseCta, Marquee } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { PointIcon } from "@/components/zf/icons";
+import { AuditBot } from "@/components/zf/AuditBot";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // Five audit dimensions share the score categories; the how-steps mirror the deck.
@@ -27,7 +28,7 @@ export default async function AuditPage() {
     <PageShell phase="night" mascotX={76} mascotScale={0.76} className="zf-page--audit">
       <AboutMotion />
       <div className="wrap">
-        <section className="block" aria-labelledby="au-h">
+        <section className="block zf-hero-split" aria-labelledby="au-h">
           <p className="kicker" data-reveal>{intro?.kicker || "AI Marketing Audit"}</p>
           <h1 className="section-title" id="au-h" data-reveal style={rv(90)}>
             {intro?.headline || "Is Your Marketing as Good as You Think It Is?"}
@@ -39,6 +40,7 @@ export default async function AuditPage() {
               {intro?.buttonLabel || "Run My Free Audit"} <span className="zf-arrow" aria-hidden="true">→</span>
             </a>
           </p>
+          <AuditBot className="zf-hero-split__art" />
         </section>
       </div>
 

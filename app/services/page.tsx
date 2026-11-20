@@ -6,6 +6,7 @@ import { CloseCta, Marquee } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { PointIcon } from "@/components/zf/icons";
+import { ServiceOrbit } from "@/components/zf/ServiceOrbit";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // How-we-work steps: Define, Design, Deliver, Develop.
@@ -25,7 +26,7 @@ export default async function ServicesPage() {
     <PageShell phase="dusk" mascotX={68} mascotScale={0.82} className="zf-page--services">
       <AboutMotion />
       <div className="wrap">
-        <section className="block" aria-labelledby="svc-h">
+        <section className="block zf-hero-split" aria-labelledby="svc-h">
           <p className="kicker" data-reveal>{intro?.kicker || "OUR AREAS OF EXPERTISE"}</p>
           <h1 className="section-title" id="svc-h" data-reveal style={rv(90)}>
             {intro?.headline || "Different Disciplines. One Bigger Picture."}
@@ -37,6 +38,9 @@ export default async function ServicesPage() {
               <p className="lead mt" key={i} data-reveal style={rv(180 + i * 80)}>{line}</p>
             ),
           )}
+          {content.services.length > 0 ? (
+            <ServiceOrbit className="zf-hero-split__art" items={content.services.map((s: any) => ({ slug: s.slug, title: s.title }))} />
+          ) : null}
         </section>
       </div>
 
