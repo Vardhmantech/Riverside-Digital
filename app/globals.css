@@ -6227,3 +6227,32 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
   .zf-page .zf-page__content > .wrap:not(.band-mist ~ .wrap) > section.block:first-child,
   .zf-page .zf-page__content > .wrap:not(.band-mist ~ .wrap) > .block:first-child { padding-top: calc(var(--zf-header-h) + 40px); }
 }
+
+/* ─── Phone performance ───────────────────────────────────────────────
+   Phones re-blur and re-blend the fixed scene on every scroll frame.
+   Under 900px: no live backdrop blur (glass gets a slightly deeper tint
+   instead), no full-screen blend/grain layers, no micro-blur specks, and
+   the busiest ambient loops rest. Look stays the same; scrolling stays smooth. */
+@media (max-width: 900px) {
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .zf-page .band-mist { background: rgba(7, 11, 17, .62); }
+  .card, .zf-panel, .zf-bento, .zf-founder, .zf-service-card, .step, .zf-fact, .zf-cta, .zf-pf-nav, .logo-cell, .zf-orbit__icon {
+    background-color: rgba(12, 16, 23, .55);
+  }
+  .zf-dot__label, .zf-ticker { background-color: rgba(8, 12, 17, .7); }
+
+  /* Fixed scene: its own compositing layer, minus the costly extras. */
+  .zf-scene { transform: translateZ(0); }
+  .zf-scene__grain,
+  .zf-scene__motes,
+  .zf-scene__fireflies,
+  .zf-river__glint,
+  .zf-river__sheen { display: none !important; }
+  .zf-footprint, .zf-river__waves, .zf-mascot__img { filter: none !important; }
+  .zf-cloud { animation: none !important; }
+  .zf-river__wave { animation: none !important; }
+
+  /* Large rotating masks are expensive to repaint; they hold still on phones. */
+  .zf-sunrise__rays { animation: zf-sr-fade 1.8s 3.6s ease backwards !important; }
+  .zf-bot__svg, .zf-eyes { filter: none; }
+}

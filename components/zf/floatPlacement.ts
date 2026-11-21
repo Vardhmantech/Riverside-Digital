@@ -65,7 +65,6 @@ function collect(skip: string): Box[] {
 export function startFloating(root: HTMLElement, o: FloatOptions): () => void {
   const skip = `${SKIP}, ${o.own}`;
   let boxes: Box[] = [];
-  let collectedAt = 0;
   let pos: Spot | null = null;
   let shown = false;
   let hopToken = 0;
@@ -81,7 +80,6 @@ export function startFloating(root: HTMLElement, o: FloatOptions): () => void {
 
   const place = () => {
     last = performance.now();
-    if (last - collectedAt > 350) { boxes = collect(skip); collectedAt = last; }
     const W = document.documentElement.clientWidth;
     const H = window.innerHeight;
     const header = document.querySelector(".zf-header")?.getBoundingClientRect();
@@ -170,17 +168,27 @@ export function startFloating(root: HTMLElement, o: FloatOptions): () => void {
   };
 
   const schedule = () => {
-    const wait = 90 - (performance.now() - last);
+    const wait = 120 - (performance.now() - last);
     if (wait <= 0) { requestAnimationFrame(place); return; }
     window.clearTimeout(trailing);
     trailing = window.setTimeout(() => requestAnimationFrame(place), wait);
   };
-  const refresh = () => { boxes = collect(skip); collectedAt = performance.now(); schedule(); };
+  const refresh = () => { boxes = collect(skip); schedule(); };
+  // Re-measuring walks every text node, so it never runs mid-scroll: only once
+  // scrolling pauses (when the browser is idle), after reveals, and on resize.
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  const idle = (fn: () => void) => (ric ? ric(fn, { timeout: 400 }) : window.setTimeout(fn, 60));
+  let scrollEnd = 0;
+  const onScroll = () => {
+    schedule();
+    window.clearTimeout(scrollEnd);
+    scrollEnd = window.setTimeout(() => idle(refresh), 180);
+  };
   let settleTimer = 0;
   const onSettle = (e: Event) => {
     if ((e.target as Element | null)?.closest?.(o.own)) return; // our own animations
     window.clearTimeout(settleTimer);
-    settleTimer = window.setTimeout(refresh, 120);
+    settleTimer = window.setTimeout(() => idle(refresh), 160);
   };
 
   refresh();
@@ -188,7 +196,7 @@ export function startFloating(root: HTMLElement, o: FloatOptions): () => void {
   let roTimer = 0;
   const ro = new ResizeObserver(() => { window.clearTimeout(roTimer); roTimer = window.setTimeout(refresh, 180); });
   ro.observe(document.body);
-  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", refresh);
   document.addEventListener("transitionend", onSettle, true);
   document.addEventListener("animationend", onSettle, true);
@@ -200,7 +208,8 @@ export function startFloating(root: HTMLElement, o: FloatOptions): () => void {
     window.clearTimeout(roTimer);
     window.clearTimeout(settleTimer);
     ro.disconnect();
-    window.removeEventListener("scroll", schedule);
+    window.clearTimeout(scrollEnd);
+    window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", refresh);
     document.removeEventListener("transitionend", onSettle, true);
     document.removeEventListener("animationend", onSettle, true);
