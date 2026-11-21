@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { startFloating } from "./floatPlacement";
 
 const LINES = ["Hi, I'm your AI auditor.", "Drop in your website…", "…I'll score it in 60 seconds.", "This is your free AI audit."];
 
@@ -8,8 +9,11 @@ const LINES = ["Hi, I'm your AI auditor.", "Drop in your website…", "…I'll s
  * The audit page's robot: a visor face with a scanning beam, eyes that follow
  * the pointer, a waving arm, a chest of five live score bars (the five audit
  * dimensions) and a speech bubble introducing the audit. Decorative.
+ *
+ * `floating`: rides along with the page in empty space, keeping clear of all
+ * content and the zebrafant (see floatPlacement.ts).
  */
-export function AuditBot({ className = "" }: { className?: string }) {
+export function AuditBot({ className = "", floating = false }: { className?: string; floating?: boolean }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const eyesRef = useRef<SVGGElement>(null);
   const [line, setLine] = useState(0);
@@ -59,8 +63,26 @@ export function AuditBot({ className = "" }: { className?: string }) {
     };
   }, []);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!floating || !root) return;
+    // Bubble is a fixed 76px tall (+8 gap) while floating, so the footprint is exact.
+    return startFloating(root, {
+      own: ".zf-bot",
+      base: (W) => Math.min(Math.max(150, W * 0.14), 210),
+      box: (s) => ({ w: s, h: s * (262 / 220) + 84 }),
+      min: 140,
+      setSize: (s) => root.style.setProperty("--bot", `${s}px`),
+      avoidFixed: ".zf-scene__mascot .zf-mascot__turn",
+      // No room on the page (phones): a mini robot, bubble hidden, in the header gap.
+      dock: true,
+      dockBox: (s) => ({ w: s, h: s * (262 / 220) }),
+      dockMin: 24,
+    });
+  }, [floating]);
+
   return (
-    <div ref={rootRef} className={`zf-bot ${className}`} aria-hidden="true">
+    <div ref={rootRef} className={`zf-bot${floating ? " zf-bot--float" : ""} ${className}`} aria-hidden="true">
       <p className="zf-bot__bubble" key={line}>
         <span className="zf-bot__tag">AI audit</span>
         {LINES[line]}

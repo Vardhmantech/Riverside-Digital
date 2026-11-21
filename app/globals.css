@@ -6189,3 +6189,36 @@ html.zf-reduced .zf-eyes--float { transition: opacity .2s ease; }
 /* Docked in the sticky header's empty middle (no clear spot on the page). */
 .zf-eyes--float.is-docked { z-index: 95; filter: drop-shadow(0 4px 10px rgba(4, 8, 14, .45)); }
 body.zf-menu-open .zf-eyes--float { opacity: 0; }
+
+/* Floating audit robot: fixed to the viewport, placed in clear space by floatPlacement. */
+.zf-bot--float {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  padding-top: 0;
+  opacity: 0;
+  transition: transform .55s cubic-bezier(.22, .7, .3, 1), opacity .2s ease;
+  will-change: transform, opacity;
+}
+.zf-bot--float.is-shown { opacity: 1; }
+.zf-bot--float.no-glide { transition: none; }
+.zf-bot--float .zf-bot__bubble {
+  position: relative;
+  right: auto;
+  width: auto;
+  max-width: none;
+  height: 76px;
+  margin: 0 0 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 16px 16px 16px 4px;
+}
+.zf-bot--float.is-docked { z-index: 95; }
+.zf-bot--float.is-docked .zf-bot__bubble { display: none; }
+.zf-bot--float.is-docked .zf-bot__svg { filter: drop-shadow(0 3px 8px rgba(4, 8, 14, .45)); }
+html.zf-reduced .zf-bot--float { transition: opacity .2s ease; }
+@media (prefers-reduced-motion: reduce) { .zf-bot--float { transition: opacity .2s ease; } }
+body.zf-menu-open .zf-bot--float { opacity: 0; }

@@ -25,10 +25,13 @@ export default async function AuditPage() {
   const steps = (how?.steps || []) as { n: number; title: string; text: string }[];
 
   return (
+    <>
+    {/* Outside the page layer so the floating robot also clears the footer. */}
+    <AuditBot floating />
     <PageShell phase="night" mascotX={76} mascotScale={0.76} className="zf-page--audit">
       <AboutMotion />
       <div className="wrap">
-        <section className="block zf-hero-split" aria-labelledby="au-h">
+        <section className="block" aria-labelledby="au-h">
           <p className="kicker" data-reveal>{intro?.kicker || "AI Marketing Audit"}</p>
           <h1 className="section-title" id="au-h" data-reveal style={rv(90)}>
             {intro?.headline || "Is Your Marketing as Good as You Think It Is?"}
@@ -40,7 +43,6 @@ export default async function AuditPage() {
               {intro?.buttonLabel || "Run My Free Audit"} <span className="zf-arrow" aria-hidden="true">→</span>
             </a>
           </p>
-          <AuditBot className="zf-hero-split__art" />
         </section>
       </div>
 
@@ -114,5 +116,6 @@ export default async function AuditPage() {
         primaryHref={close?.buttonLink || "/contact"}
       />
     </PageShell>
+    </>
   );
 }

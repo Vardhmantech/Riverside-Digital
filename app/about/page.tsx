@@ -43,13 +43,8 @@ export default async function AboutPage() {
             {story?.headline || "A Different Current in Digital."}
           </h1>
           {bodyParas.length > 0 ? (
-            bodyParas.map((line: string, i: number) =>
-              i === 0 ? (
-                <p className="lead" key={i} data-reveal style={rv(180)}>{line}</p>
-              ) : (
-                <p className="lead mt" key={i} data-reveal style={rv(180 + i * 80)}>{line}</p>
-              ),
-            )
+            // One flowing paragraph, even when the CMS text has line breaks.
+            <p className="lead" data-reveal style={rv(180)}>{bodyParas.join(" ")}</p>
           ) : (
             <p className="lead">
               Riverside Digital believes great brands aren't merely built; they're thoughtfully imagined and distinctively expressed.
