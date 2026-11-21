@@ -7,6 +7,7 @@ import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { PointIcon } from "@/components/zf/icons";
 import { AuditBot } from "@/components/zf/AuditBot";
+import { Accent } from "@/components/zf/Accent";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // Five audit dimensions share the score categories; the how-steps mirror the deck.
@@ -34,13 +35,13 @@ export default async function AuditPage() {
         <section className="block" aria-labelledby="au-h">
           <p className="kicker" data-reveal>{intro?.kicker || "AI Marketing Audit"}</p>
           <h1 className="section-title" id="au-h" data-reveal style={rv(90)}>
-            {intro?.headline || "Is Your Marketing as Good as You Think It Is?"}
+            <Accent text={intro?.headline || "Is Your Marketing as Good as You Think It Is?"} />
           </h1>
           {intro?.pullLine ? <p className="zf-pull" data-reveal style={rv(180)}>{intro.pullLine}</p> : null}
           {intro?.body ? <p className="lead mt" data-reveal style={rv(260)}>{intro.body}</p> : null}
           <p className="mt" data-reveal style={rv(340)}>
             <a href={intro?.buttonLink || "#audit-form"} className="zf-btn">
-              {intro?.buttonLabel || "Run My Free Audit"} <span className="zf-arrow" aria-hidden="true">→</span>
+              Run My Free AI Audit <span className="zf-arrow" aria-hidden="true">→</span>
             </a>
           </p>
         </section>
@@ -63,7 +64,7 @@ export default async function AuditPage() {
             <section className="block" id="dimensions" aria-labelledby="au-dim-h" style={{ paddingTop: 24 }}>
               <p className="kicker" data-reveal>{dims?.kicker || "What You'll Discover"}</p>
               <h2 className="section-title" id="au-dim-h" data-reveal style={rv(90)}>
-                {dims?.headline || "Five Dimensions. Five Reasons to Look Closer."}
+                <Accent text={dims?.headline || "Five Dimensions. Five Reasons to Look Closer."} />
               </h2>
               <div className="steps mt">
                 {dimensions.map((d, i) => (
@@ -83,7 +84,7 @@ export default async function AuditPage() {
             <section className="block" id="how" aria-labelledby="au-how-h" style={{ paddingTop: 24 }}>
               <p className="kicker" data-reveal>{how?.kicker || "How It Works"}</p>
               <h2 className="section-title" id="au-how-h" data-reveal style={rv(90)}>
-                {how?.headline || "Simplicity Is a Virtue. So Is Saving Time."}
+                <Accent text={how?.headline || "Simplicity Is a Virtue. So Is Saving Time."} />
               </h2>
               <div className="steps mt">
                 {steps.map((st, i) => (

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { Accent } from "@/components/zf/Accent";
 
 export function CursorRipple() {
   const ref = useRef<HTMLDivElement>(null);
@@ -102,7 +103,7 @@ export function CloseCta({
           <span className="zf-eyebrow__mark" aria-hidden="true" />
           {kicker}
         </p>
-        <h2 className="zf-h2">{headline}</h2>
+        <h2 className="zf-h2"><Accent text={headline} /></h2>
         <p className="zf-body">{body}</p>
         <div className="zf-actions">
           <a href={primaryHref} className="zf-btn">

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Currents } from "./RealWaves";
 import { StepIcon } from "./zf/Slides";
+import { Accent } from "@/components/zf/Accent";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -97,7 +98,7 @@ export function AuditJourney({
           <div className="audit-luxe" style={{ position: "relative" }}>
             <div>
               <h2 className="section-title" id="audit-h" style={{ color: "#fff" }}>
-                {copy.headline}
+                <Accent text={copy.headline} />
               </h2>
               <p className="lead" style={{ color: "#BFD6EC" }}>
                 {copy.body}

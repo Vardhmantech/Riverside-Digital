@@ -92,7 +92,7 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
         </div>
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn primary" type="submit" disabled={loading}>
-          {loading ? "Running audit… about 60 seconds" : "Run My Free Audit"}
+          {loading ? "Running audit… about 60 seconds" : "Run My Free AI Audit"}
         </button>
         <p className="help" style={{ fontSize: 14, color: "var(--muted)", marginTop: 10 }}>
           Automated first look. We store your input and scores; delete on request.

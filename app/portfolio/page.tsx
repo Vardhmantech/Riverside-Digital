@@ -5,6 +5,7 @@ import { CloseCta } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { WorkGrid } from "@/components/WorkGrid";
+import { Accent } from "@/components/zf/Accent";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
@@ -36,7 +37,7 @@ export default async function PortfolioPage() {
         <section className="block" aria-labelledby="pf-h">
           <p className="kicker" data-reveal>{intro?.kicker || "Work"}</p>
           <h1 className="section-title" id="pf-h" data-reveal style={rv(90)}>
-            {intro?.headline || "Proof, Not Promises."}
+            <Accent text={intro?.headline || "Proof, Not Promises."} />
           </h1>
           <p className="zf-pull" data-reveal style={rv(180)}>
             {intro?.pullLine || "The numbers our clients can point at."}
@@ -62,7 +63,7 @@ export default async function PortfolioPage() {
           <section className="block" id="approach" aria-labelledby="approach-h" style={{ paddingTop: items.length > 0 ? 24 : 48 }}>
             <p className="kicker" data-reveal>{approach?.kicker || "02 · How we work"}</p>
             <h2 className="section-title" id="approach-h" data-reveal style={rv(90)}>
-              {approach?.headline || "One Call. One System. One Number."}
+              <Accent text={approach?.headline || "One Call. One System. One Number."} />
             </h2>
             {approachParas.length > 0
               ? approachParas.map((line: string, i: number) => (
@@ -85,7 +86,7 @@ export default async function PortfolioPage() {
           <section className="block" id="trusted" aria-labelledby="trusted-h" style={{ paddingTop: 24 }}>
             <p className="kicker" data-reveal>03 · Trusted by</p>
             <h2 className="section-title" id="trusted-h" data-reveal style={rv(90)}>
-              The Names Behind the Numbers.
+              <Accent text="The Names Behind the Numbers." />
             </h2>
             <p className="lead" data-reveal style={rv(180)}>
               The brands behind the campaigns — the quiet part of the résumé.

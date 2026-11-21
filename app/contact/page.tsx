@@ -6,6 +6,7 @@ import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { PointIcon } from "@/components/zf/icons";
 import { WatchingEyes } from "@/components/zf/WatchingEyes";
+import { Accent } from "@/components/zf/Accent";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // Icons per "what happens next" step — reply, conversation, course.
@@ -33,7 +34,7 @@ export default async function ContactPage() {
         <section className="block" aria-labelledby="ct-h">
           <p className="kicker" data-reveal>{intro?.kicker || "Contact"}</p>
           <h1 className="section-title" id="ct-h" data-reveal style={rv(90)}>
-            {intro?.headline || "Let's Put Some Ideas in Motion."}
+            <Accent text={intro?.headline || "Let's Put Some Ideas in Motion."} />
           </h1>
           {intro?.pullLine ? <p className="zf-pull" data-reveal style={rv(180)}>{intro.pullLine}</p> : null}
           {intro?.body ? <p className="lead mt" data-reveal style={rv(260)}>{intro.body}</p> : null}
@@ -45,7 +46,7 @@ export default async function ContactPage() {
           <section className="block" id="contact-form" aria-labelledby="ct-form-h" style={{ paddingTop: 48 }}>
             <p className="kicker" data-reveal>{formRow?.kicker || "Contact Form"}</p>
             <h2 className="section-title" id="ct-form-h" data-reveal style={rv(90)}>
-              {formRow?.headline || "First, Let's Get to Know Your Business."}
+              <Accent text={formRow?.headline || "First, Let's Get to Know Your Business."} />
             </h2>
             <div className="grid g2 mt" style={{ alignItems: "start" }}>
               <div className="card zf-contact-formcard" data-reveal>
@@ -66,7 +67,7 @@ export default async function ContactPage() {
             <section className="block" id="next" aria-labelledby="ct-next-h" style={{ paddingTop: 24 }}>
               <p className="kicker" data-reveal>{next?.kicker || "What Happens Next?"}</p>
               <h2 className="section-title" id="ct-next-h" data-reveal style={rv(90)}>
-                {next?.headline || "No Mysterious Disappearances. Here's the Plan."}
+                <Accent text={next?.headline || "No Mysterious Disappearances. Here's the Plan."} />
               </h2>
               <div className="steps mt">
                 {steps.map((st, i) => (

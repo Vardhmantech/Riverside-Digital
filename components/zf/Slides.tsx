@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { WorkCarousel, type WorkItem } from "./WorkCarousel";
+import { Accent } from "./Accent";
 
 type PageDoc = {
   kicker?: string;
@@ -36,19 +37,6 @@ type StatDoc = { id: string; value: string; label: string; client: string };
 
 const CATS = ["Brand Clarity", "Social Presence", "Content Strategy", "SEO Visibility", "Automation Readiness"];
 
-function Accented({ text, phrase }: { text: string; phrase?: string }) {
-  if (!text) return null;
-  if (!phrase) return <>{text}</>;
-  const at = text.toLowerCase().indexOf(phrase.toLowerCase());
-  if (at < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, at)}
-      <em>{text.slice(at, at + phrase.length)}</em>
-      {text.slice(at + phrase.length)}
-    </>
-  );
-}
 
 function Eyebrow({ children, d = 0 }: { children: ReactNode; d?: number }) {
   return (
@@ -145,7 +133,7 @@ export function HomeSlide({ intro }: { intro: PageDoc }) {
           <span className="zf-line">{first}</span>
           {second ? (
             <span className="zf-line">
-              <Accented text={second} phrase={accent} />
+              <Accent text={second} phrase={accent} />
             </span>
           ) : null}
         </h1>
@@ -283,7 +271,7 @@ export function ServicesSlide({
         <div>
           <Eyebrow d={0}>{intro?.kicker || "Services"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accented text={intro?.headline || "Three disciplines. One unified system."} phrase="One Distinctive Direction." />
+            <Accent text={intro?.headline || "Three disciplines. One unified system."} phrase="One Distinctive Direction." />
           </h2>
         </div>
         <div className="zf-slide-head__side">
@@ -339,7 +327,7 @@ export function WorkSlide({
         <div>
           <Eyebrow d={0}>{proof?.kicker || "Proof"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accented text={proof?.headline || "Outcomes, not activity reports."} phrase="activity reports." />
+            <Accent text={proof?.headline || "Outcomes, not activity reports."} phrase="activity reports." />
           </h2>
         </div>
         <div className="zf-slide-head__side">
@@ -395,7 +383,7 @@ export function AuditSlide({
         <div className="zf-audit__copy">
           <Eyebrow d={0}>{audit?.kicker || "Free AI audit"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accented text={audit?.headline || "An honest marketing audit. In 60 seconds."} phrase="in 60 Seconds" />
+            <Accent text={audit?.headline || "An honest marketing audit. In 60 seconds."} phrase="in 60 Seconds" />
           </h2>
           <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
             {audit?.body ||
@@ -482,7 +470,7 @@ export function ContactSlide({ contact }: { contact: PageDoc }) {
         <div className="zf-contact__head">
           <Eyebrow d={0}>{contact?.kicker || "Contact"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accented text={contact?.headline || "Tell us about the river ahead."} phrase="Let's Give It Momentum." />
+            <Accent text={contact?.headline || "Tell us about the river ahead."} phrase="Let's Give It Momentum." />
           </h2>
           <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
             {contact?.body || "Share a few details and we reply within one business day with next steps and a start date."}

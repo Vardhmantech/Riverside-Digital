@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CloseCta } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { getPublicContent } from "@/lib/site";
+import { Accent } from "@/components/zf/Accent";
 
 export const metadata: Metadata = { title: "Page index" };
 
@@ -26,7 +27,7 @@ export default async function PageIndex() {
       <div className="wrap">
         <section className="block" aria-labelledby="ix-h">
           <p className="kicker">Index</p>
-          <h1 className="section-title" id="ix-h">Every page on this site.</h1>
+          <h1 className="section-title" id="ix-h"><Accent text="Every page on this site." /></h1>
           <p className="lead">
             A map of everything built so far. Every public page below follows
             the same design: the desert at its own hour of day, and the same
@@ -39,7 +40,7 @@ export default async function PageIndex() {
         <div className="wrap">
           <section className="block" id="site" aria-labelledby="sp-h" style={{ paddingTop: 48 }}>
             <p className="kicker">01 · Site</p>
-            <h2 className="section-title" id="sp-h">The public pages.</h2>
+            <h2 className="section-title" id="sp-h"><Accent text="The public pages." /></h2>
             <div className="card mt">
               <ul>
                 {site.map(([href, label]) => (

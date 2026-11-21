@@ -7,6 +7,7 @@ import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { PointIcon } from "@/components/zf/icons";
 import { ServiceOrbit } from "@/components/zf/ServiceOrbit";
+import { Accent } from "@/components/zf/Accent";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // How-we-work steps: Define, Design, Deliver, Develop.
@@ -29,7 +30,7 @@ export default async function ServicesPage() {
         <section className="block zf-hero-split" aria-labelledby="svc-h">
           <p className="kicker" data-reveal>{intro?.kicker || "OUR AREAS OF EXPERTISE"}</p>
           <h1 className="section-title" id="svc-h" data-reveal style={rv(90)}>
-            {intro?.headline || "Different Disciplines. One Bigger Picture."}
+            <Accent text={intro?.headline || "Different Disciplines. One Bigger Picture."} />
           </h1>
           {introParas.map((line: string, i: number) =>
             i === 0 ? (
@@ -50,7 +51,7 @@ export default async function ServicesPage() {
             <section key={s.id} className="block" id={`svc-${s.slug}`} aria-labelledby={`svc-${s.slug}-h`} style={{ paddingTop: i === 0 ? 48 : 24 }}>
               <p className="kicker" data-reveal>0{i + 1} · {s.title}</p>
               <h2 className="section-title" id={`svc-${s.slug}-h`} data-reveal style={rv(90)}>
-                {s.headline || s.title}
+                <Accent text={s.headline || s.title} />
               </h2>
               {s.description ? <p className="lead" data-reveal style={rv(180)}>{s.description}</p> : null}
               <div className="grid g2 mt">
@@ -81,7 +82,7 @@ export default async function ServicesPage() {
         <section className="block" aria-labelledby="how-h">
           <p className="kicker" data-reveal>{how?.kicker || "OUR WAY OF WORKING"}</p>
           <h2 className="section-title" id="how-h" data-reveal style={rv(90)}>
-            {how?.headline || "A Little Method. A Lot of Imagination."}
+            <Accent text={how?.headline || "A Little Method. A Lot of Imagination."} />
           </h2>
           {howParas.map((line: string, i: number) => (
             <p className={i === 0 ? "lead" : "lead mt"} key={i} data-reveal style={rv(180 + i * 80)}>{line}</p>

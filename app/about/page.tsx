@@ -5,6 +5,7 @@ import { CloseCta, Marquee } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { SummitScene } from "@/components/zf/SummitScene";
+import { Accent } from "@/components/zf/Accent";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
@@ -34,13 +35,13 @@ export default async function AboutPage() {
   const [howLead, howTail] = splitAtSentence(how?.headline || "Small team, senior hands.");
 
   return (
-    <PageShell phase="golden-hour" mascotX={30} mascotScale={0.8} className="zf-page--about" backdrop={<SummitScene />}>
+    <PageShell phase="dusk" mascotX={24} mascotScale={1.2} className="zf-page--about" backdrop={<SummitScene />}>
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-ab-sunrise-hero" aria-labelledby="ab-h">
           <p className="kicker" data-reveal>{story?.kicker || "About"}</p>
           <h1 className="section-title" id="ab-h" data-reveal style={rv(90)}>
-            {story?.headline || "A Different Current in Digital."}
+            <Accent text={story?.headline || "A Different Current in Digital."} />
           </h1>
           {bodyParas.length > 0 ? (
             // One flowing paragraph, even when the CMS text has line breaks.
@@ -76,7 +77,7 @@ export default async function AboutPage() {
           {principles ? (
             <section className="block" id="principles" aria-labelledby="pr-h" style={{ paddingTop: 24 }}>
               <p className="kicker" data-reveal>02 · {principles.kicker || "Principles"}</p>
-              <h2 className="section-title" id="pr-h" data-reveal style={rv(90)}>{principles.headline || "What we hold steady."}</h2>
+              <h2 className="section-title" id="pr-h" data-reveal style={rv(90)}><Accent text={principles.headline || "What we hold steady."} /></h2>
               {principles.body ? <p className="lead" data-reveal style={rv(180)}>{principles.body}</p> : null}
               <div className="grid g3 mt">
                 {(principles.items || []).map((item: any, i: number) => (
@@ -94,8 +95,14 @@ export default async function AboutPage() {
             <section className="block" id="practice" aria-labelledby="hw-h" style={{ paddingTop: 24 }}>
               <p className="kicker" data-reveal>03 · {how.kicker || "How we work"}</p>
               <h2 className="section-title" id="hw-h" data-reveal style={rv(90)}>
-                <span>{howLead}</span>
-                {howTail ? <em> {howTail}</em> : null}
+                {howTail ? (
+                  <>
+                    <span>{howLead}</span>
+                    <em> {howTail}</em>
+                  </>
+                ) : (
+                  <Accent text={howLead} />
+                )}
               </h2>
               {howParas.map((line: string, i: number) =>
                 i === 0 ? (

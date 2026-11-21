@@ -5725,60 +5725,103 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
   pointer-events: none;
   filter: drop-shadow(0 14px 30px rgba(4, 8, 14, .45));
 }
+/* Realistic zebrafant eye: striped skin, almond eyeball, fibrous amber-brown
+   iris, heavy upper lid; glasses (.zf-glasses) swap frames over the pair. */
+.zf-eyes { position: relative; }
 .zf-eye {
   position: relative;
   width: var(--eye);
   height: var(--eye);
-  border-radius: 50%;
-  overflow: hidden;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 38% 32%, #fffdf7 0%, #f6efe0 55%, #dccfb4 100%);
-  box-shadow:
-    inset 0 -8px 16px rgba(120, 92, 52, .28),
-    inset 0 6px 10px rgba(255, 255, 255, .6),
-    0 0 0 3px rgba(20, 16, 12, .85),
-    0 0 0 5px rgba(232, 176, 98, .55);
+  border-radius: 48% 48% 50% 50%;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(0, 0, 0, 0) 38%, rgba(10, 8, 6, .55) 72%),
+    repeating-linear-gradient(112deg, #1d1712 0 8%, #d6c9ae 8% 17%, #b8a98c 17% 19%, #d6c9ae 19% 26%);
+  box-shadow: inset 0 -6px 14px rgba(0, 0, 0, .45), 0 0 0 1px rgba(0, 0, 0, .35);
+}
+.zf-eye__ball {
+  position: relative;
+  width: 74%;
+  height: 52%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50% 50% 50% 50% / 82% 82% 58% 58%;
+  background: radial-gradient(ellipse at 50% 48%, #f2e8d4 0%, #d2c19f 62%, #8e7656 100%);
+  box-shadow: inset 0 5px 7px rgba(25, 15, 8, .55), inset 0 -2px 4px rgba(25, 15, 8, .3), 0 0 0 2px #2a1f17;
+}
+.zf-eye__ball::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: -6%;
+  right: -6%;
+  top: -12%;
+  height: 34%;
+  border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, #2e241b, #5d4a39);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .45);
 }
 .zf-eye__iris {
   position: relative;
   width: 46%;
-  height: 46%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, transparent 38%, rgba(60, 30, 8, .5) 72%, rgba(40, 20, 6, .85) 100%),
-    conic-gradient(from 0deg, #e3a24c, #c97a2c, #f1bd6a, #b8691f, #e3a24c);
+  aspect-ratio: 1;
   display: grid;
   place-items: center;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(55, 28, 8, .38) 0 3deg, rgba(0, 0, 0, 0) 3deg 8deg),
+    radial-gradient(circle, #d79a48 0 30%, #8a5220 62%, #3a2010 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(28, 14, 5, .8), inset 0 3px 5px rgba(0, 0, 0, .4);
   will-change: transform;
 }
 .zf-eye__pupil {
-  width: 50%;
-  height: 50%;
-  border-radius: 50%;
-  background: #0d0a08;
   position: relative;
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #1a120c, #050302);
 }
 .zf-eye__pupil::after {
   content: "";
   position: absolute;
-  top: 14%;
-  left: 18%;
-  width: 34%;
-  height: 34%;
+  top: 8%;
+  left: 20%;
+  width: 38%;
+  height: 38%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .92);
+  background: rgba(255, 255, 255, .9);
 }
 .zf-eye__lid {
   position: absolute;
+  z-index: 3;
   inset: 0;
-  background: linear-gradient(180deg, #1c1611 0%, #2a2018 100%);
+  background: linear-gradient(180deg, #3a2e23, #6b5643);
   transform: scaleY(0);
   transform-origin: 50% 0;
   transition: transform .09s ease-in;
 }
 .zf-eyes.is-blinking .zf-eye__lid { transform: scaleY(1); }
 html.zf-reduced .zf-eye__lid { transition: none; }
+.zf-glasses {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--eye);
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .45));
+  animation: zf-glasses-in .5s cubic-bezier(.2, .8, .3, 1.2) both;
+}
+@keyframes zf-glasses-in {
+  from { opacity: 0; transform: translateY(-35%) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+html.zf-reduced .zf-glasses { animation: none; }
+@media (prefers-reduced-motion: reduce) { .zf-glasses { animation: none; } }
 
 /* Hero with art beside the copy (audit robot, services orbit). */
 @media (min-width: 1000px) {
@@ -5980,9 +6023,9 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
   .zf-bot *, .zf-bot__bubble, .zf-orbit, .zf-orbit * { animation: none !important; }
 }
 
-/* — About backdrop: sunrise summit (components/zf/SummitScene.tsx) —
-   Painted into the page background (PageShell backdrop slot). Base styles
-   are the final frame, so reduced motion shows the finished scene. */
+/* — About backdrop: dawn summit (components/zf/SummitScene.tsx) —
+   Same cinematic palette as the other pages. Base styles are the final
+   frame, so reduced motion shows the finished scene. */
 .zf-page__backdrop {
   position: fixed;
   inset: 0;
@@ -5993,88 +6036,65 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
 .zf-scene.zf-page__mascot { background: none; isolation: auto; }
 .zf-sunrise, .zf-sunrise > * { position: absolute; }
 .zf-sunrise { inset: 0; overflow: hidden; }
-.zf-sunrise__sky { inset: 0; background: linear-gradient(180deg, #86b9de 0%, #bcd6e6 30%, #f7dcb0 62%, #ffbf78 100%); }
-.zf-sunrise__dawn {
+.zf-sunrise__sky {
   inset: 0;
-  opacity: 0;
-  background: linear-gradient(180deg, #1f1d3a 0%, #5b3b62 50%, #d8774f 100%);
-  animation: zf-sr-dawn 4.6s .3s ease-out backwards;
+  background: linear-gradient(180deg, #0f1428 0%, #241f3d 30%, #4a2f4e 52%, #a2566048 62%, #d98a55 70%, #3a2632 78%);
+  background-color: #241f3d;
+}
+.zf-sunrise__stars {
+  inset: 0 0 45% 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 8%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 22%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 12%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 81% 26%, #fff5 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 9%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 36% 33%, #fff4 50%, transparent 51%);
+  opacity: .35;
+  animation: zf-sr-stars 6s .4s ease-out backwards;
 }
 .zf-sunrise__sun {
-  --sun: clamp(84px, 9vw, 150px);
-  left: 79%;
-  top: 22%;
+  --sun: clamp(70px, 7vw, 120px);
+  left: 70%;
+  top: 59%;
   width: var(--sun);
   height: var(--sun);
   margin: calc(var(--sun) / -2) 0 0 calc(var(--sun) / -2);
-  animation: zf-sr-rise 4.8s .3s cubic-bezier(.22, .7, .3, 1) backwards;
+  animation: zf-sr-rise 6s .3s cubic-bezier(.22, .7, .3, 1) backwards;
 }
 .zf-sunrise__sun > span { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
-.zf-sunrise__glow { width: 520%; height: 520%; background: radial-gradient(circle, rgba(255, 242, 200, .9) 0%, rgba(255, 210, 122, .45) 30%, rgba(255, 180, 104, 0) 70%); }
-.zf-sunrise__rays {
-  width: 360%;
-  height: 360%;
-  background: repeating-conic-gradient(rgba(255, 241, 196, .26) 0deg 5deg, transparent 5deg 30deg);
-  -webkit-mask: radial-gradient(circle, #000 18%, transparent 70%);
-  mask: radial-gradient(circle, #000 18%, transparent 70%);
-  animation: zf-sr-spin 70s linear infinite, zf-sr-fade 1.8s 3.6s ease backwards;
+.zf-sunrise__glow { width: 700%; height: 420%; background: radial-gradient(ellipse, rgba(255, 196, 120, .55) 0%, rgba(232, 140, 80, .25) 32%, rgba(232, 140, 80, 0) 68%); }
+.zf-sunrise__disc { width: 100%; height: 100%; background: radial-gradient(circle at 45% 40%, #fff3d0, #ffc977 62%, #f0a050); box-shadow: 0 0 40px 12px rgba(255, 190, 110, .45); }
+.zf-sunrise__far { left: 0; bottom: 30vh; width: 100%; height: 22vh; opacity: .9; }
+.zf-sunrise__summit { right: 8vw; bottom: 30vh; width: min(42vw, 680px); height: auto; }
+.zf-sunrise__haze {
+  left: 0; right: 0; bottom: 24vh; height: 14vh;
+  background: linear-gradient(180deg, rgba(232, 150, 90, 0), rgba(232, 150, 90, .28) 50%, rgba(51, 37, 58, 0));
+  animation: zf-sr-haze 16s ease-in-out infinite alternate;
 }
-.zf-sunrise__disc { width: 100%; height: 100%; background: radial-gradient(circle at 42% 38%, #fffbe8, #ffe6a6 70%, #ffd27a); box-shadow: 0 0 0 10px rgba(255, 214, 138, .35), 0 0 60px 20px rgba(255, 214, 138, .5); }
-.zf-sunrise__clouds { left: 0; top: 0; width: 100%; height: 34vh; }
-.zf-sunrise__cloud { animation: zf-sr-cloud 18s ease-in-out infinite alternate; }
-.zf-sunrise__cloud--slow { animation-duration: 26s; animation-direction: alternate-reverse; }
-.zf-sunrise__birds { left: 0; top: 30%; width: clamp(48px, 5vw, 80px); animation: zf-sr-birds 22s 1.2s linear infinite backwards; }
-.zf-sunrise__far { left: 0; bottom: 0; width: 100%; height: 42vh; }
-.zf-sunrise__summit { right: -2vw; bottom: 0; width: min(64vw, 1180px); height: auto; }
-.zf-sunrise__front { left: 0; bottom: 0; width: 100%; height: 14vh; }
+.zf-sunrise__mid { left: 0; bottom: 12vh; width: 100%; height: 22vh; }
+.zf-sunrise__near { left: 0; bottom: 0; width: 100%; height: 18vh; }
+.zf-sunrise__birds { left: 0; top: 34%; width: clamp(40px, 4vw, 64px); opacity: .8; animation: zf-sr-birds 26s 1.5s linear infinite backwards; }
 .zf-sunrise__shade {
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(8, 10, 16, .55) 0%, rgba(8, 10, 16, .32) 38%, rgba(8, 10, 16, 0) 64%),
-    linear-gradient(180deg, rgba(8, 10, 16, .45) 0%, rgba(8, 10, 16, 0) 22%);
+    linear-gradient(90deg, rgba(8, 10, 16, .5) 0%, rgba(8, 10, 16, .24) 40%, rgba(8, 10, 16, 0) 62%),
+    linear-gradient(180deg, rgba(8, 10, 16, .4) 0%, rgba(8, 10, 16, 0) 24%);
 }
 .zf-sunrise svg * { transform-box: fill-box; }
-.zf-sunrise__trail { animation: zf-sr-steps 6s linear infinite; }
-.zf-sunrise__climber { animation: zf-sr-climb 1.9s .2s ease-out backwards; }
-.zf-sunrise__arm { transform-origin: 0% 100%; animation: zf-sr-arm .5s 1.8s ease-out backwards; }
-.zf-sunrise__pole { animation: zf-sr-plant .45s 2s cubic-bezier(.5, 0, .75, 0) backwards; }
-.zf-sunrise__flag {
-  transform-origin: 0% 50%;
-  animation: zf-sr-unfurl .6s 2.5s cubic-bezier(.2, .8, .3, 1.2) backwards, zf-sr-wave 1.5s 3.1s ease-in-out infinite;
-}
-.zf-sunrise__puff { opacity: 0; transform-origin: 50% 100%; animation: zf-sr-puff .8s 2.42s ease-out; }
-.zf-sunrise__burst path { opacity: 0; transform-origin: center; animation: zf-sr-burst 7s ease-out infinite; }
-.zf-sunrise__drift circle { animation: zf-sr-drift 2.8s ease-in infinite; }
-.zf-sunrise__drift circle:nth-child(2) { animation-delay: .9s; }
-.zf-sunrise__drift circle:nth-child(3) { animation-delay: 1.8s; }
-@keyframes zf-sr-dawn { from { opacity: 1; } to { opacity: 0; } }
-@keyframes zf-sr-rise { from { transform: translateY(46vh); } to { transform: none; } }
-@keyframes zf-sr-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-@keyframes zf-sr-fade { from { opacity: 0; } }
-@keyframes zf-sr-cloud { from { transform: translateX(-30px); } to { transform: translateX(40px); } }
-@keyframes zf-sr-birds { from { transform: translate(-10vw, 4vh); } to { transform: translate(110vw, -6vh); } }
-@keyframes zf-sr-steps { to { stroke-dashoffset: -60; } }
-@keyframes zf-sr-climb {
-  0% { transform: translate(-22px, 40px); }
-  25% { transform: translate(-16px, 28px) translateY(-2px); }
-  50% { transform: translate(-10px, 17px); }
-  75% { transform: translate(-5px, 7px) translateY(-2px); }
-  100% { transform: none; }
-}
-@keyframes zf-sr-arm { from { transform: rotate(70deg); } }
-@keyframes zf-sr-plant { from { transform: translateY(-34px); opacity: 0; } 30% { opacity: 1; } }
-@keyframes zf-sr-unfurl { from { transform: scaleX(0); } }
-@keyframes zf-sr-wave { 0%, 100% { transform: scaleX(1) skewY(0); } 50% { transform: scaleX(.9) skewY(7deg); } }
-@keyframes zf-sr-puff { 0% { opacity: .95; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.9) translateY(-4px); } }
-@keyframes zf-sr-burst { 0% { opacity: 0; transform: scale(0); } 5% { opacity: 1; transform: scale(1.4); } 14%, 100% { opacity: 0; transform: scale(0) rotate(45deg); } }
-@keyframes zf-sr-drift { 0% { opacity: 0; transform: none; } 20% { opacity: .9; } 100% { opacity: 0; transform: translate(26px, -8px); } }
-/* Phones: the mountain shifts so its peak stays on screen; sun sits above the slope. */
+.zf-sunrise__flag { transform-origin: 0% 50%; animation: zf-sr-wave 1.6s ease-in-out infinite; }
+@keyframes zf-sr-stars { from { opacity: .9; } to { opacity: .35; } }
+@keyframes zf-sr-rise { from { transform: translateY(10vh); } to { transform: none; } }
+@keyframes zf-sr-haze { from { transform: translateX(-3vw); } to { transform: translateX(3vw); } }
+@keyframes zf-sr-birds { from { transform: translate(-8vw, 2vh); } to { transform: translate(108vw, -4vh); } }
+@keyframes zf-sr-wave { 0%, 100% { transform: scaleX(1) skewY(0); } 50% { transform: scaleX(.88) skewY(8deg); } }
+/* The zebrafant walks the near dunes: full strength and large, close to us. */
+.zf-page--about .zf-page__mascot .zf-scene__mascot { opacity: 1; bottom: 3vh; }
 @media (max-width: 760px) {
-  .zf-sunrise__summit { width: 150vw; right: -40vw; }
-  .zf-sunrise__sun { left: 72%; top: 59%; --sun: 66px; }
-  .zf-sunrise__far { height: 46vh; }
-  .zf-sunrise__front { height: 10vh; }
-  .zf-sunrise__shade { background: linear-gradient(180deg, rgba(8, 10, 16, .6) 0%, rgba(8, 10, 16, .35) 40%, rgba(8, 10, 16, 0) 62%); }
+  .zf-sunrise__summit { width: 92vw; right: -14vw; bottom: 30vh; }
+  .zf-sunrise__sun { left: 26%; --sun: 60px; }
+  .zf-sunrise__shade { background: linear-gradient(180deg, rgba(8, 10, 16, .55) 0%, rgba(8, 10, 16, .3) 40%, rgba(8, 10, 16, 0) 60%); }
 }
 html.zf-reduced .zf-sunrise *, html.zf-reduced .zf-sunrise svg * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .zf-sunrise *, .zf-sunrise svg * { animation: none !important; } }
@@ -6171,7 +6191,6 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
   .zf-river__wave { animation: none !important; }
 
   /* Large rotating masks are expensive to repaint; they hold still on phones. */
-  .zf-sunrise__rays { animation: zf-sr-fade 1.8s 3.6s ease backwards !important; }
   .zf-bot__svg, .zf-eyes { filter: none; }
 }
 
@@ -6280,4 +6299,30 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
   .zf-member__role { margin: 3px 0 6px; }
   .zf-member__bio { font-size: .82rem; line-height: 1.45; }
 }
-.zf-orbit__emblem { width: 88%; height: auto; display: block; filter: drop-shadow(0 6px 14px rgba(4, 8, 14, .35)); }
+/* Real zebrafant head in a round amber badge (orbit core). Image is cropped
+   to the face: 1000px source, eye/tusks centred near (840, 190). */
+.zf-zbadge {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #ffe2b0, #e8a24c 62%, #a85f22);
+  box-shadow: inset 0 0 0 2px rgba(255, 236, 200, .75), 0 8px 22px rgba(4, 8, 14, .4);
+}
+.zf-zbadge img {
+  position: absolute;
+  width: 263%;
+  max-width: none;
+  height: auto;
+  left: -188%;
+  top: 4%;
+  filter: drop-shadow(0 4px 8px rgba(40, 20, 6, .35));
+}
+.zf-orbit__emblem { width: 92%; }
+/* Two-tone headings everywhere: the accent words take the sand/amber tone. */
+.zf-accent,
+.zf-display em,
+.zf-h2 em,
+.zf-page h1.section-title em,
+.zf-page h2.section-title em { color: var(--zf-amber); }
