@@ -222,42 +222,39 @@ export function AboutSlide({ story }: { story: PageDoc }) {
   );
 }
 
-/* Founders & Directors — CMS section home/founders. Each `body` line is
-   "Name | Role | One-line bio | /optional-photo.jpg". Placeholders until filled from /admin. */
-const FOUNDERS_DEFAULT =
-  "Founder Name | Founder & Creative Director | Shapes the voice of every brand we touch — copy first, then craft.\n" +
-  "Co-founder Name | Co-founder & Strategy Director | Turns positioning into plans that a team can actually run.\n" +
-  "Director Name | Director, Growth & Automation | Builds the systems that keep campaigns moving after launch.";
+/* Team — CMS section home/founders. Each `body` line is one person:
+   "Name | Role | Bio (4–5 lines) | /photo.jpg". Placeholders until filled from /admin. */
+const TEAM_DEFAULT =
+  "Founder Name | Co-founder & Creative Director | Leads the creative voice of every brand we work with — from the first line of copy to the last frame of a campaign. Believes the best ideas are simple enough to say in one breath and strong enough to carry a brand for years. Personally reviews every piece of work that leaves the studio.\n" +
+  "Founder Name | Co-founder & Strategy Director | Turns ambition into a plan a team can actually run: positioning, channels, numbers and the systems that keep them moving. Has spent years building marketing engines for growing businesses, and still sits in on every first call so nothing gets lost in hand-over.";
 
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
-export function FoundersSlide({ founders }: { founders?: PageDoc }) {
-  const people = (founders?.body || FOUNDERS_DEFAULT)
+export function TeamSlide({ team }: { team?: PageDoc }) {
+  const people = (team?.body || TEAM_DEFAULT)
     .split("\n")
     .map((l) => l.split("|").map((x) => x.trim()))
-    .filter((f) => f[0]);
+    .filter((f) => f[0])
+    .slice(0, 2);
 
   return (
-    <div className="zf-slide-body zf-founders">
-      <div className="zf-founders__copy">
-        <Eyebrow d={0}>{founders?.kicker || "The minds behind it"}</Eyebrow>
-        <h2 className="zf-h2 zf-founders__headline zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-          {founders?.headline || "Founders"} <em>&amp; Directors.</em>
+    <div className="zf-slide-body zf-team">
+      <div className="zf-team__head">
+        <Eyebrow d={0}>{team?.kicker || "The minds behind it"}</Eyebrow>
+        <h2 className="zf-h2 zf-team__headline zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
+          {team?.headline || "Our"} <em>Team.</em>
         </h2>
-        <p className="zf-body zf-founders__lead zf-reveal" style={{ "--d": 2 } as CSSProperties}>
-          {founders?.pullLine || "Senior people on every account. The ones who pitch the work are the ones who make it."}
-        </p>
       </div>
-      <ul className="zf-founders__grid zf-reveal" style={{ "--d": 3 } as CSSProperties}>
+      <ul className="zf-team__grid">
         {people.map(([name, role, bio, photo], i) => (
-          <li className="zf-founder" key={name + i}>
-            <div className="zf-founder__portrait" aria-hidden={!photo}>
-              {photo ? <img src={photo} alt={`Portrait of ${name}`} loading="lazy" /> : <span>{initials(name)}</span>}
-            </div>
-            <div>
-              <h3 className="zf-founder__name">{name}</h3>
-              {role ? <p className="zf-founder__role">{role}</p> : null}
-              {bio ? <p className="zf-founder__bio">{bio}</p> : null}
+          <li className="zf-member zf-reveal" key={name + i} style={{ "--d": 2 + i } as CSSProperties}>
+            <figure className="zf-member__photo">
+              {photo ? <img src={photo} alt={`Portrait of ${name}`} loading="lazy" /> : <span aria-hidden="true">{initials(name)}</span>}
+            </figure>
+            <div className="zf-member__text">
+              <h3 className="zf-member__name">{name}</h3>
+              {role ? <p className="zf-member__role">{role}</p> : null}
+              {bio ? <p className="zf-member__bio">{bio}</p> : null}
             </div>
           </li>
         ))}

@@ -7,7 +7,7 @@ import {
   AboutSlide,
   AuditSlide,
   ContactSlide,
-  FoundersSlide,
+  TeamSlide,
   HomeSlide,
   ServicesSlide,
 } from "@/components/zf/Slides";
@@ -70,14 +70,14 @@ export default async function Home() {
       ),
     },
     {
-      id: "founders",
-      label: "Founders",
+      id: "team",
+      label: "Team",
       journey: "The Lookout",
       phase: "sunset",
       mascotX: 40,
       mascotScale: 0.36,
       image: "/h2.webp",
-      content: <FoundersSlide founders={founders} />,
+      content: <TeamSlide team={founders} />,
     },
     {
       id: "services",

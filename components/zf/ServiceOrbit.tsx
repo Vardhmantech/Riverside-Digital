@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Logo } from "@/components/Logo";
+import { ZebrafantBadge } from "./ZebrafantBadge";
 import { PointIcon } from "./icons";
 
 type Item = { slug: string; title: string };
@@ -7,7 +7,7 @@ type Item = { slug: string; title: string };
 const kindFor = (slug: string) => (/ai|automation/.test(slug) ? "bot" : /brand/.test(slug) ? "eye" : "people");
 
 /**
- * Services hero art: the three disciplines orbit one Riverside core —
+ * Services hero art: the three disciplines orbit the zebrafant emblem —
  * "different disciplines, one bigger picture". Each badge jumps to its
  * section; the orbit pauses on hover/focus so links are easy to hit.
  */
@@ -19,8 +19,7 @@ export function ServiceOrbit({ items, className = "" }: { items: Item[]; classNa
       <span className="zf-orbit__ring zf-orbit__ring--inner" aria-hidden="true" />
       <span className="zf-orbit__spark" aria-hidden="true" />
       <div className="zf-orbit__core" aria-hidden="true">
-        <Logo size={46} />
-        <span>One engine</span>
+        <ZebrafantBadge className="zf-orbit__emblem" />
       </div>
       <ul className="zf-orbit__track" aria-label="Our services">
         {list.map((s, i) => (
