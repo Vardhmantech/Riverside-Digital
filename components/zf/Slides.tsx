@@ -268,9 +268,9 @@ export function FoundersSlide({ founders }: { founders?: PageDoc }) {
 
 /* Real campaign art in the About image wall — pulled from the live portfolio. */
 const BENTO = [
-  { src: "/work/kajaria/kajaria-1.jpeg", tag: "Kajaria · Crayons Series", alt: "Kajaria Crayons Series laminate campaign creative" },
-  { src: "/work/jindal/jindal-1.jpeg", tag: "Jindal Textile · Brand campaign", alt: "Jindal Textile yarn-heart brand campaign creative" },
-  { src: "/work/stylm/stylm-1.jpeg", tag: "Stylam · Laminate art", alt: "Stylam awareness-ribbon laminate creative" },
+  { src: "/work/anaptyss/anaptyss-alfa-eagle.jpg", tag: "Anaptyss · Alfa", alt: "Anaptyss Alfa campaign creative: an eagle's gaze with 'Accuracy comes with experience'" },
+  { src: "/work/prism/prism-balloon.webp", tag: "Prism7 · Move higher", alt: "Prism7 Group campaign creative: a hot-air balloon rising over canyon country" },
+  { src: "/work/kajaria/kajaria-klubb-extra.jpg", tag: "Kajaria · Klubb 1000", alt: "Kajaria Klubb 1000 plywood creative: a wrecking ball shattering against the board" },
 ];
 
 export function ServicesSlide({
