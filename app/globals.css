@@ -5806,7 +5806,6 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
   pointer-events: none;
   filter: drop-shadow(0 14px 30px rgba(4, 8, 14, .45));
 }
-.zf-ct-eyes { --eye: clamp(72px, 7vw, 112px); width: max-content; transform: rotate(-4deg); }
 .zf-eye {
   position: relative;
   width: var(--eye);
@@ -5861,9 +5860,6 @@ body:has(.admin-shell) .admin-shell { position: relative; z-index: 2; }
 }
 .zf-eyes.is-blinking .zf-eye__lid { transform: scaleY(1); }
 html.zf-reduced .zf-eye__lid { transition: none; }
-@media (max-width: 999px) {
-  .zf-ct-eyes { --eye: 64px; }
-}
 
 /* Hero with art beside the copy (audit robot, services orbit). */
 @media (min-width: 1000px) {
@@ -6174,3 +6170,22 @@ html.zf-reduced .zf-sunrise *, html.zf-reduced .zf-sunrise svg * { animation: no
 .zf-ab-sunrise-hero .lead { max-width: 34rem; }
 /* Animated hero art (orbit badges, sparks) may rotate past the edge; never let it widen the page. */
 .zf-page { overflow-x: clip; }
+
+/* Floating eyes (contact): fixed to the viewport, placed in clear space by WatchingEyes. */
+.zf-eyes--float {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  opacity: 0;
+  transform-origin: 0 0;
+  transition: transform .55s cubic-bezier(.22, .7, .3, 1), opacity .2s ease;
+  will-change: transform, opacity;
+}
+.zf-eyes--float.is-shown { opacity: 1; }
+.zf-eyes--float.no-glide { transition: none; }
+html.zf-reduced .zf-eyes--float { transition: opacity .2s ease; }
+@media (prefers-reduced-motion: reduce) { .zf-eyes--float { transition: opacity .2s ease; } }
+/* Docked in the sticky header's empty middle (no clear spot on the page). */
+.zf-eyes--float.is-docked { z-index: 95; filter: drop-shadow(0 4px 10px rgba(4, 8, 14, .45)); }
+body.zf-menu-open .zf-eyes--float { opacity: 0; }
