@@ -6,6 +6,7 @@ import { PageShell } from "@/components/zf/PageShell";
 import { AboutMotion } from "@/components/zf/AboutMotion";
 import { SummitScene } from "@/components/zf/SummitScene";
 import { Accent } from "@/components/zf/Accent";
+import { ScrollClass } from "@/components/zf/ScrollClass";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
@@ -35,8 +36,9 @@ export default async function AboutPage() {
   const [howLead, howTail] = splitAtSentence(how?.headline || "Small team, senior hands.");
 
   return (
-    <PageShell phase="dusk" mascotX={24} mascotScale={1.2} className="zf-page--about" backdrop={<SummitScene />}>
+    <PageShell phase="dusk" mascotX={72} mascotScale={1} className="zf-page--about" backdrop={<SummitScene />}>
       <AboutMotion />
+      <ScrollClass name="zf-about-scrolled" at={0.35} />
       <div className="wrap">
         <section className="block zf-ab-sunrise-hero" aria-labelledby="ab-h">
           <p className="kicker" data-reveal>{story?.kicker || "About"}</p>

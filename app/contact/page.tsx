@@ -25,9 +25,6 @@ export default async function ContactPage() {
   const facts = (details?.facts || []) as { label: string; value: string }[];
 
   return (
-    <>
-    {/* Outside the page layer so the floating eyes rise above the footer too. */}
-    <WatchingEyes floating />
     <PageShell phase="oasis-night" mascotX={80} mascotScale={0.72} className="zf-page--contact">
       <AboutMotion />
       <div className="wrap">
@@ -39,6 +36,11 @@ export default async function ContactPage() {
           {intro?.pullLine ? <p className="zf-pull" data-reveal style={rv(180)}>{intro.pullLine}</p> : null}
           {intro?.body ? <p className="lead mt" data-reveal style={rv(260)}>{intro.body}</p> : null}
         </section>
+      </div>
+
+      {/* The eyes keep one spot: the open gap between the hero and the form. */}
+      <div className="wrap zf-hero-companion">
+        <WatchingEyes />
       </div>
 
       <div className="band-mist">
@@ -99,6 +101,5 @@ export default async function ContactPage() {
         </div>
       </div>
     </PageShell>
-    </>
   );
 }

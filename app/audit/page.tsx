@@ -26,9 +26,6 @@ export default async function AuditPage() {
   const steps = (how?.steps || []) as { n: number; title: string; text: string }[];
 
   return (
-    <>
-    {/* Outside the page layer so the floating robot also clears the footer. */}
-    <AuditBot floating />
     <PageShell phase="night" mascotX={76} mascotScale={0.76} className="zf-page--audit">
       <AboutMotion />
       <div className="wrap">
@@ -45,6 +42,11 @@ export default async function AuditPage() {
             </a>
           </p>
         </section>
+      </div>
+
+      {/* The robot keeps one spot: the open gap between the hero and the form. */}
+      <div className="wrap zf-hero-companion">
+        <AuditBot />
       </div>
 
       <div className="band-mist">
@@ -117,6 +119,5 @@ export default async function AuditPage() {
         primaryHref={close?.buttonLink || "/contact"}
       />
     </PageShell>
-    </>
   );
 }

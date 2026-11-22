@@ -4916,7 +4916,7 @@ html.zf-deck-active .zf-footer { display: none; }
 }
 /* The photograph needs only a whisper of scrim for the masthead. */
 .zf-page--about .zf-page__fade {
-  background: linear-gradient(180deg, rgba(6, 9, 14, .55) 0%, rgba(6, 9, 14, .16) 30%, rgba(6, 9, 14, .26) 100%);
+  background: linear-gradient(180deg, rgba(6, 9, 14, .32) 0%, rgba(6, 9, 14, 0) 26%, rgba(6, 9, 14, .1) 100%);
 }
 /* Starlight and drifting dust stay on the photograph. */
 .zf-page--about .zf-scene.has-photo .zf-scene__stars { opacity: .92; }
@@ -6038,8 +6038,9 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
 .zf-sunrise { inset: 0; overflow: hidden; }
 .zf-sunrise__sky {
   inset: 0;
-  background: linear-gradient(180deg, #0f1428 0%, #241f3d 30%, #4a2f4e 52%, #a2566048 62%, #d98a55 70%, #3a2632 78%);
-  background-color: #241f3d;
+  /* morning: clear blue overhead, warming to a golden horizon */
+  background: linear-gradient(180deg, #4f78a6 0%, #7ea2c6 26%, #b9c9d6 46%, #f1d3a4 62%, #f6b878 72%, #e9a865 80%);
+  background-color: #7ea2c6;
 }
 .zf-sunrise__stars {
   inset: 0 0 45% 0;
@@ -6051,26 +6052,26 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
     radial-gradient(1px 1px at 81% 26%, #fff5 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 90% 9%, #fff7 50%, transparent 51%),
     radial-gradient(1px 1px at 36% 33%, #fff4 50%, transparent 51%);
-  opacity: .35;
-  animation: zf-sr-stars 6s .4s ease-out backwards;
+  opacity: 0; /* morning: the last stars have faded */
+  animation: zf-sr-stars 3s ease-out backwards;
 }
 .zf-sunrise__sun {
   --sun: clamp(70px, 7vw, 120px);
-  left: 70%;
-  top: 59%;
+  left: 50%;
+  top: 30%;
   width: var(--sun);
   height: var(--sun);
   margin: calc(var(--sun) / -2) 0 0 calc(var(--sun) / -2);
   animation: zf-sr-rise 6s .3s cubic-bezier(.22, .7, .3, 1) backwards;
 }
 .zf-sunrise__sun > span { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); }
-.zf-sunrise__glow { width: 700%; height: 420%; background: radial-gradient(ellipse, rgba(255, 196, 120, .55) 0%, rgba(232, 140, 80, .25) 32%, rgba(232, 140, 80, 0) 68%); }
-.zf-sunrise__disc { width: 100%; height: 100%; background: radial-gradient(circle at 45% 40%, #fff3d0, #ffc977 62%, #f0a050); box-shadow: 0 0 40px 12px rgba(255, 190, 110, .45); }
+.zf-sunrise__glow { width: 700%; height: 520%; background: radial-gradient(ellipse, rgba(255, 244, 210, .7) 0%, rgba(255, 214, 150, .32) 30%, rgba(255, 214, 150, 0) 68%); }
+.zf-sunrise__disc { width: 100%; height: 100%; background: radial-gradient(circle at 45% 40%, #fffdf2, #ffe9b0 62%, #ffd37f); box-shadow: 0 0 50px 18px rgba(255, 226, 160, .55); }
 .zf-sunrise__far { left: 0; bottom: 30vh; width: 100%; height: 22vh; opacity: .9; }
 .zf-sunrise__summit { right: 8vw; bottom: 30vh; width: min(42vw, 680px); height: auto; }
 .zf-sunrise__haze {
   left: 0; right: 0; bottom: 24vh; height: 14vh;
-  background: linear-gradient(180deg, rgba(232, 150, 90, 0), rgba(232, 150, 90, .28) 50%, rgba(51, 37, 58, 0));
+  background: linear-gradient(180deg, rgba(255, 236, 205, 0), rgba(255, 236, 205, .45) 50%, rgba(232, 180, 120, 0));
   animation: zf-sr-haze 16s ease-in-out infinite alternate;
 }
 .zf-sunrise__mid { left: 0; bottom: 12vh; width: 100%; height: 22vh; }
@@ -6079,8 +6080,8 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
 .zf-sunrise__shade {
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(8, 10, 16, .5) 0%, rgba(8, 10, 16, .24) 40%, rgba(8, 10, 16, 0) 62%),
-    linear-gradient(180deg, rgba(8, 10, 16, .4) 0%, rgba(8, 10, 16, 0) 24%);
+    radial-gradient(60% 55% at 22% 46%, rgba(10, 18, 32, .5), rgba(10, 18, 32, 0) 72%),
+    linear-gradient(180deg, rgba(10, 18, 32, .35) 0%, rgba(10, 18, 32, 0) 22%);
 }
 .zf-sunrise svg * { transform-box: fill-box; }
 .zf-sunrise__flag { transform-origin: 0% 50%; animation: zf-sr-wave 1.6s ease-in-out infinite; }
@@ -6090,11 +6091,13 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
 @keyframes zf-sr-birds { from { transform: translate(-8vw, 2vh); } to { transform: translate(108vw, -4vh); } }
 @keyframes zf-sr-wave { 0%, 100% { transform: scaleX(1) skewY(0); } 50% { transform: scaleX(.88) skewY(8deg); } }
 /* The zebrafant walks the near dunes: full strength and large, close to us. */
-.zf-page--about .zf-page__mascot .zf-scene__mascot { opacity: 1; bottom: 3vh; }
+.zf-page--about .zf-page__mascot .zf-scene__mascot { opacity: 1; bottom: 3vh; transition: opacity .6s ease; }
+/* Once the content scrolls over the scene, the zebrafant steps back so it never sits under text. */
+html.zf-about-scrolled .zf-page--about .zf-page__mascot .zf-scene__mascot { opacity: 0; }
 @media (max-width: 760px) {
   .zf-sunrise__summit { width: 92vw; right: -14vw; bottom: 30vh; }
-  .zf-sunrise__sun { left: 26%; --sun: 60px; }
-  .zf-sunrise__shade { background: linear-gradient(180deg, rgba(8, 10, 16, .55) 0%, rgba(8, 10, 16, .3) 40%, rgba(8, 10, 16, 0) 60%); }
+  .zf-sunrise__sun { left: 24%; top: 58%; --sun: 60px; }
+  .zf-sunrise__shade { background: linear-gradient(180deg, rgba(10, 18, 32, .66) 0%, rgba(10, 18, 32, .42) 44%, rgba(10, 18, 32, 0) 62%); }
 }
 html.zf-reduced .zf-sunrise *, html.zf-reduced .zf-sunrise svg * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .zf-sunrise *, .zf-sunrise svg * { animation: none !important; } }
@@ -6326,3 +6329,18 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
 .zf-h2 em,
 .zf-page h1.section-title em,
 .zf-page h2.section-title em { color: var(--zf-amber); }
+
+/* Hero companions (audit robot, contact eyes): one fixed spot in the open gap
+   below the hero copy, before the first content band. */
+.zf-page .zf-hero-companion {
+  display: flex;
+  justify-content: flex-start; /* left: the page zebrafant walks on the right */
+  margin-top: calc(-1 * clamp(24px, 4vw, 56px));
+  padding-bottom: clamp(20px, 3vw, 40px);
+}
+.zf-hero-companion .zf-bot { --bot: clamp(150px, 14vw, 200px); }
+.zf-hero-companion .zf-bot__bubble { right: auto; left: 64%; border-radius: 16px 16px 16px 4px; }
+.zf-hero-companion .zf-eyes { --eye: clamp(56px, 6vw, 84px); transform: rotate(-4deg); }
+@media (max-width: 760px) {
+  .zf-page .zf-hero-companion { margin-top: -24px; }
+}
