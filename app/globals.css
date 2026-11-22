@@ -2902,7 +2902,7 @@ html.zf-deck-active .zf-footer { display: none; }
 .zf-home__copy { width: 100%; max-width: 560px; }
 .zf-home__body { margin-top: 22px; max-width: 387px; line-height: var(--lh-body); }
 .zf-home .zf-actions { margin-top: 20px; }
-#home .zf-home__body { margin-top: 22px; max-width: 387px; font-size: 1rem; line-height: var(--lh-body); }
+#home .zf-home__body { margin-top: 22px; max-width: 387px; line-height: var(--lh-body); }
 #home .zf-home .zf-actions { margin-top: 20px; }
 .zf-home__trust {
   display: flex;
@@ -4771,7 +4771,7 @@ html.zf-deck-active .zf-footer { display: none; }
   .zf-deck { --zf-head-size: clamp(1.9rem, 8.6vw, 2.7rem); }
   .zf-slide .zf-h2 { margin-bottom: 18px; }
   .zf-body { font-size: .95rem; line-height: var(--lh-body); }
-  .zf-home__body { max-width: none; font-size: .93rem; line-height: var(--lh-body); }
+  .zf-home__body { max-width: none; line-height: var(--lh-body); }
   .zf-home__trust { font-size: 10px; gap: 9px; }
   .zf-home__stat { margin-top: 14px; }
   .zf-home__stat-value { font-size: 24px; }
@@ -6108,6 +6108,21 @@ html.zf-reduced .zf-sunrise *, html.zf-reduced .zf-sunrise svg * { animation: no
   flex-direction: column;
   justify-content: center;
   padding-bottom: 22vh;
+}
+@media (max-width: 760px) {
+  /* Phones: content-led hero — copy sits under the header, sunrise art below,
+     so the first screen carries the message instead of empty sky. */
+  .zf-page--about section.block.zf-ab-sunrise-hero {
+    min-height: 0;
+    justify-content: flex-start;
+    padding-bottom: 30vh;
+  }
+  /* Bands go nearly solid so the fixed summit never ghosts under card text. */
+  .zf-page.zf-page--about .band-mist { background: rgba(7, 11, 17, .92); }
+  /* Scrolled navbar: a touch more opacity on phones so text never reads through. */
+  .zf-header.is-scrolled .zf-header__inner {
+    background: linear-gradient(180deg, rgba(8, 12, 17, .94), rgba(8, 12, 17, .88));
+  }
 }
 .zf-ab-sunrise-hero .lead { max-width: 34rem; }
 /* Animated hero art (orbit badges, sparks) may rotate past the edge; never let it widen the page. */
