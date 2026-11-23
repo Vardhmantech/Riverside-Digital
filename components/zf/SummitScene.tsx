@@ -1,32 +1,20 @@
 /**
- * About page backdrop: a bright desert morning. Depth reads front to back: dark near dunes (where the
- * zebrafant walks, large and close), darker mid hills, a warm horizon haze,
- * and a hazy far range whose tallest peak carries a small figure standing by
- * a planted flag that waves. The sun rises slowly behind the far range.
- * Pure SVG + CSS (.zf-sunrise in globals.css); reduced motion shows the
- * final frame. Rendered by PageShell's `backdrop` slot.
+ * About page backdrop: a bright desert morning, photographed like every other
+ * section (h2.webp, the same golden desert the About deck slide uses). The only
+ * drawn element is the hazy summit with its standing figure and waving flag;
+ * the zebrafant walks the near dunes via PageShell's mascot layer.
+ * Reduced motion: only the flag animates, and globals.css stills it.
  */
 export function SummitScene() {
   return (
     <div className="zf-sunrise" aria-hidden="true">
-      <div className="zf-sunrise__sky" />
-      <div className="zf-sunrise__stars" />
-
-      <div className="zf-sunrise__sun">
-        <span className="zf-sunrise__glow" />
-        <span className="zf-sunrise__disc" />
-      </div>
-
-      {/* far range — hazy, light, low contrast */}
-      <svg className="zf-sunrise__far" viewBox="0 0 1600 300" preserveAspectRatio="none" focusable="false">
-        <path d="M0 210 L120 150 L210 182 L330 112 L430 170 L540 128 L640 176 L760 120 L880 168 L1000 140 L1120 190 L1260 132 L1380 176 L1500 146 L1600 170 L1600 300 L0 300 Z" fill="#9aa6c0" />
-      </svg>
+      <img className="zf-sunrise__photo" src="/h2.webp" alt="" />
 
       {/* the summit, its standing figure and the flag */}
       <svg className="zf-sunrise__summit" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax meet" focusable="false">
-        <path d="M0 300 L120 222 L210 164 L262 122 L300 70 L336 118 L392 154 L470 206 L540 252 L600 300 Z" fill="#7f8cab" />
-        <path d="M300 70 L336 118 L392 154 L470 206 L540 252 L600 300 L430 300 L380 220 L330 140 Z" fill="#68748f" opacity=".7" />
-        <path d="M282 96 L300 70 L318 96 L306 92 L300 100 L292 92 Z" fill="#eef1f7" opacity=".85" />
+        <path d="M0 300 L58 276 L104 250 L142 232 L176 198 L206 186 L232 152 L254 138 L272 104 L288 88 L300 70 L314 92 L332 100 L352 130 L378 142 L402 168 L438 188 L470 212 L512 240 L552 262 L600 300 Z" fill="#a3968b" />
+        <path d="M300 70 L314 92 L332 100 L352 130 L378 142 L402 168 L438 188 L470 212 L512 240 L552 262 L600 300 L430 300 L380 220 L330 140 Z" fill="#8a7d74" opacity=".55" />
+        <path d="M282 96 L300 70 L318 96 L306 92 L300 100 L292 92 Z" fill="#f4ede2" opacity=".35" />
         <g transform="translate(300 71) scale(1.5)">
           <g fill="#1b1420">
             <rect x="-2.2" y="-15" width="4.4" height="9" rx="2" />
@@ -42,25 +30,6 @@ export function SummitScene() {
       </svg>
 
       <div className="zf-sunrise__haze" />
-
-      {/* mid hills */}
-      <svg className="zf-sunrise__mid" viewBox="0 0 1600 300" preserveAspectRatio="none" focusable="false">
-        <path d="M0 150 Q160 96 340 132 Q520 168 700 118 Q900 66 1100 124 Q1300 170 1460 118 Q1540 96 1600 110 L1600 300 L0 300 Z" fill="#c99a63" />
-      </svg>
-
-      {/* near dunes — the zebrafant walks here, close to us */}
-      <svg className="zf-sunrise__near" viewBox="0 0 1600 200" preserveAspectRatio="none" focusable="false">
-        <path d="M0 70 Q260 26 560 58 Q880 92 1180 44 Q1420 12 1600 40 L1600 200 L0 200 Z" fill="#a8733f" />
-        <path d="M0 70 Q260 26 560 58 Q880 92 1180 44 Q1420 12 1600 40" fill="none" stroke="rgba(255,226,170,.6)" strokeWidth="2" />
-      </svg>
-
-      <svg className="zf-sunrise__birds" viewBox="0 0 80 30" focusable="false">
-        <g fill="none" stroke="#3a3340" strokeWidth="2" strokeLinecap="round">
-          <path d="M4 18 q6 -6 12 0 q6 -6 12 0" />
-          <path d="M40 8 q4 -4 8 0 q4 -4 8 0" />
-        </g>
-      </svg>
-
       <div className="zf-sunrise__shade" />
     </div>
   );

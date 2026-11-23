@@ -2902,7 +2902,7 @@ html.zf-deck-active .zf-footer { display: none; }
 .zf-home__copy { width: 100%; max-width: 560px; }
 .zf-home__body { margin-top: 22px; max-width: 387px; line-height: var(--lh-body); }
 .zf-home .zf-actions { margin-top: 20px; }
-#home .zf-home__body { margin-top: 22px; max-width: 387px; line-height: var(--lh-body); }
+#home .zf-home__body { max-width: 387px; line-height: var(--lh-body); }
 #home .zf-home .zf-actions { margin-top: 20px; }
 .zf-home__trust {
   display: flex;
@@ -6036,6 +6036,12 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
 .zf-scene.zf-page__mascot { background: none; isolation: auto; }
 .zf-sunrise, .zf-sunrise > * { position: absolute; }
 .zf-sunrise { inset: 0; overflow: hidden; }
+/* Real morning photography; only the summit + flag are drawn. */
+.zf-sunrise__photo { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+@media (max-width: 760px) {
+  /* Keep the low sun and the dune ridges in frame on a tall phone crop. */
+  .zf-sunrise__photo { object-position: 84% 55%; }
+}
 .zf-sunrise__sky {
   inset: 0;
   /* morning: clear blue overhead, warming to a golden horizon */
@@ -6068,7 +6074,18 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
 .zf-sunrise__glow { width: 700%; height: 520%; background: radial-gradient(ellipse, rgba(255, 244, 210, .7) 0%, rgba(255, 214, 150, .32) 30%, rgba(255, 214, 150, 0) 68%); }
 .zf-sunrise__disc { width: 100%; height: 100%; background: radial-gradient(circle at 45% 40%, #fffdf2, #ffe9b0 62%, #ffd37f); box-shadow: 0 0 50px 18px rgba(255, 226, 160, .55); }
 .zf-sunrise__far { left: 0; bottom: 30vh; width: 100%; height: 22vh; opacity: .9; }
-.zf-sunrise__summit { right: 8vw; bottom: 30vh; width: min(42vw, 680px); height: auto; }
+/* Distant hazy peak: the base fades out so the drawn ridge melts into the
+   photograph's dunes instead of sitting on them like a cut-out. */
+.zf-sunrise__summit {
+  right: 9vw;
+  bottom: 46vh;
+  width: min(26vw, 400px);
+  height: auto;
+  opacity: .68;
+  filter: blur(.4px);
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, .55) 66%, transparent 90%);
+  mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, .55) 66%, transparent 90%);
+}
 .zf-sunrise__haze {
   left: 0; right: 0; bottom: 24vh; height: 14vh;
   background: linear-gradient(180deg, rgba(255, 236, 205, 0), rgba(255, 236, 205, .45) 50%, rgba(232, 180, 120, 0));
@@ -6095,7 +6112,7 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
 /* Once the content scrolls over the scene, the zebrafant steps back so it never sits under text. */
 html.zf-about-scrolled .zf-page--about .zf-page__mascot .zf-scene__mascot { opacity: 0; }
 @media (max-width: 760px) {
-  .zf-sunrise__summit { width: 92vw; right: -14vw; bottom: 30vh; }
+  .zf-sunrise__summit { width: 54vw; right: 5vw; bottom: 44vh; opacity: .68; filter: blur(.4px); }
   .zf-sunrise__sun { left: 24%; top: 58%; --sun: 60px; }
   .zf-sunrise__shade { background: linear-gradient(180deg, rgba(10, 18, 32, .66) 0%, rgba(10, 18, 32, .42) 44%, rgba(10, 18, 32, 0) 62%); }
 }
@@ -6237,6 +6254,15 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
   font-weight: 400;
   line-height: var(--lh-body);
 }
+/* One vertical rhythm across every deck slide: kicker → headline → body.
+   Sizes already share --t-lead; the gaps now match too. */
+.zf-deck .zf-slide .zf-eyebrow { margin-bottom: 20px; }
+.zf-deck .zf-slide :is(.zf-h2, .zf-display--hero) { margin-bottom: 22px; }
+.zf-deck .zf-slide :is(.zf-home__body, .zf-about__body, .zf-body) { margin-top: 0; }
+@media (max-width: 620px) {
+  .zf-deck .zf-slide .zf-eyebrow { margin-bottom: 16px; }
+  .zf-deck .zf-slide :is(.zf-h2, .zf-display--hero) { margin-bottom: 18px; }
+}
 .zf-page .kicker,
 .zf-page .zf-eyebrow,
 .zf-deck .zf-eyebrow,
@@ -6303,7 +6329,7 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
   text-transform: uppercase;
   color: var(--zf-amber);
 }
-.zf-member__bio { margin: 0; font-size: .95rem; line-height: var(--lh-body); color: rgba(253, 250, 244, .88); }
+.zf-member__bio { margin: 0; font-size: var(--t-lead); line-height: var(--lh-body); color: rgba(253, 250, 244, .88); }
 @media (max-width: 1100px) {
   .zf-team__grid { grid-template-columns: 1fr; }
 }
@@ -6315,7 +6341,7 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
   .zf-member__photo span { font-size: 1.5rem; }
   .zf-member__name { font-size: 1.15rem; }
   .zf-member__role { margin: 3px 0 6px; }
-  .zf-member__bio { font-size: .82rem; line-height: 1.45; }
+  /* Bio follows the shared --t-lead / --lh-body scale like every other slide. */
 }
 /* Real zebrafant head in a round amber badge (orbit core). Image is cropped
    to the face: 1000px source, eye/tusks centred near (840, 190). */
