@@ -154,8 +154,8 @@ export function HomeSlide({ intro }: { intro: PageDoc }) {
 }
 
 export function AboutSlide({ story }: { story: PageDoc }) {
-  // Fixed headline (client copy): "A Different Current in" + gold italic "Digital Era".
-  const lead = "A Different Current in";
+  // Fixed headline (client copy): "A Different Current" / "in" + gold italic "Digital Era".
+  const lead = "A Different Current";
   const accent = "Digital Era";
   const body = story?.body ||
     "Founded in 2013 and remote-first since the start. We are a small senior team that prefers fewer clients and longer rivers — work that compounds instead of campaigns that evaporate.";
@@ -169,7 +169,7 @@ export function AboutSlide({ story }: { story: PageDoc }) {
           <span className="zf-about__line">{lead}</span>
           {accent ? (
             <span className="zf-about__line zf-about__line--accent">
-              <em>{accent}</em>
+              <span className="zf-about__in">in </span><em>{accent}</em>
             </span>
           ) : null}
         </h2>

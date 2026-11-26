@@ -6385,3 +6385,8 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
 @media (max-width: 760px) {
   .zf-page .zf-hero-companion { margin-top: -24px; }
 }
+.zf-about__headline .zf-about__in { color: var(--zf-white); }
+/* Phones: the hero stays on exactly two lines ("Because ordinary" / "was never the point."). */
+@media (max-width: 640px) {
+  #home .zf-display--hero .zf-line { white-space: nowrap; }
+}
