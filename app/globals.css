@@ -6424,3 +6424,9 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
   .zf-sunrise__photo--wide { display: none; }
   .zf-sunrise__photo--tall { display: block; }
 }
+@media (max-width: 760px) {
+  /* Phones: the flag-bearer owns the top of the photo; the copy sits at the bottom. */
+  .zf-page--about section.block.zf-ab-sunrise-hero { justify-content: flex-end; padding-bottom: 28px; }
+  .zf-page--about .zf-page__mascot { display: none; }
+  .zf-sunrise__shade { background: linear-gradient(0deg, rgba(10, 18, 32, .7) 0%, rgba(10, 18, 32, .35) 40%, rgba(10, 18, 32, 0) 60%); }
+}
