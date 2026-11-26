@@ -5,6 +5,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getPublicContent } from "@/lib/site";
 
+// Every page reads MySQL content: render at request time, never during the
+// build (the Hostinger DB user is capped at 500 new connections per hour).
+export const dynamic = "force-dynamic";
+
 // Self-hosted (latin): the Hostinger build box cannot reach fonts.googleapis.com
 const outfit = localFont({
   src: "./fonts/outfit-var.woff2",

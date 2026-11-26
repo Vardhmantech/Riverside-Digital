@@ -23,6 +23,8 @@ export function getPool(): mysql.Pool {
     // keep this small so builds stay far under the cap
     connectionLimit: 2,
     maxIdle: 2,
+    // keep idle connections open (10 min) instead of reconnecting every minute
+    idleTimeout: 600_000,
     charset: "utf8mb4",
     connectTimeout: 10000,
     enableKeepAlive: true,

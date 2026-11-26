@@ -1,6 +1,20 @@
 import { readCollection, byOrder, visible, getSettingsDoc } from "./store";
 
-export async function getPublicContent() {
+/* Public content changes only from /admin, so one read serves every page
+   for a minute: far fewer queries and DB connections per hour. */
+const TTL_MS = 60_000;
+let cached: { at: number; data: Promise<Awaited<ReturnType<typeof loadPublicContent>>> } | null = null;
+
+export function getPublicContent() {
+  if (!cached || Date.now() - cached.at > TTL_MS) {
+    const data = loadPublicContent();
+    cached = { at: Date.now(), data };
+    data.catch(() => { if (cached?.data === data) cached = null; }); // never cache a failure
+  }
+  return cached.data;
+}
+
+async function loadPublicContent() {
   const [pages, services, portfolio, clients, stats, testimonials, settings] = await Promise.all([
     readCollection<any>("page_content"),
     readCollection<any>("services"),

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { readCollection, byOrder, visible, getSettingsDoc } from "@/lib/store";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const [pages, services, portfolio, clients, stats, testimonials, settings] = await Promise.all([
     readCollection("page_content"),
