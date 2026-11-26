@@ -36,7 +36,7 @@ export default async function AboutPage() {
   const [howLead, howTail] = splitAtSentence(how?.headline || "Small team, senior hands.");
 
   return (
-    <PageShell phase="dusk" mascotX={72} mascotScale={1} className="zf-page--about" backdrop={<SummitScene />}>
+    <PageShell phase="dusk" mascotX={56} mascotScale={1} className="zf-page--about" backdrop={<SummitScene />}>
       <AboutMotion />
       <ScrollClass name="zf-about-scrolled" at={0.35} />
       <div className="wrap">

@@ -6100,7 +6100,6 @@ html.zf-reduced .zf-orbit, html.zf-reduced .zf-orbit * { animation: none !import
     radial-gradient(60% 55% at 22% 46%, rgba(10, 18, 32, .5), rgba(10, 18, 32, 0) 72%),
     linear-gradient(180deg, rgba(10, 18, 32, .35) 0%, rgba(10, 18, 32, 0) 22%);
 }
-.zf-sunrise svg * { transform-box: fill-box; }
 .zf-sunrise__flag { transform-origin: 0% 50%; animation: zf-sr-wave 1.6s ease-in-out infinite; }
 @keyframes zf-sr-stars { from { opacity: .9; } to { opacity: .35; } }
 @keyframes zf-sr-rise { from { transform: translateY(10vh); } to { transform: none; } }
@@ -6403,11 +6402,11 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
 .zf-ab-sunrise-hero .section-title { text-shadow: 0 2px 22px rgba(6, 10, 16, .55); }
 @media (max-width: 760px) {
   .zf-ab-sunrise-hero .lead { background: rgba(12, 16, 24, .6); padding: 14px 16px; }
-  /* zebrafant fully in frame, centred on the near dune */
+  /* zebrafant fully in frame on the left, clear of the summit figure */
   .zf-page--about .zf-page__mascot .zf-scene__mascot {
-    left: 50%;
+    left: 27%;
     bottom: 2vh;
-    width: 64vw;
+    width: 50vw;
     transform: translateX(-50%);
   }
 }
