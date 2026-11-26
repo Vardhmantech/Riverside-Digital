@@ -26,10 +26,10 @@ export default async function AuditPage() {
   const steps = (how?.steps || []) as { n: number; title: string; text: string }[];
 
   return (
-    <PageShell phase="night" mascotX={76} mascotScale={0.76} className="zf-page--audit">
+    <PageShell phase="night" mascotX={18} mascotScale={0.76} className="zf-page--audit">
       <AboutMotion />
       <div className="wrap">
-        <section className="block" aria-labelledby="au-h">
+        <section className="block zf-hero-split" aria-labelledby="au-h">
           <p className="kicker" data-reveal>{intro?.kicker || "AI Marketing Audit"}</p>
           <h1 className="section-title" id="au-h" data-reveal style={rv(90)}>
             <Accent text={intro?.headline || "Is Your Marketing as Good as You Think It Is?"} />
@@ -41,13 +41,10 @@ export default async function AuditPage() {
               Run My Free AI Audit <span className="zf-arrow" aria-hidden="true">→</span>
             </a>
           </p>
+          <AuditBot className="zf-hero-split__art zf-hero-art" />
         </section>
       </div>
 
-      {/* The robot keeps one spot: the open gap between the hero and the form. */}
-      <div className="wrap zf-hero-companion">
-        <AuditBot />
-      </div>
 
       <div className="band-mist">
         <div className="wrap">

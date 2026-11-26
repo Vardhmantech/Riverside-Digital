@@ -6498,3 +6498,20 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
 @keyframes zf-zebra-amble { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
 html.zf-reduced .zf-sunrise__zebra { animation: none; }
 @media (prefers-reduced-motion: reduce) { .zf-sunrise__zebra { animation: none; } }
+
+/* Audit robot / contact eyes in the hero's right column (text on the left). */
+.zf-hero-split .zf-hero-art.zf-bot { --bot: clamp(160px, 15vw, 220px); padding-top: 0; }
+.zf-hero-split .zf-hero-art .zf-bot__bubble {
+  position: relative;
+  right: auto;
+  width: auto;
+  max-width: 220px;
+  margin: 0 0 10px;
+  border-radius: 16px 16px 16px 4px;
+}
+.zf-hero-split .zf-hero-art.zf-eyes { --eye: clamp(64px, 6.6vw, 104px); width: max-content; transform: rotate(-4deg); }
+@media (max-width: 999px) {
+  /* stacked under the copy, on the right — the zebrafant walks on the left */
+  .zf-hero-split .zf-hero-art.zf-bot { --bot: 160px; margin: 28px 0 0 auto; }
+  .zf-hero-split .zf-hero-art.zf-eyes { margin: 36px 0 0 auto; }
+}
