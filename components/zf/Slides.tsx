@@ -122,7 +122,7 @@ export function HomeSlide({ intro }: { intro: PageDoc }) {
   const split = marker ? lower.indexOf(marker) : -1;
   const first = split > 0 ? headline.slice(0, split) : headline;
   const second = split > 0 ? headline.slice(split + 1) : "";
-  const accent = second.toLowerCase().includes("point.") ? "point." : second.toLowerCase().includes("movements.") ? "Movements." : "point of view.";
+  const accent = second.toLowerCase().includes("the point.") ? "the point." : second.toLowerCase().includes("movements.") ? "Movements." : "point of view.";
 
   return (
     <div className="zf-slide-body zf-home">
@@ -154,12 +154,9 @@ export function HomeSlide({ intro }: { intro: PageDoc }) {
 }
 
 export function AboutSlide({ story }: { story: PageDoc }) {
-  const headline = story?.headline || "Calm agency, deep work.";
-  const lower = headline.toLowerCase();
-  const at = lower.indexOf("deep work.");
-  const inAt = at < 0 ? lower.indexOf(" in ") : -1;
-  const lead = at >= 0 ? headline.slice(0, at).trimEnd() : inAt > 0 ? headline.slice(0, inAt).trimEnd() : headline;
-  const accent = at >= 0 ? headline.slice(at) : inAt > 0 ? headline.slice(inAt + 1) : "";
+  // Fixed headline (client copy): "A Different Current in" + gold italic "Digital Era".
+  const lead = "A Different Current in";
+  const accent = "Digital Era";
   const body = story?.body ||
     "Founded in 2013 and remote-first since the start. We are a small senior team that prefers fewer clients and longer rivers — work that compounds instead of campaigns that evaporate.";
   const ctaHref = story?.buttonLink || "/about";
@@ -383,7 +380,7 @@ export function AuditSlide({
         <div className="zf-audit__copy">
           <Eyebrow d={0}>{audit?.kicker || "Free AI audit"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accent text={audit?.headline || "An honest marketing audit. In 60 seconds."} phrase="in 60 Seconds" />
+            <Accent text={audit?.headline || "An honest marketing audit. In 60 seconds."} phrase="60 Seconds" />
           </h2>
           <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
             {audit?.body ||
