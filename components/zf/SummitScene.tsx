@@ -15,7 +15,7 @@ export function SummitScene() {
         <path d="M0 300 L58 276 L104 250 L142 232 L176 198 L206 186 L232 152 L254 138 L272 104 L288 88 L300 70 L314 92 L332 100 L352 130 L378 142 L402 168 L438 188 L470 212 L512 240 L552 262 L600 300 Z" fill="#a3968b" />
         <path d="M300 70 L314 92 L332 100 L352 130 L378 142 L402 168 L438 188 L470 212 L512 240 L552 262 L600 300 L430 300 L380 220 L330 140 Z" fill="#8a7d74" opacity=".55" />
         <path d="M282 96 L300 70 L318 96 L306 92 L300 100 L292 92 Z" fill="#f4ede2" opacity=".35" />
-        <g transform="translate(300 71) scale(1.5)">
+        <g transform="translate(300 71) scale(2.4)">
           <g fill="#1b1420">
             <rect x="-2.2" y="-15" width="4.4" height="9" rx="2" />
             <circle cx="0" cy="-18" r="2.6" />
@@ -29,6 +29,8 @@ export function SummitScene() {
         </g>
       </svg>
 
+      {/* Near dune cut from the photo's own smooth sand: hides the river band. */}
+      <div className="zf-sunrise__foredune" />
       <div className="zf-sunrise__haze" />
       <div className="zf-sunrise__shade" />
     </div>
