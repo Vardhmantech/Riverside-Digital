@@ -6430,3 +6430,57 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
   .zf-page--about .zf-page__mascot { display: none; }
   .zf-sunrise__shade { background: linear-gradient(0deg, rgba(10, 18, 32, .7) 0%, rgba(10, 18, 32, .35) 40%, rgba(10, 18, 32, 0) 60%); }
 }
+
+/* ─── About hero, final polish ───────────────────────────────────────
+   Premium read: no box behind the copy — a soft left vignette carries it.
+   Copy is a calm left column; the zebrafant walks the near bank at a
+   believable size; phones put the copy on top and the scene below. */
+.zf-page--about section.block.zf-ab-sunrise-hero {
+  min-height: 100svh;
+  justify-content: center;
+  padding-bottom: 12vh;
+  max-width: 40rem;
+}
+.zf-ab-sunrise-hero .lead {
+  max-width: 31rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  font-size: clamp(1.02rem, 1.1vw, 1.12rem);
+  line-height: 1.6;
+  color: rgba(255, 252, 246, .92);
+  text-shadow: 0 1px 18px rgba(6, 10, 16, .65);
+}
+.zf-ab-sunrise-hero .section-title { text-shadow: 0 2px 26px rgba(6, 10, 16, .5); }
+.zf-sunrise__shade {
+  background:
+    linear-gradient(90deg, rgba(8, 12, 20, .7) 0%, rgba(8, 12, 20, .5) 26%, rgba(8, 12, 20, .16) 48%, rgba(8, 12, 20, 0) 62%),
+    linear-gradient(180deg, rgba(8, 12, 20, .38) 0%, rgba(8, 12, 20, 0) 20%);
+}
+/* Real-world scale: on the near bank, below the copy, not a giant cut-out. */
+.zf-page--about .zf-page__mascot .zf-scene__mascot {
+  left: 42%;
+  bottom: 7vh;
+  width: clamp(130px, 11vw, 190px);
+  transform: translateX(-50%);
+}
+@media (max-width: 760px) {
+  .zf-page--about section.block.zf-ab-sunrise-hero {
+    justify-content: flex-start;
+    padding-bottom: 0;
+    max-width: none;
+  }
+  .zf-sunrise__shade {
+    background: linear-gradient(180deg, rgba(8, 12, 20, .74) 0%, rgba(8, 12, 20, .52) 36%, rgba(8, 12, 20, 0) 56%);
+  }
+  .zf-page--about .zf-page__mascot { display: block; }
+  .zf-page--about .zf-page__mascot .zf-scene__mascot {
+    left: 28%;
+    bottom: 13vh;
+    width: 32vw;
+    transform: translateX(-50%);
+  }
+}
