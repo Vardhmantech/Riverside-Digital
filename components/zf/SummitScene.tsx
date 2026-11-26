@@ -4,7 +4,8 @@
  * Wide screens show the whole frame. Phones crop to the flag-bearer and
  * extend the sky upward (soft gradient feathered into the photo) so the
  * copy can sit at the top with the figure clear below it.
- * The zebrafant walks the mid-ground dunes via PageShell's mascot layer.
+ * Desktop: the zebrafant walks via PageShell's mascot layer; phones draw it
+ * on the far river bank inside the photo so it stays grounded.
  */
 const W = 1672;
 const H = 941;
@@ -32,6 +33,12 @@ export function SummitScene() {
         <rect x="1000" y={-LIFT} width="720" height={LIFT + 2} fill="url(#zfSkyUp)" />
         <image href={SRC} width={W} height={H} />
         <rect x="1000" y="0" width="720" height="90" fill="url(#zfSkyFeather)" />
+        {/* Phones: the zebrafant stands on the far river bank, anchored to the
+            photo's ground so it never floats at other phone heights. */}
+        <g className="zf-sunrise__zebra">
+          <ellipse cx="1228" cy="690" rx="52" ry="5" fill="rgba(70,35,12,.35)" />
+          <image href="/zebrafant.webp" x="1166" y="620" width="125" height="70.4" />
+        </g>
       </svg>
       <div className="zf-sunrise__shade" />
     </div>

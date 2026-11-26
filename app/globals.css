@@ -6484,3 +6484,17 @@ body.zf-menu-open .zf-bot--float { opacity: 0; }
     transform: translateX(-50%);
   }
 }
+
+@media (max-width: 760px) {
+  /* Phones: zebrafant lives inside the photo (grounded); hide the floating layer. */
+  .zf-page--about .zf-page__mascot { display: none; }
+  /* Deeper top fade so the copy stays readable over the bright sky on tall phones. */
+  .zf-sunrise__shade {
+    background: linear-gradient(180deg, rgba(8, 12, 20, .82) 0%, rgba(8, 12, 20, .7) 34%, rgba(8, 12, 20, .42) 52%, rgba(8, 12, 20, 0) 68%);
+  }
+  .zf-ab-sunrise-hero .lead { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 2px 18px rgba(6, 10, 16, .7); }
+}
+.zf-sunrise__zebra { animation: zf-zebra-amble 9s ease-in-out infinite alternate; }
+@keyframes zf-zebra-amble { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+html.zf-reduced .zf-sunrise__zebra { animation: none; }
+@media (prefers-reduced-motion: reduce) { .zf-sunrise__zebra { animation: none; } }
