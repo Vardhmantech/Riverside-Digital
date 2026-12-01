@@ -3242,9 +3242,7 @@ html.zf-deck-active .zf-footer { display: none; }
   -webkit-backdrop-filter: blur(13px);
   transition: transform .45s var(--zf-ease-expo), border-color .3s ease, background .3s ease;
 }
-.zf-service-card:nth-child(1) { margin-top: 24px; }
-.zf-service-card:nth-child(2) { margin-top: 0; }
-.zf-service-card:nth-child(3) { margin-top: 38px; }
+/* All three cards share one size and baseline. */
 .zf-service-card:hover,
 .zf-service-card:focus-visible {
   transform: translateY(-6px);
@@ -6561,4 +6559,19 @@ html.zf-reduced .zf-sunrise__zebra { animation: none; }
   .zf-deck .zf-contact__form input,
   .zf-deck .zf-contact__form select { height: 34px; min-height: 34px; }
   .zf-deck .zf-contact__form textarea { height: 38px; min-height: 38px; }
+}
+
+@media (max-width: 640px) {
+  /* Phones: two cards side by side, the third full width below. */
+  .zf-deck .zf-service-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .zf-deck .zf-service-card:nth-child(3) { grid-column: 1 / -1; }
+  .zf-deck .zf-service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+  }
+  .zf-deck .zf-service-card__icon { width: 28px; margin: 0 0 2px; }
+  .zf-deck .zf-service-card h3 { font-size: 1.02rem; }
+  .zf-deck .zf-service-card p { font-size: .82rem; line-height: 1.4; }
 }
