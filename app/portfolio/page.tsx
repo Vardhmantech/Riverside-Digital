@@ -17,7 +17,6 @@ export const metadata: Metadata = {
 
 export default async function PortfolioPage() {
   const content = await getPublicContent();
-  const intro = content.page("portfolio", "intro");
   const approach = content.page("portfolio", "approach");
   const approachParas = (approach?.body || "")
     .split("\n")
@@ -35,16 +34,13 @@ export default async function PortfolioPage() {
       <AboutMotion />
       <div className="wrap">
         <section className="block" aria-labelledby="pf-h">
-          <p className="kicker" data-reveal>{intro?.kicker || "Work"}</p>
+          {/* Hero copy (client-approved) */}
+          <p className="kicker" data-reveal>Our Work</p>
           <h1 className="section-title" id="pf-h" data-reveal style={rv(90)}>
-            <Accent text={intro?.headline || "Proof, Not Promises."} />
+            <Accent text="Not to toot our own trumpet, but *we make noise.*" />
           </h1>
-          <p className="zf-pull" data-reveal style={rv(180)}>
-            {intro?.pullLine || "The numbers our clients can point at."}
-          </p>
-          <p className="lead mt" data-reveal style={rv(260)}>
-            {intro?.body ||
-              "Campaigns grouped by brand — Anaptyss, WAGO India, Prism7 Group, Kajaria, Jindal Textile Industries, plus brand films for Dettol, Rallis India and Dhanuka Agritech. Every campaign, tied to a number or a named outcome."}
+          <p className="lead mt" data-reveal style={rv(180)}>
+            Campaigns, content and creative thinking, all under one roof. Take a look at what we&apos;ve been up to.
           </p>
         </section>
       </div>
