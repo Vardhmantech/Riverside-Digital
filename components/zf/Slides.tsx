@@ -210,8 +210,8 @@ export function AboutSlide({ story }: { story: PageDoc }) {
 /* Team — CMS section home/founders. Each `body` line is one person:
    "Name | Role | Bio (4–5 lines) | /photo.jpg". Placeholders until filled from /admin. */
 const TEAM_DEFAULT =
-  "Rishabh Tyagi | Founder & Creative Director | A raconteur at heart, Rishabh is a writer, director and creative strategist with an instinct for the extraordinary. Blending astute storytelling with strategic ingenuity, he founded Riverside Digital to challenge convention, cultivate distinctive brand identities and turn compelling ideas into indelible experiences.\n" +
-  "Vineet Prakash | Founder & Strategic Leader | A business leader with a penchant for innovation, Vineet brings strategic foresight, global perspective and commercial acumen to Riverside Digital. His expertise in leadership, business development and technology-driven transformation lends a distinctive perspective to building businesses and unlocking new opportunities.";
+  "Vineet Prakash | Founder & Strategic Leader | A business leader driven by innovation, Vineet brings strategic foresight, global perspective and commercial acumen to Riverside Digital, with expertise in leadership, business development and technology-led transformation.\n" +
+  "Rishabh Tyagi | Founder & Creative Director | A raconteur at heart, Rishabh is a writer, director and creative strategist with an instinct for the extraordinary. Blending astute storytelling with strategic ingenuity, he founded Riverside Digital to challenge convention, cultivate distinctive brand identities.";
 
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
