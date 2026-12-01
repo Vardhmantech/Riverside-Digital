@@ -24,7 +24,12 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
   const [wantEmail, setWantEmail] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [result, setResult] = useState<{ scores: Scores; quickWins: string[]; notes: string } | null>(null);
+  const [result, setResult] = useState<{
+    scores: Scores;
+    quickWins: string[];
+    notes: string;
+    design?: { area: string; score: number; note: string }[];
+  } | null>(null);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -103,6 +108,22 @@ export function AuditForm({ compact = false }: { compact?: boolean }) {
         <div className="audit-panel mt" role="status" aria-live="polite">
           <h3>Your audit</h3>
           <ScoreBars scores={LABELS.map(([k, label]) => ({ label, value: result.scores[k] }))} />
+          {result.design && result.design.length > 0 && (
+            <>
+              <h4 style={{ color: "#fff", margin: "18px 0 8px" }}>Design read</h4>
+              <ul className="audit-design">
+                {result.design.map((d) => (
+                  <li key={d.area}>
+                    <span className="audit-design__head">
+                      <strong>{d.area}</strong>
+                      <span className="audit-design__score">{d.score}/100</span>
+                    </span>
+                    <span className="audit-design__note">{d.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
           <h4 style={{ color: "#fff", margin: "18px 0 8px" }}>Quick wins</h4>
           <ol style={{ margin: "0 0 8px", paddingLeft: 20 }}>
             {result.quickWins.map((w, i) => (

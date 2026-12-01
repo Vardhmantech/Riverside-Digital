@@ -54,7 +54,7 @@ export async function notifyNewLead(lead: LeadPayload) {
 
 export async function sendAuditReport(
   to: string,
-  r: { input: string; scores: Record<string, number>; quickWins: string[]; notes: string },
+  r: { input: string; scores: Record<string, number>; quickWins: string[]; notes: string; design?: { area: string; score: number; note: string }[] },
 ) {
   const t = transporter();
   if (!t) {
@@ -76,6 +76,7 @@ export async function sendAuditReport(
     `Your Riverside marketing audit: ${r.input}`,
     "",
     ...rows,
+    ...(r.design?.length ? ["", "Design read:", ...r.design.map((d) => `${d.area}: ${d.score}/100 - ${d.note}`)] : []),
     "",
     "Quick wins:",
     ...r.quickWins.map((w, i) => `${i + 1}. ${w}`),

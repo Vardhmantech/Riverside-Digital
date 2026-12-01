@@ -1,3 +1,5 @@
+import { aiAudit, type DesignFinding } from "./aiAudit";
+
 export type AuditScores = {
   brandClarity: number;
   socialPresence: number;
@@ -14,6 +16,8 @@ export type AuditResult = {
   notes: string;
   fetched: boolean;
   durationMs: number;
+  /** Claude's read of the site: per-area design scores and notes. */
+  design?: DesignFinding[];
 };
 
 const CATEGORIES = ["Brand Clarity", "Social Presence", "Content Strategy", "SEO Visibility", "Automation Readiness"];
@@ -122,7 +126,7 @@ async function robotsDisallowsAll(origin: string): Promise<boolean> {
     });
 }
 
-type Psi = { perf: number; lcp: string };
+type Psi = { perf: number; lcp: string; shot: string | null };
 
 /** Google PageSpeed (mobile). Works keyless at low volume; PAGESPEED_API_KEY raises the quota. Null = skip. */
 async function pagespeedInsights(url: string): Promise<Psi | null> {
@@ -132,14 +136,19 @@ async function pagespeedInsights(url: string): Promise<Psi | null> {
     u.searchParams.set("strategy", "mobile");
     u.searchParams.set("category", "performance");
     if (process.env.PAGESPEED_API_KEY) u.searchParams.set("key", process.env.PAGESPEED_API_KEY);
-    // Keyless runs can be slow or quota-blocked: keep the wait short without a key.
-    const ms = process.env.PAGESPEED_API_KEY ? 30000 : 12000;
+    // Keyless runs can be slow or quota-blocked; the screenshot is worth a longer wait.
+    const ms = process.env.PAGESPEED_API_KEY ? 30000 : 25000;
     const res = await fetch(u.toString(), { signal: abortAfter(ms) } as any);
     if (!res.ok) return null;
     const lh = (await (res.json() as Promise<any>))?.lighthouseResult;
     const perf = Math.round((lh?.categories?.performance?.score ?? -1) * 100);
     if (perf < 0) return null;
-    return { perf, lcp: lh?.audits?.["largest-contentful-paint"]?.displayValue || "" };
+    const shot = lh?.audits?.["final-screenshot"]?.details?.data;
+    return {
+      perf,
+      lcp: lh?.audits?.["largest-contentful-paint"]?.displayValue || "",
+      shot: typeof shot === "string" && shot.startsWith("data:image/") ? shot : null,
+    };
   } catch {
     return null;
   }
@@ -386,6 +395,26 @@ export async function runAudit(input: string): Promise<AuditResult> {
   const extra = settled.flatMap((r) => (r.status === "fulfilled" && r.value ? [{ url: r.value.finalUrl, html: r.value.html }] : []));
 
   const base = scoreFromSite(home, extra, psi);
+  const ai = await aiAudit({
+    url: home.finalUrl || homeUrl,
+    html: home.html,
+    extraPages: extra,
+    screenshot: psi?.shot ?? null,
+    base: base.scores,
+    psiPerf: psi?.perf ?? null,
+  });
+  if (ai && ai.quickWins.length >= 3) {
+    return {
+      input: input.trim(),
+      normalized: home.finalUrl || normalized,
+      scores: ai.scores,
+      quickWins: ai.quickWins,
+      notes: `${ai.summary} Read by AI from ${1 + extra.length} page${extra.length ? "s" : ""}${psi?.shot ? " and a phone screenshot" : ""}. For a full review, start a project and we read the whole funnel.`,
+      fetched: true,
+      durationMs: Date.now() - start,
+      design: ai.design,
+    };
+  }
   const refined = await refineWithOpenAI(input.trim(), base);
   const final = refined ?? base;
   return {

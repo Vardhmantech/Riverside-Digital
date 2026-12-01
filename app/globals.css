@@ -6642,3 +6642,10 @@ html.zf-reduced .zf-piano img { animation: none; }
 .zf-page .kicker { font-size: var(--t-kicker); }
 .zf-page .zf-pull, .zf-page .card p.zf-pull { line-height: var(--lh-sub); }
 .zf-page .zf-pf-manifesto { line-height: 1.3; }
+
+/* Audit result: Claude's per-area design read. */
+.audit-design { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.audit-design li { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: rgba(255, 255, 255, .03); }
+.audit-design__head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; color: #fff; }
+.audit-design__score { flex: none; font-variant-numeric: tabular-nums; color: var(--zf-amber, #f6b863); font-weight: 600; }
+.audit-design__note { color: #bfd6ec; font-size: 14px; line-height: 1.5; }

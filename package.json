@@ -11,6 +11,7 @@
     "seed": "node ./lib/seed-run.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
     "bcryptjs": "^2.4.3",
     "google-auth-library": "^9.9.0",
     "gsap": "^3.15.0",
