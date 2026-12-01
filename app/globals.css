@@ -6575,3 +6575,10 @@ html.zf-reduced .zf-sunrise__zebra { animation: none; }
   .zf-deck .zf-service-card h3 { font-size: 1.02rem; }
   .zf-deck .zf-service-card p { font-size: .82rem; line-height: 1.4; }
 }
+@media (min-width: 641px) {
+  /* Desktop: a taller centre card between two shorter ones, all on one baseline. */
+  .zf-service-row { align-items: end; }
+  /* side cards sized above their tallest copy so both match exactly */
+  .zf-service-card { min-height: clamp(242px, 28.5vh, 252px); }
+  .zf-service-card:nth-child(2) { min-height: clamp(280px, 34vh, 292px); }
+}
