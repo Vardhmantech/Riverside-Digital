@@ -69,7 +69,8 @@ function scrollableAt(target: EventTarget | null, deltaY: number) {
   return null;
 }
 
-/* Fit each slide to one screen so a scroll always means "next slide":
+/* Fit each slide to one screen so a scroll always means "next slide"
+   (on phones, with one shared scale — see the end of fitSlides):
    scale the slide body down (never below MIN_FIT) until it fits; a slide
    that still can't fit keeps an inner scroll as a last resort. */
 const MIN_FIT = 0.72;
@@ -93,6 +94,14 @@ function fitSlides(sections: (HTMLElement | null)[]) {
     if (body.getBoundingClientRect().height > avail + 1) sc.classList.add("is-overflowing");
     sc.scrollTop = 0;
   }
+  // Phones: one scale for every slide, so headings and copy are the same size
+  // across the whole deck (the smallest scale any slide needed).
+  if (!window.matchMedia("(max-width: 900px)").matches) return;
+  const bodies = sections
+    .map((sec) => sec?.querySelector<HTMLElement>(".zf-slide__scroll .zf-slide-body"))
+    .filter((b): b is HTMLElement => !!b);
+  const zMin = Math.min(1, ...bodies.map((b) => Number(b.style.zoom) || 1));
+  if (zMin < 1) bodies.forEach((b) => { b.style.zoom = String(zMin); });
 }
 
 function anyScrollable(target: EventTarget | null) {
