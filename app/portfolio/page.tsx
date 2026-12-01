@@ -33,7 +33,7 @@ export default async function PortfolioPage() {
     <PageShell phase="blue-hour" mascotX={69} mascotScale={0.8} className="zf-page--portfolio">
       <AboutMotion />
       <div className="wrap">
-        <section className="block" aria-labelledby="pf-h">
+        <section className="block zf-hero-split" aria-labelledby="pf-h">
           {/* Hero copy (client-approved) */}
           <p className="kicker" data-reveal>Our Work</p>
           <h1 className="section-title" id="pf-h" data-reveal style={rv(90)}>
@@ -42,6 +42,10 @@ export default async function PortfolioPage() {
           <p className="lead mt" data-reveal style={rv(180)}>
             Campaigns, content and creative thinking, all under one roof. Take a look at what we&apos;ve been up to.
           </p>
+          <div className="zf-hero-split__art zf-piano" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/zebrafant-piano.webp" alt="" width={1000} height={626} decoding="async" fetchPriority="high" />
+          </div>
         </section>
       </div>
 

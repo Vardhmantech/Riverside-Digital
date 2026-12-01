@@ -6582,3 +6582,17 @@ html.zf-reduced .zf-sunrise__zebra { animation: none; }
   .zf-service-card { min-height: clamp(242px, 28.5vh, 252px); }
   .zf-service-card:nth-child(2) { min-height: clamp(280px, 34vh, 292px); }
 }
+
+/* Work page hero: the piano zebrafant beside the copy. */
+.zf-piano { position: relative; width: clamp(300px, 34vw, 520px); }
+.zf-piano img { display: block; width: 100%; height: auto; animation: zf-piano-bob 5.5s ease-in-out infinite; }
+.zf-piano::after {
+  content: ""; position: absolute; left: 14%; right: 6%; bottom: -2%; height: 7%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.42), transparent); z-index: -1;
+}
+@keyframes zf-piano-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+html.zf-reduced .zf-piano img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .zf-piano img { animation: none; } }
+@media (max-width: 999px) {
+  .zf-hero-split .zf-piano { width: min(100%, 420px); margin: 28px auto 0; }
+}
