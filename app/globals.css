@@ -6596,3 +6596,25 @@ html.zf-reduced .zf-piano img { animation: none; }
 @media (max-width: 999px) {
   .zf-hero-split .zf-piano { width: min(100%, 420px); margin: 28px auto 0; }
 }
+
+/* Team on phones: bio at the shared body size (same as every slide), full
+   card width under a photo + name row, on a solid enough card to read. */
+@media (max-width: 640px) {
+  .zf-team { gap: 14px; }
+  .zf-team__grid { gap: 12px; }
+  .zf-member {
+    grid-template-columns: 52px minmax(0, 1fr);
+    grid-template-areas: "photo head" "bio bio";
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: center;
+    padding: 14px 16px 16px;
+    background: linear-gradient(160deg, rgba(12, 14, 20, .86), rgba(12, 14, 20, .78));
+  }
+  .zf-member__text { display: contents; }
+  .zf-member__photo { grid-area: photo; aspect-ratio: 1; border-radius: 50%; }
+  .zf-member__photo span { font-size: 1.1rem; }
+  .zf-member__name { grid-area: head; align-self: start; margin-top: 4px; }
+  .zf-member__role { grid-area: head; align-self: end; margin: 0 0 4px; }
+  .zf-member__bio { grid-area: bio; font-size: var(--t-lead); line-height: var(--lh-body); color: rgba(253, 250, 244, .92); }
+}
