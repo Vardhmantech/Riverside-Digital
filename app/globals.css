@@ -6618,3 +6618,27 @@ html.zf-reduced .zf-piano img { animation: none; }
   .zf-member__role { grid-area: head; align-self: end; margin: 0 0 4px; }
   .zf-member__bio { grid-area: bio; font-size: var(--t-lead); line-height: var(--lh-body); color: rgba(253, 250, 244, .92); }
 }
+
+/* ─── One type scale on every page ───────────────────────────────────
+   Pages use the home deck's headline size (same steps by width), and body
+   copy, kickers and pull lines use the shared tokens, so every page reads
+   with the home page's rhythm. */
+.zf-page { --zf-head-size: clamp(2.6rem, 4.8vw, 5rem); }
+@media (min-width: 901px) and (max-width: 1120px) { .zf-page { --zf-head-size: clamp(2.4rem, 4.6vw, 3.3rem); } }
+@media (max-width: 900px) { .zf-page { --zf-head-size: clamp(2.3rem, 8.4vw, 3.75rem); } }
+@media (max-width: 620px) { .zf-page { --zf-head-size: clamp(1.9rem, 8.6vw, 2.7rem); } }
+.zf-page h1.section-title,
+.zf-page h2.section-title,
+.zf-page .zf-h2 {
+  font-size: var(--zf-head-size);
+  line-height: var(--lh-display);
+}
+.zf-page .lead,
+.zf-page .card > p:not([class]),
+.zf-page .card > p.mt {
+  font-size: var(--t-lead);
+  line-height: var(--lh-body);
+}
+.zf-page .kicker { font-size: var(--t-kicker); }
+.zf-page .zf-pull, .zf-page .card p.zf-pull { line-height: var(--lh-sub); }
+.zf-page .zf-pf-manifesto { line-height: 1.3; }
