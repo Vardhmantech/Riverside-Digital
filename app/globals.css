@@ -6515,3 +6515,9 @@ html.zf-reduced .zf-sunrise__zebra { animation: none; }
   .zf-hero-split .zf-hero-art.zf-bot { --bot: 160px; margin: 28px 0 0 auto; }
   .zf-hero-split .zf-hero-art.zf-eyes { margin: 36px 0 0 auto; }
 }
+@media (max-width: 640px) {
+  /* Team: longer bios — a slimmer portrait column gives the text the width. */
+  .zf-member { grid-template-columns: 60px minmax(0, 1fr); gap: 10px; padding: 11px 12px; }
+  .zf-member__photo span { font-size: 1.2rem; }
+  .zf-member__bio { font-size: .8rem; line-height: 1.42; }
+}
