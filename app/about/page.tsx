@@ -43,7 +43,7 @@ export default async function AboutPage() {
         <section className="block zf-ab-sunrise-hero" aria-labelledby="ab-h">
           <p className="kicker" data-reveal>{story?.kicker || "About"}</p>
           <h1 className="section-title" id="ab-h" data-reveal style={rv(90)}>
-            <Accent text={story?.headline || "A Different Current in Digital."} />
+            <HeadlineLines text={story?.headline || "A Different Current in Digital."} />
           </h1>
           {bodyParas.length > 0 ? (
             // One flowing paragraph, even when the CMS text has line breaks.
@@ -141,5 +141,19 @@ export default async function AboutPage() {
         secondaryHref={cta?.secondaryLink || "/audit"}
       />
     </PageShell>
+  );
+}
+
+/** "Not Another Agency. A Different Way of Thinking." → the second sentence
+    starts its own line; the accent stays on its closing words. */
+function HeadlineLines({ text }: { text: string }) {
+  const at = text.search(/[.!?]\s+\S/);
+  if (at < 0 || /\*/.test(text)) return <Accent text={text} />;
+  return (
+    <>
+      {text.slice(0, at + 1)}
+      <br />
+      <Accent text={text.slice(at + 1).trim()} />
+    </>
   );
 }

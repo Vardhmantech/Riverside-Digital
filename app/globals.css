@@ -6649,3 +6649,36 @@ html.zf-reduced .zf-piano img { animation: none; }
 .audit-design__head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; color: #fff; }
 .audit-design__score { flex: none; font-variant-numeric: tabular-nums; color: var(--zf-amber, #f6b863); font-weight: 600; }
 .audit-design__note { color: #bfd6ec; font-size: 14px; line-height: 1.5; }
+
+/* Loading screen wordmark: same stacked "Riverside / Digital" as the navbar,
+   scaled to the larger loader logo. */
+.zf-boot__name {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  font-family: var(--zf-sans);
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--zf-cream);
+}
+.zf-boot__name em {
+  display: block;
+  font-family: var(--zf-serif);
+  font-size: 1.18em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .005em;
+  line-height: .95;
+  color: var(--zf-amber);
+}
+
+/* About hero: room for "A Different Way of Thinking." on one line; the
+   paragraph keeps its own narrower measure. */
+@media (min-width: 761px) {
+  .zf-page--about section.block.zf-ab-sunrise-hero { max-width: 52rem; }
+  .zf-ab-sunrise-hero h1.section-title { max-width: none; }
+}

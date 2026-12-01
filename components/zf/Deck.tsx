@@ -664,7 +664,9 @@ export function ZebrafantDeck({
       <div className={`zf-boot${ready ? " is-ready" : ""}${gone ? " is-gone" : ""}`} aria-hidden="true">
         <div className="zf-boot__mark">
           <Logo size={48} />
-          <span>Riverside Digital</span>
+          <span className="zf-boot__name">
+            Riverside <em>Digital</em>
+          </span>
         </div>
         <div className="zf-boot__bar">
           {Array.from({ length: 6 }, (_, i) => (
