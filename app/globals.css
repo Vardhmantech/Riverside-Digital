@@ -6521,3 +6521,12 @@ html.zf-reduced .zf-sunrise__zebra { animation: none; }
   .zf-member__photo span { font-size: 1.2rem; }
   .zf-member__bio { font-size: .8rem; line-height: 1.42; }
 }
+.zf-service-card__num {
+  margin-right: .25em;
+  font-family: var(--zf-sans);
+  font-size: .62em;
+  vertical-align: .18em;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: var(--zf-amber);
+}

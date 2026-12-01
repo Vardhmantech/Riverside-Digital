@@ -255,6 +255,18 @@ const BENTO = [
   { src: "/work/kajaria/kajaria-klubb-extra.jpg", tag: "Kajaria · Klubb 1000", alt: "Kajaria Klubb 1000 plywood creative: a wrecking ball shattering against the board" },
 ];
 
+/* Services slide copy (client-approved); cards keep their CMS links/slugs. */
+const SERVICES_COPY = {
+  headline: "Three Disciplines. One Distinctive Direction.",
+  body: "We bring strategy, creativity and technology together to help brands grow, connect and stand apart.",
+  link: "Explore our services",
+  cards: [
+    { title: "Social Media Marketing", text: "Building conversations, communities and brand presence." },
+    { title: "AI Marketing Automation", text: "Smarter systems. Less repetitive work. More growth." },
+    { title: "Brand Marketing", text: "Distinctive identities that make brands unforgettable." },
+  ],
+};
+
 export function ServicesSlide({
   intro,
   services,
@@ -268,16 +280,15 @@ export function ServicesSlide({
         <div>
           <Eyebrow d={0}>{intro?.kicker || "Services"}</Eyebrow>
           <h2 className="zf-h2 zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-            <Accent text={intro?.headline || "Three disciplines. One unified system."} phrase="One Distinctive Direction." />
+            <Accent text={SERVICES_COPY.headline} phrase="One Distinctive Direction." />
           </h2>
         </div>
         <div className="zf-slide-head__side">
           <p className="zf-body zf-reveal" style={{ "--d": 2 } as CSSProperties}>
-            {intro?.body ||
-              "Pick one starting point or bring all three together. Every engagement starts with positioning, then builds the system that carries it."}
+            {SERVICES_COPY.body}
           </p>
           <a href={intro?.linkHref || "/services"} data-zf-page className="zf-link zf-reveal" style={{ "--d": 3 } as CSSProperties}>
-            {intro?.linkLabel || "See all capabilities"} <Arrow />
+            {SERVICES_COPY.link} <Arrow />
           </a>
         </div>
       </div>
@@ -295,8 +306,10 @@ export function ServicesSlide({
             <span className="zf-service-card__icon" aria-hidden="true">
               <ServiceIcon i={i} />
             </span>
-            <h3>{s.title}</h3>
-            <p>{s.summary}</p>
+            <h3>
+              <span className="zf-service-card__num">{String(i + 1).padStart(2, "0")}.</span> {SERVICES_COPY.cards[i]?.title ?? s.title}
+            </h3>
+            <p>{SERVICES_COPY.cards[i]?.text ?? s.summary}</p>
             <span className="zf-service-card__link">
               Explore <Arrow />
             </span>
