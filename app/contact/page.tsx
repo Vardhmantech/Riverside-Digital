@@ -42,23 +42,23 @@ export default async function ContactPage() {
 
       <div className="band-mist">
         <div className="wrap">
-          <section className="block" id="contact-form" aria-labelledby="ct-form-h" style={{ paddingTop: 48 }}>
-            <p className="kicker" data-reveal>{formRow?.kicker || "Contact Form"}</p>
-            <h2 className="section-title" id="ct-form-h" data-reveal style={rv(90)}>
+          {/* Main CTA: on desktop the form sits beside the heading so its top
+              shows on the first screen; on phones it follows the heading. */}
+          <section className="block zf-ct-form" id="contact-form" aria-labelledby="ct-form-h">
+            <p className="kicker zf-ct-form__kicker" data-reveal>{formRow?.kicker || "Contact Form"}</p>
+            <h2 className="section-title zf-ct-form__head" id="ct-form-h" data-reveal style={rv(90)}>
               <Accent text={formRow?.headline || "First, Let's Get to Know Your Business."} />
             </h2>
-            <div className="grid g2 mt" style={{ alignItems: "start" }}>
-              <div className="card zf-contact-formcard" data-reveal>
-                <ContactForm />
-              </div>
-              <div className="card" data-reveal style={rv(120)}>
-                <h3>Direct</h3>
-                <p>
-                  <a href={`mailto:${legacy?.email || "hello@riverside.digital"}`}>{legacy?.email || "hello@riverside.digital"}</a>
-                  <br />
-                  {legacy?.note || "Remote-first, built worldwide."}
-                </p>
-              </div>
+            <div className="card zf-contact-formcard zf-ct-form__card" data-reveal>
+              <ContactForm />
+            </div>
+            <div className="card zf-ct-form__direct" data-reveal style={rv(120)}>
+              <h3>Direct</h3>
+              <p>
+                <a href={`mailto:${legacy?.email || "hello@riverside.digital"}`}>{legacy?.email || "hello@riverside.digital"}</a>
+                <br />
+                {legacy?.note || "Remote-first, built worldwide."}
+              </p>
             </div>
           </section>
 
