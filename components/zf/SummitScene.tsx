@@ -1,16 +1,39 @@
 /**
- * About page backdrop: the client's desert-morning photograph — river, dunes
- * and a flag-bearer on the crest against the sun (about-desert-flag.webp).
- * Wide screens show the whole frame. Phones crop to the flag-bearer and
- * extend the sky upward (soft gradient feathered into the photo) so the
- * copy can sit at the top with the figure clear below it.
- * Desktop: the zebrafant walks via PageShell's mascot layer; phones draw it
- * on the far river bank inside the photo so it stays grounded.
+ * About page backdrop: the client's desert-sunset photograph, a zebrafant
+ * balancing on a golden ball on the dune crest (about-zebra-sunset.webp).
+ *
+ * - Wide screens: the whole frame. River and sun sit behind the copy on the
+ *   left; the zebrafant stands clear on the right.
+ * - Portrait tablets / phones: the frame is cropped around the zebrafant and
+ *   sky is added above it (gradient feathered into the photo), so the copy
+ *   sits at the top and the zebrafant stands below it.
+ *   The crop keeps the zebrafant (x 985-1600, y 140-655) between the copy and
+ *   the bottom edge on phones from 360x740 down to 375x667.
  */
-const W = 1672;
+const W = 1671;
 const H = 941;
-const SRC = "/about-desert-flag.webp";
-const LIFT = 420; // phones: sky added above the photo
+const SRC = "/about-zebra-sunset.webp";
+
+function TallScene({ id, x, w, lift, className }: { id: string; x: number; w: number; lift: number; className: string }) {
+  return (
+    <svg className={`zf-sunrise__photo ${className}`} viewBox={`${x} ${-lift} ${w} ${H + lift}`} preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <linearGradient id={`${id}Up`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1f3a63" />
+          <stop offset=".65" stopColor="#4f6f93" />
+          <stop offset="1" stopColor="#7c93a8" />
+        </linearGradient>
+        <linearGradient id={`${id}Feather`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7c93a8" stopOpacity="1" />
+          <stop offset="1" stopColor="#7c93a8" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <rect x={x - 100} y={-lift} width={w + 200} height={lift + 2} fill={`url(#${id}Up)`} />
+      <image href={SRC} width={W} height={H} />
+      <rect x={x - 100} y="0" width={w + 200} height="110" fill={`url(#${id}Feather)`} />
+    </svg>
+  );
+}
 
 export function SummitScene() {
   return (
@@ -18,28 +41,8 @@ export function SummitScene() {
       <svg className="zf-sunrise__photo zf-sunrise__photo--wide" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" focusable="false">
         <image href={SRC} width={W} height={H} />
       </svg>
-      <svg className="zf-sunrise__photo zf-sunrise__photo--tall" viewBox={`1100 ${-LIFT} 520 ${H + LIFT}`} preserveAspectRatio="xMidYMid slice" focusable="false">
-        <defs>
-          <linearGradient id="zfSkyUp" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2f4d78" />
-            <stop offset=".7" stopColor="#8299b3" />
-            <stop offset="1" stopColor="#b9b6b2" />
-          </linearGradient>
-          <linearGradient id="zfSkyFeather" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#b9b6b2" stopOpacity="1" />
-            <stop offset="1" stopColor="#b9b6b2" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <rect x="1000" y={-LIFT} width="720" height={LIFT + 2} fill="url(#zfSkyUp)" />
-        <image href={SRC} width={W} height={H} />
-        <rect x="1000" y="0" width="720" height="90" fill="url(#zfSkyFeather)" />
-        {/* Phones: the zebrafant stands on the far river bank, anchored to the
-            photo's ground so it never floats at other phone heights. */}
-        <g className="zf-sunrise__zebra">
-          <ellipse cx="1228" cy="690" rx="52" ry="5" fill="rgba(70,35,12,.35)" />
-          <image href="/zebrafant.webp" x="1166" y="620" width="125" height="70.4" />
-        </g>
-      </svg>
+      <TallScene id="zfSkyMid" className="zf-sunrise__photo--mid" x={560} w={1111} lift={900} />
+      <TallScene id="zfSkyTall" className="zf-sunrise__photo--tall" x={960} w={680} lift={845} />
       <div className="zf-sunrise__shade" />
     </div>
   );

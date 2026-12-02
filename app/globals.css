@@ -6682,3 +6682,25 @@ html.zf-reduced .zf-piano img { animation: none; }
   .zf-page--about section.block.zf-ab-sunrise-hero { max-width: 52rem; }
   .zf-ab-sunrise-hero h1.section-title { max-width: none; }
 }
+
+/* About backdrop (zebrafant on the golden ball): three crops of one photo. */
+.zf-sunrise__photo--mid { display: none; }
+@media (min-width: 761px) and (max-width: 1099px) and (orientation: portrait) {
+  /* Portrait tablets: phone-style stack, copy on top, zebrafant below. */
+  .zf-sunrise__photo--wide { display: none; }
+  .zf-sunrise__photo--mid { display: block; }
+  .zf-page--about section.block.zf-ab-sunrise-hero { justify-content: flex-start; padding-bottom: 0; }
+  /* the photo's own zebrafant is the mascot here, as on phones */
+  .zf-page--about .zf-page__mascot { display: none; }
+  .zf-sunrise__shade {
+    background: linear-gradient(180deg, rgba(8, 12, 20, .78) 0%, rgba(8, 12, 20, .6) 30%, rgba(8, 12, 20, 0) 52%);
+  }
+}
+@media (min-width: 1100px) {
+  /* Wide screens: copy hugs the left over the river and sun, so the
+     two-line headline ends well before the zebrafant's tusks. */
+  .zf-page--about .wrap:has(> .zf-ab-sunrise-hero) {
+    max-width: none;
+    padding-left: clamp(32px, 6vw, 120px);
+  }
+}
