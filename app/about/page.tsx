@@ -7,6 +7,7 @@ import { AboutMotion } from "@/components/zf/AboutMotion";
 import { SummitScene } from "@/components/zf/SummitScene";
 import { Accent } from "@/components/zf/Accent";
 import { ScrollClass } from "@/components/zf/ScrollClass";
+import { TeamGrid } from "@/components/zf/Slides";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
@@ -24,6 +25,7 @@ export default async function AboutPage() {
   const principles = content.page("about", "principles");
   const how = content.page("about", "how");
   const cta: any = content.page("shared", "cta");
+  const team = content.page("home", "founders"); // same CMS row as the home Team slide
 
   const bodyParas = (story?.body || "").split("\n").filter(Boolean);
   const visionParas = (vision?.body || "").split("\n").filter(Boolean);
@@ -126,6 +128,17 @@ export default async function AboutPage() {
               ) : null}
             </section>
           ) : null}
+
+          {/* Team — same cards and content as the home deck's Team slide. */}
+          <section className="block zf-ab-team" id="team" aria-labelledby="tm-h" style={{ paddingTop: 24 }}>
+            <p className="kicker" data-reveal>04 · {team?.kicker || "The minds behind it"}</p>
+            <h2 className="section-title zf-team__headline" id="tm-h" data-reveal style={rv(90)}>
+              {team?.headline || "Our"} <em>Team.</em>
+            </h2>
+            <div className="mt">
+              <TeamGrid team={team} page />
+            </div>
+          </section>
         </div>
       </div>
 

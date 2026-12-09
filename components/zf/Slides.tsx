@@ -215,13 +215,41 @@ const TEAM_DEFAULT =
 
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
-export function TeamSlide({ team }: { team?: PageDoc }) {
-  const people = (team?.body || TEAM_DEFAULT)
+export function teamPeople(team?: PageDoc) {
+  return (team?.body || TEAM_DEFAULT)
     .split("\n")
     .map((l) => l.split("|").map((x) => x.trim()))
     .filter((f) => f[0])
     .slice(0, 2);
+}
 
+/** The two member cards. The deck animates them with `.zf-reveal`; pages
+    pass `page` and use their own `data-reveal` scroll reveal instead. */
+export function TeamGrid({ team, page }: { team?: PageDoc; page?: boolean }) {
+  return (
+    <ul className="zf-team__grid">
+      {teamPeople(team).map(([name, role, bio, photo], i) => (
+        <li
+          className={page ? "zf-member" : "zf-member zf-reveal"}
+          key={name + i}
+          {...(page ? { "data-reveal": "" } : {})}
+          style={{ "--d": page ? `${240 + i * 120}ms` : 2 + i } as CSSProperties}
+        >
+          <figure className="zf-member__photo">
+            {photo ? <img src={photo} alt={`Portrait of ${name}`} loading="lazy" /> : <span aria-hidden="true">{initials(name)}</span>}
+          </figure>
+          <div className="zf-member__text">
+            <h3 className="zf-member__name">{name}</h3>
+            {role ? <p className="zf-member__role">{role}</p> : null}
+            {bio ? <p className="zf-member__bio">{bio}</p> : null}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function TeamSlide({ team }: { team?: PageDoc }) {
   return (
     <div className="zf-slide-body zf-team">
       <div className="zf-team__head">
@@ -230,20 +258,7 @@ export function TeamSlide({ team }: { team?: PageDoc }) {
           {team?.headline || "Our"} <em>Team.</em>
         </h2>
       </div>
-      <ul className="zf-team__grid">
-        {people.map(([name, role, bio, photo], i) => (
-          <li className="zf-member zf-reveal" key={name + i} style={{ "--d": 2 + i } as CSSProperties}>
-            <figure className="zf-member__photo">
-              {photo ? <img src={photo} alt={`Portrait of ${name}`} loading="lazy" /> : <span aria-hidden="true">{initials(name)}</span>}
-            </figure>
-            <div className="zf-member__text">
-              <h3 className="zf-member__name">{name}</h3>
-              {role ? <p className="zf-member__role">{role}</p> : null}
-              {bio ? <p className="zf-member__bio">{bio}</p> : null}
-            </div>
-          </li>
-        ))}
-      </ul>
+      <TeamGrid team={team} />
     </div>
   );
 }
