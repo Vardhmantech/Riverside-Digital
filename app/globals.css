@@ -7007,20 +7007,19 @@ html.zf-reduced .zf-page--contact .zf-ct-form__card::before { opacity: 1; }
 .zf-page--audit .zf-fineprint { color: rgba(250, 245, 236, .7); }
 html.zf-reduced .zf-page--audit .zf-af__spin { animation: none; }
 
-/* About hero: "of Thinking." sits on the sunset glow — a brighter amber and a
-   soft dusk halo behind the letters so it reads against the sky. */
+/* About hero: "of Thinking." sits on the sunset glow. No dark plate — the
+   letters get a warm cream-to-gold fill and a tight, soft drop shadow so they
+   lift off the sky while still matching the sunset. */
 .zf-page--about .zf-ab-sunrise-hero h1 em {
-  color: #ffd896;
-  padding: 0 .18em .04em .1em;
-  margin-left: -.1em;
-  border-radius: .3em;
-  background: radial-gradient(closest-side, rgba(26, 16, 38, .62), rgba(26, 16, 38, .38) 62%, rgba(26, 16, 38, 0));
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  text-shadow:
-    0 0 18px rgba(26, 16, 38, .85),
-    0 0 6px rgba(26, 16, 38, .7),
-    0 2px 2px rgba(0, 0, 0, .5);
+  color: #ffe2a8;
+  background: linear-gradient(180deg, #fff6e4 0%, #ffe0a3 45%, #ffbf66 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 0 .14em .12em .08em;
+  margin: 0 -.14em -.12em -.08em;
+  text-shadow: none;
+  filter: drop-shadow(0 0 1px rgba(70, 28, 6, .75)) drop-shadow(0 2px 1px rgba(60, 24, 6, .5)) drop-shadow(0 4px 14px rgba(40, 14, 4, .5));
 }
 
 /* Team portraits: keep faces in frame, also in the round phone avatar. */
