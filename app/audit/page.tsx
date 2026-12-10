@@ -26,7 +26,7 @@ export default async function AuditPage() {
   const steps = (how?.steps || []) as { n: number; title: string; text: string }[];
 
   return (
-    <PageShell phase="night" mascotX={18} mascotScale={0.76} className="zf-page--audit">
+    <PageShell phase="night" mascotX={88} mascotScale={0.76} className="zf-page--audit">
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-hero-split" aria-labelledby="au-h">

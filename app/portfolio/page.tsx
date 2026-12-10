@@ -30,7 +30,7 @@ export default async function PortfolioPage() {
   });
 
   return (
-    <PageShell phase="blue-hour" mascotX={69} mascotScale={0.8} className="zf-page--portfolio">
+    <PageShell phase="blue-hour" mascot={false} className="zf-page--portfolio">
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-hero-split" aria-labelledby="pf-h">

@@ -6788,3 +6788,46 @@ html.zf-reduced .zf-piano img { animation: none; }
   .zf-page--contact .zf-ct-form__head { margin-bottom: 0; }
   .zf-ct-form__card { margin-top: 14px; }
 }
+
+/* Contact form "pops": the morning card rises and settles with a small
+   overshoot, a warm sunrise halo glows behind it, and it lifts on hover. */
+.zf-page--contact .zf-ct-form__card { isolation: isolate; }
+.zf-page--contact .zf-ct-form__card::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: 34px;
+  background: radial-gradient(60% 55% at 70% 20%, rgba(255, 186, 104, .55), rgba(255, 186, 104, 0) 70%),
+    radial-gradient(70% 60% at 20% 90%, rgba(255, 140, 90, .28), rgba(255, 140, 90, 0) 72%);
+  filter: blur(22px);
+  opacity: 0;
+  transition: opacity 1.2s ease .35s;
+  pointer-events: none;
+}
+.zf-page--contact .zf-ct-form__card.is-in::before { opacity: 1; }
+.zf-page--contact .card.zf-ct-form__card[data-reveal] {
+  transform: translateY(34px) scale(.94);
+  transition:
+    opacity .7s var(--zf-ease-expo) var(--d, 0ms),
+    transform .95s cubic-bezier(.18, 1.35, .4, 1) var(--d, 0ms),
+    translate .35s var(--zf-ease-expo),
+    box-shadow .35s ease;
+}
+.zf-page--contact .card.zf-ct-form__card[data-reveal].is-in { transform: none; }
+@media (hover: hover) {
+  .zf-page--contact .zf-ct-form__card:hover,
+  .zf-page--contact .zf-ct-form__card:focus-within {
+    translate: 0 -4px;
+    box-shadow: 0 34px 80px rgba(4, 8, 14, .46), 0 0 0 1px rgba(255, 255, 255, .3) inset;
+  }
+}
+html.zf-reduced .zf-page--contact .zf-ct-form__card,
+html.zf-reduced .zf-page--contact .zf-ct-form__card::before { transform: none !important; translate: none !important; transition: none !important; }
+html.zf-reduced .zf-page--contact .zf-ct-form__card::before { opacity: 1; }
+
+/* Audit: zebrafant walks on the right on wide screens (clear of the copy);
+   on stacked layouts the robot sits right, so it keeps the left side. */
+@media (max-width: 999px) {
+  .zf-page--audit .zf-scene__mascot { left: 18%; }
+}

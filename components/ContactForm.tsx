@@ -2,10 +2,9 @@
 import { useState } from "react";
 
 const SERVICES = ["Social media marketing", "AI marketing automation", "Brand marketing", "Not sure yet"];
-const BUDGETS = ["Under $2k / mo", "$2–5k / mo", "$5–10k / mo", "$10k+ / mo", "One-time project"];
 
 export function ContactForm() {
-  const [state, setState] = useState({ name: "", email: "", company: "", website: "", service: "", budget: "", message: "" });
+  const [state, setState] = useState({ name: "", email: "", company: "", website: "", service: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
@@ -69,25 +68,14 @@ export function ContactForm() {
           <p className="help">Enter a website like yourbrand.com</p>
         </div>
       </div>
-      <div className="grid g2">
-        <div className="field">
-          <label htmlFor="cf-service">What Are You Looking For?</label>
-          <select id="cf-service" value={state.service} onChange={set("service")}>
-            <option value="">Choose one</option>
-            {SERVICES.map((s) => (
-              <option key={s} value={s}>{s}</option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="cf-budget">Estimated Budget</label>
-          <select id="cf-budget" value={state.budget} onChange={set("budget")}>
-            <option value="">Choose one</option>
-            {BUDGETS.map((b) => (
-              <option key={b} value={b}>{b}</option>
-            ))}
-          </select>
-        </div>
+      <div className="field">
+        <label htmlFor="cf-service">What Are You Looking For?</label>
+        <select id="cf-service" value={state.service} onChange={set("service")}>
+          <option value="">Choose one</option>
+          {SERVICES.map((s) => (
+            <option key={s} value={s}>{s}</option>
+          ))}
+        </select>
       </div>
       <div className="field">
         <label htmlFor="cf-message">Tell Us What You Have in Mind</label>

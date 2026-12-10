@@ -25,7 +25,7 @@ export default async function ContactPage() {
   const facts = (details?.facts || []) as { label: string; value: string }[];
 
   return (
-    <PageShell phase="oasis-night" mascotX={18} mascotScale={0.72} className="zf-page--contact">
+    <PageShell phase="oasis-night" mascot={false} className="zf-page--contact">
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-hero-split" aria-labelledby="ct-h">

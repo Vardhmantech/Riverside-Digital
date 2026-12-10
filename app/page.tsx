@@ -7,7 +7,6 @@ import {
   AboutSlide,
   AuditSlide,
   ContactSlide,
-  TeamSlide,
   HomeSlide,
   ServicesSlide,
 } from "@/components/zf/Slides";
@@ -38,7 +37,6 @@ export default async function Home() {
   const story = content.page("home", "about") ?? content.page("about", "story");
   const services = content.page("services", "intro");
   const contact = content.page("contact", "intro");
-  const founders = content.page("home", "founders");
 
   const heroImage = findHeroImage();
 
@@ -68,16 +66,6 @@ export default async function Home() {
       content: (
         <AboutSlide story={story} />
       ),
-    },
-    {
-      id: "team",
-      label: "Team",
-      journey: "The Lookout",
-      phase: "sunset",
-      mascotX: 40,
-      mascotScale: 0.36,
-      image: "/h2.webp",
-      content: <TeamSlide team={founders} />,
     },
     {
       id: "services",
