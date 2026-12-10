@@ -26,7 +26,7 @@ export default async function AuditPage() {
   const steps = (how?.steps || []) as { n: number; title: string; text: string }[];
 
   return (
-    <PageShell phase="night" mascotX={88} mascotScale={0.76} className="zf-page--audit">
+    <PageShell phase="night" mascotX={56} mascotScale={0.76} className="zf-page--audit">
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-hero-split" aria-labelledby="au-h">
@@ -49,9 +49,7 @@ export default async function AuditPage() {
       <div className="band-mist">
         <div className="wrap">
           <section className="block" id="audit-form" style={{ paddingTop: 48 }} aria-label="Run the audit">
-            <div className="card zf-audit-formcard" data-reveal>
-              <AuditForm />
-            </div>
+            <AuditForm />
             {intro?.privacy ? (
               <p className="zf-fineprint" data-reveal style={{ textAlign: "center", maxWidth: 620, margin: "16px auto 0" }}>
                 {intro.privacy}

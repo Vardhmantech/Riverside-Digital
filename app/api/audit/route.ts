@@ -43,6 +43,9 @@ export async function POST(req: NextRequest) {
       scores: result.scores,
       quickWins: result.quickWins,
       design: result.design || [],
+      recommendations: result.recommendations || [],
+      nextSteps: result.nextSteps || [],
+      brand: result.brand || null,
       notes: result.notes,
       email: body.email ? String(body.email).toLowerCase() : "",
       visitorHash,
@@ -71,10 +74,19 @@ export async function POST(req: NextRequest) {
       });
       await writeCollection("leads", leads);
       await notifyNewLead({ type: "audit", email, website: input, message: record.id, auditId: record.id }).catch(() => null);
-      await sendAuditReport(email, { input, scores: result.scores, quickWins: result.quickWins, notes: result.notes, design: result.design }).catch(() => null);
+      await sendAuditReport(email, { input, scores: result.scores, quickWins: result.quickWins, notes: result.notes, design: result.design, recommendations: result.recommendations, nextSteps: result.nextSteps, brand: result.brand }).catch(() => null);
     }
 
-    return NextResponse.json({ scores: result.scores, quickWins: result.quickWins, notes: result.notes, design: result.design || [], id: record.id });
+    return NextResponse.json({
+      scores: result.scores,
+      quickWins: result.quickWins,
+      notes: result.notes,
+      design: result.design || [],
+      recommendations: result.recommendations || [],
+      nextSteps: result.nextSteps || [],
+      brand: result.brand || null,
+      id: record.id,
+    });
   } catch (err: any) {
     return NextResponse.json({ error: err.message || "Audit failed. Try again in a minute." }, { status: 422 });
   }

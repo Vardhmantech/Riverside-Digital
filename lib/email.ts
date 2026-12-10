@@ -54,7 +54,11 @@ export async function notifyNewLead(lead: LeadPayload) {
 
 export async function sendAuditReport(
   to: string,
-  r: { input: string; scores: Record<string, number>; quickWins: string[]; notes: string; design?: { area: string; score: number; note: string }[] },
+  r: { input: string; scores: Record<string, number>; quickWins: string[]; notes: string; design?: { area: string; score: number; note: string }[];
+    recommendations?: string[];
+    nextSteps?: string[];
+    brand?: { name: string; offer: string; audience: string; voice: string } | null;
+  },
 ) {
   const t = transporter();
   if (!t) {
@@ -73,13 +77,16 @@ export async function sendAuditReport(
     .filter(([, v]) => typeof v === "number")
     .map(([k, v]) => `${k}: ${v}/100`);
   const text = [
-    `Your Riverside marketing audit: ${r.input}`,
+    `Your Riverside marketing audit: ${r.brand?.name ? `${r.brand.name} (${r.input})` : r.input}`,
     "",
+    ...(r.brand ? [`What we read: ${r.brand.offer}. For ${r.brand.audience}. Voice: ${r.brand.voice}.`, ""] : []),
     ...rows,
     ...(r.design?.length ? ["", "Design read:", ...r.design.map((d) => `${d.area}: ${d.score}/100 - ${d.note}`)] : []),
     "",
     "Quick wins:",
     ...r.quickWins.map((w, i) => `${i + 1}. ${w}`),
+    ...(r.recommendations?.length ? ["", "Recommendations:", ...r.recommendations.map((w, i) => `${i + 1}. ${w}`)] : []),
+    ...(r.nextSteps?.length ? ["", "Next steps:", ...r.nextSteps.map((w, i) => `${i + 1}. ${w}`)] : []),
     "",
     r.notes,
     "",

@@ -1,4 +1,4 @@
-import { aiAudit, type DesignFinding } from "./aiAudit";
+import { aiAudit, type BrandRead, type DesignFinding } from "./aiAudit";
 
 export type AuditScores = {
   brandClarity: number;
@@ -18,6 +18,10 @@ export type AuditResult = {
   durationMs: number;
   /** Claude's read of the site: per-area design scores and notes. */
   design?: DesignFinding[];
+  /** Longer-term improvements and an ordered plan (AI read only). */
+  recommendations?: string[];
+  nextSteps?: string[];
+  brand?: BrandRead | null;
 };
 
 const CATEGORIES = ["Brand Clarity", "Social Presence", "Content Strategy", "SEO Visibility", "Automation Readiness"];
@@ -413,6 +417,9 @@ export async function runAudit(input: string): Promise<AuditResult> {
       fetched: true,
       durationMs: Date.now() - start,
       design: ai.design,
+      recommendations: ai.recommendations,
+      nextSteps: ai.nextSteps,
+      brand: ai.brand,
     };
   }
   const refined = await refineWithOpenAI(input.trim(), base);
