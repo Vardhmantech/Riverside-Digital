@@ -350,6 +350,39 @@ async function refineWithOpenAI(input: string, base: { scores: AuditScores; wins
   }
 }
 
+/* Recommendations and next steps when Claude is unavailable: picked from the
+   weakest scores first, so every report still has a plan, not just quick wins. */
+const PLAN: Record<keyof AuditScores, { rec: string; step: string }> = {
+  brandClarity: {
+    rec: "Sharpen your positioning: one line above the fold that says who you help, what you offer and why you, repeated across every channel.",
+    step: "Rewrite your homepage headline and main button around the one result your best customers want.",
+  },
+  socialPresence: {
+    rec: "Build a steady social rhythm on the one or two platforms your buyers use, with links to them from your site header and footer.",
+    step: "Choose your two main social platforms and plan four weeks of posts in advance.",
+  },
+  contentStrategy: {
+    rec: "Publish proof: case studies, client results and testimonials that show the change you create, not only what you do.",
+    step: "Write up your three strongest client results as short case studies with numbers.",
+  },
+  seoVisibility: {
+    rec: "Give every key page a unique title, meta description and one clear H1 built around the terms your customers search.",
+    step: "List your ten most important search terms and map each one to a page on your site.",
+  },
+  automationReadiness: {
+    rec: "Capture and follow up every lead automatically: a short enquiry form, an instant reply email and a simple CRM pipeline.",
+    step: "Set up an instant auto-reply and a follow-up email for every enquiry form on your site.",
+  },
+};
+
+function planFromScores(scores: AuditScores): { recommendations: string[]; nextSteps: string[] } {
+  const order = (Object.keys(PLAN) as (keyof AuditScores)[]).sort((a, b) => scores[a] - scores[b]);
+  return {
+    recommendations: order.map((k) => PLAN[k].rec),
+    nextSteps: [...order.slice(0, 3).map((k) => PLAN[k].step), "Book a strategy call with Riverside to turn this report into a 90-day plan."],
+  };
+}
+
 export async function runAudit(input: string): Promise<AuditResult> {
   const start = Date.now();
   const normalized = normalizeInput(input);
@@ -366,6 +399,7 @@ export async function runAudit(input: string): Promise<AuditResult> {
       scores: final.scores,
       quickWins: final.wins.slice(0, 5),
       notes: "Handle audit is an automated first look based on public patterns. Connect the site for a deeper read.",
+      ...planFromScores(final.scores),
       fetched: false,
       durationMs: Date.now() - start,
     };
@@ -417,8 +451,8 @@ export async function runAudit(input: string): Promise<AuditResult> {
       fetched: true,
       durationMs: Date.now() - start,
       design: ai.design,
-      recommendations: ai.recommendations,
-      nextSteps: ai.nextSteps,
+      recommendations: ai.recommendations.length >= 3 ? ai.recommendations : planFromScores(ai.scores).recommendations,
+      nextSteps: ai.nextSteps.length >= 2 ? ai.nextSteps : planFromScores(ai.scores).nextSteps,
       brand: ai.brand,
     };
   }
@@ -430,6 +464,7 @@ export async function runAudit(input: string): Promise<AuditResult> {
     scores: final.scores,
     quickWins: final.wins.slice(0, 5),
     notes: verdictText(final.scores, 1 + extra.length, wordsHome, psi),
+    ...planFromScores(final.scores),
     fetched: true,
     durationMs: Date.now() - start,
   };
