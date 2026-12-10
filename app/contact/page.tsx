@@ -31,10 +31,10 @@ export default async function ContactPage() {
         <section className="block zf-hero-split" aria-labelledby="ct-h">
           <p className="kicker" data-reveal>{intro?.kicker || "Contact"}</p>
           <h1 className="section-title" id="ct-h" data-reveal style={rv(90)}>
-            <Accent text={intro?.headline || "Let's Put Some Ideas in Motion."} />
+            <Accent text="Let's Put Ideas in Motion." />
           </h1>
-          {intro?.pullLine ? <p className="zf-pull" data-reveal style={rv(180)}>{intro.pullLine}</p> : null}
-          {intro?.body ? <p className="lead mt" data-reveal style={rv(260)}>{intro.body}</p> : null}
+          <p className="zf-pull" data-reveal style={rv(180)}>Building a business, shaping a brand or rethinking your marketing</p>
+          <p className="lead mt" data-reveal style={rv(260)}>Tell us your vision. Let's make it happen.</p>
           <WatchingEyes className="zf-hero-split__art zf-hero-art" />
         </section>
       </div>
