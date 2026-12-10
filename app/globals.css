@@ -7006,3 +7006,26 @@ html.zf-reduced .zf-page--contact .zf-ct-form__card::before { opacity: 1; }
 .zf-page--audit .step p { color: rgba(250, 245, 236, .84); font-size: 14.5px; line-height: 1.55; }
 .zf-page--audit .zf-fineprint { color: rgba(250, 245, 236, .7); }
 html.zf-reduced .zf-page--audit .zf-af__spin { animation: none; }
+
+/* About hero: "of Thinking." sits on the sunset glow — a brighter amber and a
+   soft dusk halo behind the letters so it reads against the sky. */
+.zf-page--about .zf-ab-sunrise-hero h1 em {
+  color: #ffd896;
+  padding: 0 .18em .04em .1em;
+  margin-left: -.1em;
+  border-radius: .3em;
+  background: radial-gradient(closest-side, rgba(26, 16, 38, .62), rgba(26, 16, 38, .38) 62%, rgba(26, 16, 38, 0));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-shadow:
+    0 0 18px rgba(26, 16, 38, .85),
+    0 0 6px rgba(26, 16, 38, .7),
+    0 2px 2px rgba(0, 0, 0, .5);
+}
+
+/* Team portraits: keep faces in frame, also in the round phone avatar. */
+.zf-member__photo img { object-position: 50% 28%; }
+@media (max-width: 640px) {
+  /* Round avatar: zoom onto the face. */
+  .zf-member__photo img { transform: scale(1.75); transform-origin: 50% 33%; }
+}

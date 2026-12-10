@@ -215,11 +215,18 @@ const TEAM_DEFAULT =
 
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
+// Portraits by name, used when the CMS line has no photo of its own.
+const TEAM_PHOTOS: Record<string, string> = {
+  "vineet prakash": "/team/vineet-prakash.webp",
+  "rishabh tyagi": "/team/rishabh-tyagi.webp",
+};
+
 export function teamPeople(team?: PageDoc) {
   return (team?.body || TEAM_DEFAULT)
     .split("\n")
     .map((l) => l.split("|").map((x) => x.trim()))
     .filter((f) => f[0])
+    .map(([name, role, bio, photo]) => [name, role, bio, photo || TEAM_PHOTOS[name.toLowerCase()] || ""])
     .slice(0, 2);
 }
 
