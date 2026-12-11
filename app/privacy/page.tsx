@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata } from "next";
 import { CloseCta } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
@@ -5,7 +6,7 @@ import { Accent } from "@/components/zf/Accent";
 
 export const metadata: Metadata = { title: "Privacy", description: "What Riverside Digital stores, for how long, and who sees it. Written plainly." };
 
-const EMAIL = "hello@riverside.digital";
+const EMAIL = CONTACT_EMAIL;
 
 export default function Privacy() {
   return (

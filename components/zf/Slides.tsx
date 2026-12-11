@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import type { CSSProperties, ReactNode } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { WorkCarousel, type WorkItem } from "./WorkCarousel";
@@ -512,8 +513,8 @@ export function ContactSlide({ contact }: { contact: PageDoc }) {
         <aside className="zf-contact__aside zf-reveal" style={{ "--d": 3 } as CSSProperties}>
           <div className="zf-contact__direct">
             <p className="zf-panel__label">Direct</p>
-            <a href={`mailto:${contact?.email || "hello@riverside.digital"}`} className="zf-contact__email">
-              {contact?.email || "hello@riverside.digital"}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="zf-contact__email">
+              {CONTACT_EMAIL}
             </a>
           </div>
 

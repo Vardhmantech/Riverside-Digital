@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import nodemailer from "nodemailer";
 
 type LeadPayload = {
@@ -24,7 +25,7 @@ function transporter() {
 }
 
 export async function notifyNewLead(lead: LeadPayload) {
-  const to = process.env.NOTIFY_EMAIL || process.env.SEED_ADMIN_EMAIL || "hello@riverside.digital";
+  const to = process.env.NOTIFY_EMAIL || process.env.SEED_ADMIN_EMAIL || CONTACT_EMAIL;
   const subject = lead.type === "audit" ? `New audit lead: ${lead.email}` : `New project enquiry: ${lead.name || lead.email}`;
   const text = [
     `Type: ${lead.type}`,
@@ -44,7 +45,7 @@ export async function notifyNewLead(lead: LeadPayload) {
     return { delivered: false, to };
   }
   try {
-    await t.sendMail({ from: process.env.CONTACT_FROM_EMAIL || "no-reply@riverside.digital", to, subject, text, replyTo: lead.email });
+    await t.sendMail({ from: process.env.CONTACT_FROM_EMAIL || "no-reply@riversidedigital.services", to, subject, text, replyTo: lead.email });
     return { delivered: true, to };
   } catch (err) {
     console.error("[leads] email failed", err);
@@ -95,7 +96,7 @@ export async function sendAuditReport(
   ].join("\n");
   try {
     await t.sendMail({
-      from: process.env.CONTACT_FROM_EMAIL || "no-reply@riverside.digital",
+      from: process.env.CONTACT_FROM_EMAIL || "no-reply@riversidedigital.services",
       to,
       subject: `Your free marketing audit: ${r.input}`,
       text,
@@ -115,6 +116,6 @@ export async function sendPasswordReset(email: string, token: string) {
     console.log(`[auth] (no SMTP) password reset for ${email}: ${link}`);
     return { delivered: false };
   }
-  await t.sendMail({ from: process.env.CONTACT_FROM_EMAIL || "no-reply@riverside.digital", to: email, subject: "Reset your Riverside admin password", text });
+  await t.sendMail({ from: process.env.CONTACT_FROM_EMAIL || "no-reply@riversidedigital.services", to: email, subject: "Reset your Riverside admin password", text });
   return { delivered: true };
 }

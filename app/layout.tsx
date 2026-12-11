@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -48,7 +49,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   let footer = {
     tagline: "Creating waves, not noise.",
     mission: "Where considered strategy meets unrestrained creativity and intelligent execution.",
-    email: "hello@riverside.digital",
+    email: CONTACT_EMAIL,
     socials: [] as { label: string; href: string }[],
     legal: "© 2026 Riverside Digital FZE LLC. All rights reserved.",
   };

@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "./contact";
 import { readCollection, byOrder, visible, getSettingsDoc } from "./store";
 
 import fs from "node:fs";
@@ -57,9 +58,20 @@ async function loadRaw(): Promise<Raw> {
 
 export async function getPublicContent() {
   if (!cached || Date.now() > cached.until) {
-    cached = { until: Date.now() + TTL_MS, data: loadRaw() };
+    cached = { until: Date.now() + TTL_MS, data: loadRaw().then(swapEmail) };
   }
   return shape(await cached.data);
+}
+
+// The public address moved to CONTACT_EMAIL; older CMS rows still hold the old one.
+const OLD_EMAIL = /hello@riverside\.digital/gi;
+function swapEmail<T>(v: T): T {
+  if (typeof v === "string") return v.replace(OLD_EMAIL, CONTACT_EMAIL) as T;
+  if (Array.isArray(v)) return v.map(swapEmail) as T;
+  if (v && typeof v === "object" && !(v instanceof Date) && !Buffer.isBuffer(v)) {
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swapEmail(x)])) as T;
+  }
+  return v;
 }
 
 function shape({ pages, services, portfolio, clients, stats, testimonials, settings }: Raw) {

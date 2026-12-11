@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
@@ -55,7 +56,7 @@ export default async function ContactPage() {
             <div className="card zf-ct-form__direct" data-reveal style={rv(120)}>
               <h3>Direct</h3>
               <p>
-                <a href={`mailto:${legacy?.email || "hello@riverside.digital"}`}>{legacy?.email || "hello@riverside.digital"}</a>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                 <br />
                 {legacy?.note || "Remote-first, built worldwide."}
               </p>

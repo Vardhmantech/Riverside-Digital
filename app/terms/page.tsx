@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata } from "next";
 import { CloseCta } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
@@ -5,7 +6,7 @@ import { Accent } from "@/components/zf/Accent";
 
 export const metadata: Metadata = { title: "Terms", description: "Plain terms for a calm engagement: ownership, the free audit, and how project work runs." };
 
-const EMAIL = "hello@riverside.digital";
+const EMAIL = CONTACT_EMAIL;
 
 export default function Terms() {
   return (

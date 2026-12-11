@@ -1,4 +1,5 @@
 "use client";
+import { CONTACT_EMAIL } from "@/lib/contact";
 import { useState } from "react";
 
 const SERVICES = ["Social media marketing", "AI marketing automation", "Brand marketing", "Not sure yet"];
@@ -28,7 +29,7 @@ export function ContactForm() {
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setDone(true);
     } catch (err: any) {
-      setErrors({ form: err.message || "Message failed to send. Email hello@riverside.digital instead." });
+      setErrors({ form: err.message || "Message failed to send. Email " + CONTACT_EMAIL + " instead." });
     } finally {
       setSending(false);
     }
