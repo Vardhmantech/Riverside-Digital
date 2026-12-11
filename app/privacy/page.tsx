@@ -1,10 +1,11 @@
 import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CloseCta } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { Accent } from "@/components/zf/Accent";
 
-export const metadata: Metadata = { title: "Privacy", description: "What Riverside Digital stores, for how long, and who sees it. Written plainly." };
+export const metadata: Metadata = pageMeta({ title: "Privacy Policy", description: "What Riverside Digital stores, for how long, and who sees it. Written plainly.", path: "/privacy" });
 
 const EMAIL = CONTACT_EMAIL;
 

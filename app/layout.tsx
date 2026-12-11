@@ -5,6 +5,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getPublicContent } from "@/lib/site";
+import { ORGANIZATION_LD, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, pageMeta } from "@/lib/seo";
 
 // Every page reads MySQL content: render at request time, never during the
 // build (the Hostinger DB user is capped at 500 new connections per hour).
@@ -33,11 +34,17 @@ const instrument = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: "Riverside Digital — Creating waves, not noise", template: "%s — Riverside Digital" },
-  description: "Riverside Digital is a calm, systematic marketing agency. Social, automation, and brand — built into one engine.",
-  icons: { icon: "/favicon.svg" },
-  openGraph: { type: "website", siteName: "Riverside Digital" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s — ${SITE_NAME}` },
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Marketing",
+  keywords: ["Riverside Digital", "digital marketing agency", "brand strategy", "brand identity", "social media marketing", "AI marketing automation", "creative agency", "AI marketing audit"],
+  formatDetection: { email: false, address: false, telephone: false },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  ...pageMeta({ description: SITE_DESCRIPTION, path: "/" }),
 };
 
 export const viewport: Viewport = {
@@ -75,6 +82,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${outfit.variable} ${figtree.variable} ${instrument.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD) }} />
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader />
         <main id="main">{children}</main>

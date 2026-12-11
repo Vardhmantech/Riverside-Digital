@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { CloseCta, Marquee } from "@/components/Chrome";
@@ -11,7 +12,11 @@ import { TeamGrid } from "@/components/zf/Slides";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
-export const metadata: Metadata = { title: "About", description: "Founded 2013, remote-first. What we believe, what we hold steady, and how the work actually runs." };
+export const metadata: Metadata = pageMeta({
+  title: "About Us",
+  description: "Not another agency. Meet the senior team behind Riverside Digital and how we turn strategy, creativity and intelligent marketing into brands with meaningful impact.",
+  path: "/about",
+});
 
 function splitAtSentence(text: string): [string, string] {
   const at = text.indexOf(". ");

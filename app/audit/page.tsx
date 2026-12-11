@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { AuditForm } from "@/components/Audit";
@@ -14,7 +15,11 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 const DIM_KINDS = ["eye", "people", "layout", "search", "bot"];
 const HOW_KINDS = ["enter", "scan", "star"];
 
-export const metadata: Metadata = { title: "Free AI audit", description: "An honest marketing audit in 60 seconds. Five scores and quick wins." };
+export const metadata: Metadata = pageMeta({
+  title: "Free AI Marketing Audit",
+  description: "Get a free AI marketing audit in 60 seconds: scores for your brand and digital presence, plus recommendations, quick wins and clear next steps.",
+  path: "/audit",
+});
 
 export default async function AuditPage() {
   const content = await getPublicContent();

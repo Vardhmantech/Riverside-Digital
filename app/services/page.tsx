@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { getPublicContent } from "@/lib/site";
@@ -13,7 +14,11 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // How-we-work steps: Define, Design, Deliver, Develop.
 const HOW_KINDS = ["define", "design", "deliver", "develop"];
 
-export const metadata: Metadata = { title: "Services", description: "Three disciplines. One unified system: social media, AI automation, and brand." };
+export const metadata: Metadata = pageMeta({
+  title: "Services",
+  description: "Social media, AI automation and brand identity, planned as one system so every post, email and page pulls your brand in the same direction.",
+  path: "/services",
+});
 
 export default async function ServicesPage() {
   const content = await getPublicContent();

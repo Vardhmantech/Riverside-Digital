@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import fs from "node:fs";
 import path from "node:path";
 import { getPublicContent } from "@/lib/site";
@@ -11,10 +12,10 @@ import {
   ServicesSlide,
 } from "@/components/zf/Slides";
 
-export const metadata: Metadata = {
-  title: "Riverside Digital — Creating waves, not noise",
-  description: "A marketing agency with a real point of view. Social, automation, and brand — built into one engine.",
-};
+export const metadata: Metadata = pageMeta({
+  description: "Riverside Digital brings strategy, creativity and intelligent marketing together: brand identity, social media and AI automation that build brands people remember.",
+  path: "/",
+});
 
 function findHeroImage() {
   const names = ["hero-desert.webp", "hero-desert.jpg", "hero-desert.jpeg", "hero-desert.png", "bg-desert.webp", "bg-desert.jpg", "h1.webp"];

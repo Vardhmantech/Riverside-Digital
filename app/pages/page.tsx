@@ -4,7 +4,7 @@ import { PageShell } from "@/components/zf/PageShell";
 import { getPublicContent } from "@/lib/site";
 import { Accent } from "@/components/zf/Accent";
 
-export const metadata: Metadata = { title: "Page index" };
+export const metadata: Metadata = { title: "Page index", robots: { index: false, follow: false } };
 
 const site: [string, string][] = [
   ["/", "Home — the five-slide cinematic deck: Home, About, Services, AI Audit, Contact"],

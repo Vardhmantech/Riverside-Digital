@@ -1,10 +1,11 @@
 import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CloseCta } from "@/components/Chrome";
 import { PageShell } from "@/components/zf/PageShell";
 import { Accent } from "@/components/zf/Accent";
 
-export const metadata: Metadata = { title: "Terms", description: "Plain terms for a calm engagement: ownership, the free audit, and how project work runs." };
+export const metadata: Metadata = pageMeta({ title: "Terms of Service", description: "Plain terms for a calm engagement: ownership, the free audit, and how project work runs.", path: "/terms" });
 
 const EMAIL = CONTACT_EMAIL;
 

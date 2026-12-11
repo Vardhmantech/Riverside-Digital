@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { CloseCta } from "@/components/Chrome";
@@ -9,11 +10,12 @@ import { Accent } from "@/components/zf/Accent";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
-export const metadata: Metadata = {
-  title: "Work",
+export const metadata: Metadata = pageMeta({
+  title: "Our Work",
   description:
     "Campaigns grouped by brand: Anaptyss, WAGO India, Prism7 Group, Kajaria, Jindal Textile Industries — plus brand films for Dettol, Rallis India and Dhanuka Agritech.",
-};
+  path: "/portfolio",
+});
 
 export default async function PortfolioPage() {
   const content = await getPublicContent();

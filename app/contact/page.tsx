@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
@@ -13,7 +14,11 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // Icons per "what happens next" step — reply, conversation, course.
 const STEP_KINDS = ["reply", "chat", "compass"];
 
-export const metadata: Metadata = { title: "Contact", description: "Tell us where you are, where you'd like to go and what's standing in the way. We reply within one business day." };
+export const metadata: Metadata = pageMeta({
+  title: "Contact Us",
+  description: "Building a business, shaping a brand or rethinking your marketing? Tell us your vision. Riverside Digital replies within one business day.",
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const content = await getPublicContent();
