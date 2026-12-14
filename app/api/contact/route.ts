@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { v4 as uuid } from "uuid";
 import { readCollection, writeCollection } from "@/lib/store";
-import { notifyNewLead } from "@/lib/email";
+import { notifyNewLead, sendContactThanks } from "@/lib/email";
 import { rateLimit, clientIp } from "@/lib/api";
 
 function isEmail(s: string) {
@@ -39,6 +39,6 @@ export async function POST(req: NextRequest) {
   };
   leads.push(lead);
   await writeCollection("leads", leads);
-  await notifyNewLead(lead).catch(() => null);
+  await Promise.allSettled([notifyNewLead(lead), sendContactThanks(lead)]);
   return NextResponse.json({ ok: true, id: lead.id });
 }

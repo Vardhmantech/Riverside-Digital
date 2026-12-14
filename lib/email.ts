@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL } from "@/lib/contact";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
 import nodemailer from "nodemailer";
 
 type LeadPayload = {
@@ -51,6 +52,49 @@ export async function notifyNewLead(lead: LeadPayload) {
   } catch (err) {
     console.error("[leads] email failed", err);
     return { delivered: false, to, error: String(err) };
+  }
+}
+
+/** Automatic thank-you to whoever filled the contact form. The address is
+    unverified, so nothing they typed is echoed back except a plain first name:
+    otherwise the form could be used to send spam from our mailbox. */
+export async function sendContactThanks(lead: { name?: string; email: string }) {
+  const t = transporter();
+  if (!t) {
+    console.log(`[leads] (no SMTP) would thank ${lead.email}`);
+    return { delivered: false, to: lead.email };
+  }
+  const first = (lead.name || "").trim().split(/\s+/)[0] || "";
+  const hello = new RegExp("^[\\p{L}\\p{M}'’-]{2,30}$", "u").test(first) ? `Hi ${first},` : "Hi,";
+  const lines = [
+    "Thank you for getting in touch with Riverside Digital. Your message has reached us.",
+    "Someone from our team will read it and reply within one business day.",
+    "If you'd like to add anything in the meantime, just reply to this email.",
+  ];
+  const text = [hello, "", ...lines.flatMap((l) => [l, ""]), "Riverside Digital", SITE_TAGLINE, SITE_URL].join("\n");
+  const html = `<!doctype html><html lang="en"><body style="margin:0;background:#f6f1e6;padding:32px 16px;font-family:Arial,Helvetica,sans-serif;color:#1d1a2b">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px">
+<tr><td style="padding:32px 32px 8px"><img src="${SITE_URL}/icon-192.png" width="56" height="56" alt="Riverside Digital" style="display:block;border-radius:14px"></td></tr>
+<tr><td style="padding:16px 32px 32px;font-size:16px;line-height:1.6">
+<h1 style="margin:0 0 16px;font-family:Georgia,serif;font-weight:400;font-size:28px;line-height:1.25;color:#170b45">Thank you. We've got your message.</h1>
+<p style="margin:0 0 14px">${hello}</p>
+${lines.map((l) => `<p style="margin:0 0 14px">${l}</p>`).join("\n")}
+<p style="margin:24px 0 0;padding-top:18px;border-top:1px solid #ece3cf;font-size:14px;color:#5d586b">Riverside Digital<br><em style="font-family:Georgia,serif">${SITE_TAGLINE}</em><br><a href="${SITE_URL}" style="color:#170b45">${SITE_URL.replace(/^https?:\/\//, "")}</a></p>
+</td></tr></table></body></html>`;
+  try {
+    await t.sendMail({
+      from: { name: SITE_NAME, address: process.env.CONTACT_FROM_EMAIL || CONTACT_EMAIL },
+      to: lead.email,
+      replyTo: CONTACT_EMAIL,
+      subject: "Thank you for contacting Riverside Digital",
+      text,
+      html,
+      headers: { "Auto-Submitted": "auto-replied" },
+    });
+    return { delivered: true, to: lead.email };
+  } catch (err) {
+    console.error("[leads] thank-you email failed", err);
+    return { delivered: false, to: lead.email, error: String(err) };
   }
 }
 
