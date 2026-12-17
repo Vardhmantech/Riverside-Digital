@@ -7042,3 +7042,32 @@ html.zf-reduced .zf-page--audit .zf-af__spin { animation: none; }
   max-width: 38rem;
   text-wrap: pretty;
 }
+
+/* Audit form: website / LinkedIn / Instagram switch and the screenshot box. */
+.zf-page--audit .zf-af__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 20px; padding: 6px; border: 1px solid var(--a-line); border-radius: 16px; background: rgba(255, 255, 255, .6); min-width: 0; }
+.zf-page--audit .zf-af__tabs legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.zf-page--audit .zf-af__tabs label { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin: 0; border-radius: 11px; cursor: pointer; color: var(--a-ink); font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; transition: background .2s ease, color .2s ease; }
+.zf-page--audit .zf-af__tabs label:hover { background: rgba(196, 102, 15, .1); }
+.zf-page--audit .zf-af__tabs label.is-on { background: var(--a-navy); color: #fff7ea; }
+.zf-page--audit .zf-af__tabs label.is-on svg { color: #f6b863; }
+.zf-page--audit .zf-af .zf-af__tabs input[type="radio"] { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.zf-page--audit .zf-af__tabs label:focus-within:has(:focus-visible) { outline: 2px solid var(--a-accent); outline-offset: 2px; }
+.zf-page--audit .zf-af__tabs:disabled label { cursor: progress; }
+.zf-page--audit .zf-af__shotlabel { display: block; margin-bottom: 8px; color: var(--a-soft); font-size: 14px; font-weight: 600; }
+.zf-page--audit .zf-af__drop { display: flex; flex-wrap: wrap; gap: 12px; padding: 12px; border: 1.5px dashed rgba(196, 102, 15, .5); border-radius: 16px; background: rgba(255, 255, 255, .6); transition: background .2s ease, border-color .2s ease; }
+.zf-page--audit .zf-af__drop.is-over { background: #fff; border-color: var(--a-accent); }
+.zf-page--audit .zf-af__thumb { position: relative; flex: none; width: 92px; height: 112px; }
+.zf-page--audit .zf-af__thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--a-line); }
+.zf-page--audit .zf-af__thumb button { position: absolute; top: -8px; right: -8px; width: 28px; height: 28px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: var(--a-navy); color: #fff; font-size: 17px; line-height: 1; cursor: pointer; }
+.zf-page--audit .zf-af__thumb button::after { content: ""; position: absolute; inset: -8px; }
+.zf-page--audit .zf-af__add { flex: 1 1 180px; min-height: 112px; display: grid; place-content: center; gap: 4px; padding: 12px; border: 0; border-radius: 12px; background: transparent; color: var(--a-ink); font: inherit; text-align: center; cursor: pointer; }
+.zf-page--audit .zf-af__add:hover { background: rgba(196, 102, 15, .08); }
+.zf-page--audit .zf-af__add b { font-weight: 600; font-size: 16px; }
+.zf-page--audit .zf-af__add small { color: #6f604c; font-size: 13.5px; }
+.zf-page--audit .zf-af__drop button:focus-visible { outline: 2px solid var(--a-accent); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .zf-page--audit .zf-af__tabs label { flex-direction: column; gap: 3px; min-height: 58px; font-size: 13px; }
+}
+.zf-page--audit .zf-af__run { margin: 0 0 16px; }
+.zf-page--audit .zf-audit-formcard { color-scheme: light; }
+.zf-page--audit .zf-audit-formcard .zf-af .zf-af__fine { color: #6f604c; }

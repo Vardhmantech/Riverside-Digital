@@ -1,4 +1,5 @@
-import { aiAudit, type BrandRead, type DesignFinding } from "./aiAudit";
+import { aiAudit, aiProfileAudit, type BrandRead, type DesignFinding } from "./aiAudit";
+import { PLATFORM_NAMES, detectPlatform, profileHandle, type Platform, type Shot } from "./social";
 
 export type AuditScores = {
   brandClarity: number;
@@ -9,6 +10,7 @@ export type AuditScores = {
 };
 
 export type AuditResult = {
+  platform: Platform;
   input: string;
   normalized: string;
   scores: AuditScores;
@@ -28,15 +30,6 @@ const CATEGORIES = ["Brand Clarity", "Social Presence", "Content Strategy", "SEO
 
 function clamp(n: number) {
   return Math.max(5, Math.min(98, Math.round(n)));
-}
-
-function hashStr(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return Math.abs(h);
 }
 
 export function normalizeInput(input: string): string {
@@ -296,27 +289,6 @@ function verdictText(scores: AuditScores, pages: number, homeWords: number, psi:
   return parts.join(" ");
 }
 
-function scoreFromHandle(handle: string): { scores: AuditScores; wins: string[] } {
-  const h = hashStr(handle);
-  const base = [62, 58, 60, 55, 52].map((b, i) => clamp(b + ((h >> (i * 4)) % 17) - 8));
-  return {
-    scores: {
-      brandClarity: base[0],
-      socialPresence: base[1],
-      contentStrategy: base[2],
-      seoVisibility: base[3],
-      automationReadiness: base[4],
-    },
-    wins: [
-      "Pin three posts that show who you help, what changes, and proof it worked.",
-      "Make the bio one line: who this is for and the next step to take.",
-      "Link to a single landing page that captures email with an instant reply.",
-      "Post on a weekly rhythm for four weeks, then keep the two formats that earned replies.",
-      "Add captions with one clear call to action instead of hashtags alone.",
-    ],
-  };
-}
-
 async function refineWithOpenAI(input: string, base: { scores: AuditScores; wins: string[] }): Promise<typeof base | null> {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return null;
@@ -383,27 +355,46 @@ function planFromScores(scores: AuditScores): { recommendations: string[]; nextS
   };
 }
 
-export async function runAudit(input: string): Promise<AuditResult> {
+/** LinkedIn / Instagram: scored only from the screenshots the visitor gives us. */
+async function runProfileAudit(input: string, platform: Exclude<Platform, "website">, shots: Shot[]): Promise<AuditResult> {
+  const start = Date.now();
+  const name = PLATFORM_NAMES[platform];
+  const handle = profileHandle(input, platform);
+  if (!handle) throw new Error(`Enter your ${name} profile link or name.`);
+  if (!shots.length) throw new Error(`Add at least one screenshot of your ${name} profile, so we score what is really there.`);
+
+  const ai = await aiProfileAudit({ platform, handle, shots });
+  if (ai?.isProfile === false) {
+    throw new Error(`We could not see a ${name} profile in those screenshots. Open your profile, take a clear screenshot of the top, and try again.`);
+  }
+  if (!ai || ai.quickWins.length < 3) {
+    throw new Error("The profile audit is not available right now. Try again in a few minutes. We never show a made-up score.");
+  }
+  const plan = planFromScores(ai.scores);
+  return {
+    platform,
+    input: `${name}: ${handle}`,
+    normalized: `${platform}.com/${handle}`,
+    scores: ai.scores,
+    quickWins: ai.quickWins,
+    notes: `${ai.summary} Read by AI from ${shots.length === 1 ? "1 screenshot" : `${shots.length} screenshots`} of your ${name} profile.`,
+    fetched: true,
+    durationMs: Date.now() - start,
+    design: ai.design,
+    recommendations: ai.recommendations.length >= 3 ? ai.recommendations : plan.recommendations,
+    nextSteps: ai.nextSteps.length >= 2 ? ai.nextSteps : plan.nextSteps,
+    brand: ai.brand,
+  };
+}
+
+export async function runAudit(input: string, opts: { platform?: Platform; shots?: Shot[] } = {}): Promise<AuditResult> {
+  const platform = detectPlatform(input) || opts.platform || "website";
+  if (platform !== "website") return runProfileAudit(input, platform, opts.shots || []);
+
   const start = Date.now();
   const normalized = normalizeInput(input);
-  const isHandle = input.trim().startsWith("@");
-  if (!normalized) throw new Error("Enter a website like yourbrand.com or a handle like @yourbrand.");
-
-  if (isHandle) {
-    const base = scoreFromHandle(normalized);
-    const refined = await refineWithOpenAI(input.trim(), base);
-    const final = refined ?? base;
-    return {
-      input: input.trim(),
-      normalized,
-      scores: final.scores,
-      quickWins: final.wins.slice(0, 5),
-      notes: "Handle audit is an automated first look based on public patterns. Connect the site for a deeper read.",
-      ...planFromScores(final.scores),
-      fetched: false,
-      durationMs: Date.now() - start,
-    };
-  }
+  if (!normalized) throw new Error("Enter a website like yourbrand.com.");
+  if (normalized.startsWith("@")) throw new Error("That looks like a social handle. Choose LinkedIn or Instagram above to audit a profile.");
 
   const homeUrl = "https://" + normalized;
   let origin = homeUrl;
@@ -443,6 +434,7 @@ export async function runAudit(input: string): Promise<AuditResult> {
   });
   if (ai && ai.quickWins.length >= 3) {
     return {
+      platform,
       input: input.trim(),
       normalized: home.finalUrl || normalized,
       scores: ai.scores,
@@ -459,6 +451,7 @@ export async function runAudit(input: string): Promise<AuditResult> {
   const refined = await refineWithOpenAI(input.trim(), base);
   const final = refined ?? base;
   return {
+    platform,
     input: input.trim(),
     normalized: home.finalUrl || normalized,
     scores: final.scores,

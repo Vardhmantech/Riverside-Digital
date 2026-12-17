@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { MAX_SHOTS, PLATFORM_NAMES, detectPlatform, profileHandle, type Platform } from "@/lib/social";
 
 type Scores = {
   brandClarity: number;
@@ -12,6 +13,7 @@ type Scores = {
 type Brand = { name: string; offer: string; audience: string; voice: string; palette: string[] };
 
 type Result = {
+  platform?: Platform;
   scores: Scores;
   quickWins: string[];
   notes: string;
@@ -30,11 +32,58 @@ const LABELS: [keyof Scores, string][] = [
 ];
 
 // Shown in turn while the audit runs (it takes up to a minute).
-const STAGES = ["Opening your site…", "Reading your pages…", "Checking colours and fonts…", "Looking at the phone view…", "Scoring and writing your plan…"];
+const SITE_STAGES = ["Opening your site…", "Reading your pages…", "Checking colours and fonts…", "Looking at the phone view…", "Scoring and writing your plan…"];
+const PROFILE_STAGES = ["Opening your screenshots…", "Reading your bio and headline…", "Looking at your posts and colours…", "Scoring and writing your plan…"];
+
+const PLATFORMS = Object.keys(PLATFORM_NAMES) as Platform[];
+const FIELDS: Record<Platform, { label: string; placeholder: string; help: string; empty: string }> = {
+  website: {
+    label: "Your website",
+    placeholder: "yourbrand.com",
+    help: "We read your homepage and a few inner pages, your colours, fonts and phone view.",
+    empty: "Enter a website like yourbrand.com.",
+  },
+  linkedin: {
+    label: "Your LinkedIn page or profile",
+    placeholder: "linkedin.com/company/yourbrand",
+    help: "Best results: 1. the top of your page, 2. the About section, 3. your recent posts.",
+    empty: "Enter your LinkedIn link or page name.",
+  },
+  instagram: {
+    label: "Your Instagram profile",
+    placeholder: "@yourbrand",
+    help: "Best results: 1. your bio and highlights, 2. your post grid, 3. one recent post or reel.",
+    empty: "Enter your Instagram handle, like @yourbrand.",
+  },
+};
+
+/** Phone screenshots are big: shrink to 1600px JPEG in the browser before sending. */
+async function shrink(file: File): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * k));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.85);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 const tone = (n: number) => (n >= 75 ? "good" : n >= 50 ? "fair" : "weak");
 
 export function AuditForm() {
+  const [platform, setPlatform] = useState<Platform>("website");
+  const [shots, setShots] = useState<string[]>([]);
+  const [dragging, setDragging] = useState(false);
   const [input, setInput] = useState("");
   const [email, setEmail] = useState("");
   const [wantEmail, setWantEmail] = useState(false);
@@ -44,13 +93,17 @@ export function AuditForm() {
   const [result, setResult] = useState<Result | null>(null);
   const [site, setSite] = useState("");
   const reportRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const field = FIELDS[platform];
+  const social = platform !== "website";
+  const stages = social ? PROFILE_STAGES : SITE_STAGES;
 
   useEffect(() => {
     if (!loading) return;
     setStage(0);
-    const t = setInterval(() => setStage((s) => Math.min(s + 1, STAGES.length - 1)), 9000);
+    const t = setInterval(() => setStage((s) => Math.min(s + 1, stages.length - 1)), 9000);
     return () => clearInterval(t);
-  }, [loading]);
+  }, [loading, stages.length]);
 
   useEffect(() => {
     const el = reportRef.current;
@@ -61,12 +114,51 @@ export function AuditForm() {
     el.focus({ preventScroll: true });
   }, [result]);
 
+  function choose(next: Platform) {
+    if (next === platform) return;
+    setPlatform(next);
+    setShots([]);
+    setError("");
+  }
+
+  function typeInput(value: string) {
+    setInput(value);
+    const found = detectPlatform(value);
+    if (found) choose(found); // a pasted profile link opens the right tab
+  }
+
+  async function addFiles(files: Iterable<File> | null | undefined) {
+    const images = Array.from(files || []).filter((f) => f.type.startsWith("image/"));
+    if (!images.length) return;
+    setError("");
+    try {
+      const added = await Promise.all(images.slice(0, MAX_SHOTS).map(shrink));
+      setShots((now) => [...now, ...added].slice(0, MAX_SHOTS));
+    } catch {
+      setError("We could not open that image. Use a JPG, PNG or WebP screenshot.");
+    }
+  }
+
+  // Ctrl+V anywhere on the page adds a copied screenshot.
+  useEffect(() => {
+    if (!social || loading) return;
+    const onPaste = (e: ClipboardEvent) => {
+      if (e.clipboardData?.files.length) addFiles(e.clipboardData.files);
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  }, [social, loading]);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setResult(null);
-    if (input.trim().length < 3) {
-      setError("Enter a website like yourbrand.com or a handle like @yourbrand.");
+    if (input.trim().length < 3 || (social && !profileHandle(input, platform))) {
+      setError(field.empty);
+      return;
+    }
+    if (social && !shots.length) {
+      setError(`Add at least one screenshot of your ${PLATFORM_NAMES[platform]} profile.`);
       return;
     }
     if (wantEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -78,11 +170,11 @@ export function AuditForm() {
       const res = await fetch("/api/audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ input: input.trim(), email: wantEmail ? email : undefined }),
+        body: JSON.stringify({ input: input.trim(), platform, shots: social ? shots : undefined, email: wantEmail ? email : undefined }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Audit failed.");
-      setSite(input.trim());
+      setSite(social ? profileHandle(input, platform).replace(/^(company|in|school|showcase)\//, "") : input.trim());
       setResult(data);
     } catch (err: any) {
       setError(err.message || "Audit failed. Try again in a minute.");
@@ -91,26 +183,68 @@ export function AuditForm() {
     }
   }
 
+  const runButton = (
+    <button className="btn primary zf-af__go" type="submit" disabled={loading}>
+      {loading ? "Running…" : "Run My Free AI Audit"} <span aria-hidden="true">→</span>
+    </button>
+  );
+
   return (
     <>
       <div className="card zf-audit-formcard" data-reveal>
         <form onSubmit={submit} aria-label="Free AI audit form" className="zf-af">
+          <fieldset className="zf-af__tabs" disabled={loading}>
+            <legend>What should we audit?</legend>
+            {PLATFORMS.map((p) => (
+              <label key={p} className={p === platform ? "is-on" : undefined}>
+                <input type="radio" name="af-platform" value={p} checked={p === platform} onChange={() => { choose(p); setInput(""); }} />
+                <PlatformIco kind={p} />
+                {PLATFORM_NAMES[p]}
+              </label>
+            ))}
+          </fieldset>
           <div className="field zf-af__site">
-            <label htmlFor="af-input">Website or social handle</label>
+            <label htmlFor="af-input">{field.label}</label>
             <div className="zf-af__row">
               <input
                 id="af-input"
                 value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="yourbrand.com or @yourbrand"
-                autoComplete="url"
+                onChange={(e) => typeInput(e.target.value)}
+                placeholder={field.placeholder}
+                autoComplete={social ? "off" : "url"}
+                autoCapitalize="none"
               />
-              <button className="btn primary zf-af__go" type="submit" disabled={loading}>
-                {loading ? "Running…" : "Run My Free AI Audit"} <span aria-hidden="true">→</span>
-              </button>
+              {social ? null : runButton}
             </div>
-            <p className="help">We read your homepage and a few inner pages, your colours, fonts and phone view.</p>
+            {social ? null : <p className="help">{field.help}</p>}
           </div>
+          {social ? (
+            <div className="field zf-af__shots">
+              <span className="zf-af__shotlabel" id="af-shots">Screenshots of your profile ({shots.length}/{MAX_SHOTS})</span>
+              <div
+                className={`zf-af__drop${dragging ? " is-over" : ""}`}
+                onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(e) => { e.preventDefault(); setDragging(false); if (!loading) addFiles(e.dataTransfer.files); }}
+              >
+                {shots.map((src, n) => (
+                  <span className="zf-af__thumb" key={n}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={`Screenshot ${n + 1}`} />
+                    <button type="button" disabled={loading} onClick={() => setShots((now) => now.filter((_, k) => k !== n))} aria-label={`Remove screenshot ${n + 1}`}>×</button>
+                  </span>
+                ))}
+                {shots.length < MAX_SHOTS ? (
+                  <button type="button" className="zf-af__add" disabled={loading} onClick={() => fileRef.current?.click()} aria-describedby="af-shots af-shothelp">
+                    <b>+ Add screenshots</b>
+                    <small>Choose, drop or paste images</small>
+                  </button>
+                ) : null}
+                <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => { const picked = Array.from(e.target.files || []); e.target.value = ""; addFiles(picked); }} />
+              </div>
+              <p className="help" id="af-shothelp">{field.help} {PLATFORM_NAMES[platform]} does not let tools read profiles, so we score exactly what you show us. We do not save your screenshots.</p>
+            </div>
+          ) : null}
           <div className="field zf-af__email">
             <label className="zf-af__check">
               <input type="checkbox" checked={wantEmail} onChange={(e) => setWantEmail(e.target.checked)} />
@@ -127,9 +261,10 @@ export function AuditForm() {
             )}
           </div>
           {error && <p className="error" role="alert">{error}</p>}
+          {social ? <div className="zf-af__run">{runButton}</div> : null}
           {loading && (
             <p className="zf-af__stage" role="status" aria-live="polite">
-              <span className="zf-af__spin" aria-hidden="true" /> {STAGES[stage]} <span className="zf-af__time">about 60 seconds</span>
+              <span className="zf-af__spin" aria-hidden="true" /> {stages[stage]} <span className="zf-af__time">about 60 seconds</span>
             </p>
           )}
           <p className="zf-af__fine">Automated first look. We store your input and scores; delete on request.</p>
@@ -143,6 +278,7 @@ export function AuditForm() {
 
 function Report({ result, site, reportRef }: { result: Result; site: string; reportRef: React.RefObject<HTMLDivElement> }) {
   const { brand } = result;
+  const social = result.platform === "linkedin" || result.platform === "instagram";
   const overall = Math.round(LABELS.reduce((sum, [k]) => sum + (result.scores[k] || 0), 0) / LABELS.length);
   const recs = result.recommendations || [];
   const steps = result.nextSteps || [];
@@ -151,7 +287,7 @@ function Report({ result, site, reportRef }: { result: Result; site: string; rep
     <div className="zf-report" ref={reportRef} role="region" aria-label="Your audit report" tabIndex={-1}>
       <header className="zf-report__head">
         <div className="zf-report__id">
-          <p className="zf-report__kicker">Your AI audit</p>
+          <p className="zf-report__kicker">Your {social ? `${PLATFORM_NAMES[result.platform!]} ` : ""}AI audit</p>
           <h3 className="zf-report__name">{brand?.name || site}</h3>
           {brand?.name ? <p className="zf-report__site">{site}</p> : null}
           <p className="zf-report__summary">{result.notes}</p>
@@ -195,7 +331,7 @@ function Report({ result, site, reportRef }: { result: Result; site: string; rep
 
       {result.design && result.design.length > 0 ? (
         <section className="zf-report__card zf-report__design">
-          <h4><Ico kind="eye" />Design read</h4>
+          <h4><Ico kind="eye" />{social ? "Profile read" : "Design read"}</h4>
           <ul>
             {result.design.map((d) => (
               <li key={d.area} className={`is-${tone(d.score)}`}>
@@ -244,6 +380,19 @@ function List({ items }: { items: string[] }) {
     <ul className="zf-report__list">
       {items.map((w, i) => <li key={i}>{w}</li>)}
     </ul>
+  );
+}
+
+function PlatformIco({ kind }: { kind: Platform }) {
+  const paths: Record<Platform, ReactNode> = {
+    website: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>,
+    linkedin: <><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-2.6 4-2.6 4 0v3" /></>,
+    instagram: <><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="3.8" /><path d="M16.8 7.2v.01" /></>,
+  };
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[kind]}
+    </svg>
   );
 }
 
