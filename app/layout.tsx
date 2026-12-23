@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { CONTACT_EMAIL, liveSocials } from "@/lib/contact";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     tagline: "Creating waves, not noise.",
     mission: "Where considered strategy meets unrestrained creativity and intelligent execution.",
     email: CONTACT_EMAIL,
-    socials: [] as { label: string; href: string }[],
+    socials: liveSocials([]),
     legal: "© 2026 Riverside Digital FZE LLC. All rights reserved.",
   };
   try {
@@ -68,12 +68,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         tagline: f.tagline || footer.tagline,
         mission: f.body || footer.mission,
         email: f.email || content.settings?.contactEmail || footer.email,
-        socials: f.socials || content.settings?.socials || [],
+        socials: liveSocials(f.socials || content.settings?.socials),
         legal: f.legal || footer.legal,
       };
     } else if (content.settings) {
       footer.email = content.settings.contactEmail || footer.email;
-      footer.socials = content.settings.socials || [];
+      footer.socials = liveSocials(content.settings.socials);
     }
   } catch {
     // defaults stand

@@ -48,7 +48,7 @@ export function SiteFooter({
         <div className="zf-footer__col">
           <h2>Follow the current</h2>
           {socials?.map((s) => (
-            <a key={s.label} href={s.href} rel="noopener noreferrer">
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
               {s.label}
             </a>
           ))}

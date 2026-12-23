@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL } from "./contact";
+import { CONTACT_EMAIL, LINKEDIN_URL } from "./contact";
 
 // One place for the site's identity in search results and share previews.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://lightblue-albatross-896828.hostingersite.com").replace(/\/$/, "");
@@ -34,5 +34,6 @@ export const ORGANIZATION_LD = {
   slogan: SITE_TAGLINE,
   description: SITE_DESCRIPTION,
   email: CONTACT_EMAIL,
+  sameAs: [LINKEDIN_URL],
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: CONTACT_EMAIL, availableLanguage: ["English"] }],
 };
