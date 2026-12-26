@@ -1,22 +1,22 @@
 import { CONTACT_EMAIL, LINKEDIN_URL } from "@/lib/contact";
-import { AREAS_SERVED, FOUNDERS, LEGAL_NAME, LOCATION, SERVICES, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
+import { AREAS_SERVED, FOUNDERS, LEGAL_NAME, LOCATIONS, SERVICES, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/seo";
 import { getPublicContent } from "@/lib/site";
 
 /** Plain-text company brief for AI assistants (llmstxt.org). Facts match the pages. */
 export async function GET() {
   const content = await getPublicContent().catch(() => null);
   const work = (content?.portfolio || []) as { client?: string; sector?: string; serviceTags?: unknown }[];
-  const place = [LOCATION.city, LOCATION.region, `the ${LOCATION.countryName}`].filter(Boolean).join(", ");
+  const place = LOCATIONS.map((l) => [l.city, l.region, l.country === "AE" ? "the UAE" : l.countryName].filter(Boolean).join(", ")).join(" and ");
   const text = `# ${SITE_NAME}
 
-> ${SITE_NAME} (${LEGAL_NAME}) is a brand, social media and AI marketing agency registered in ${place}. It is remote-first and works with businesses in the UAE, India and worldwide. Tagline: "${SITE_TAGLINE}"
+> ${SITE_NAME} (${LEGAL_NAME}) is a brand, social media and AI marketing agency in ${place}. It is remote-first and works with brands worldwide. Tagline: "${SITE_TAGLINE}"
 
 ## Key facts
 
 - Name: ${SITE_NAME}
 - Legal name: ${LEGAL_NAME}
 - Website: ${SITE_URL}
-- Registered in: ${place}
+- Locations: ${place}
 - Areas served: ${AREAS_SERVED.join(", ")}
 - Founders: ${FOUNDERS.map((f) => `${f.name} (${f.role})`).join("; ")}
 - Services: ${SERVICES.map((s) => s.name).join(", ")}
@@ -41,8 +41,8 @@ It helps businesses with ${SERVICES.map((s) => s.name.replace("Social Media", "s
 ### Who founded ${SITE_NAME}?
 ${FOUNDERS.map((f) => `${f.name}, ${f.role}`).join(", and ")}.
 
-### Where does ${SITE_NAME} work?
-It is registered in ${place}, works remote-first, and takes on clients in the UAE, India and worldwide.
+### Where is ${SITE_NAME} located?
+In ${place}. The team works remote-first and takes on clients in both countries and worldwide.
 
 ### Is the AI marketing audit free?
 Yes. It checks a website, LinkedIn page or Instagram profile and returns five scores (Brand Clarity, Social Presence, Content Strategy, SEO Visibility, Automation Readiness), quick wins, recommendations and next steps in about a minute. No account is needed.

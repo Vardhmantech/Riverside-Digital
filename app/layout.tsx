@@ -5,7 +5,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getPublicContent } from "@/lib/site";
-import { HOME_TITLE, LOCATION, SITE_DESCRIPTION, SITE_LD, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
+import { HOME_TITLE, LOCATIONS, SITE_DESCRIPTION, SITE_LD, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
 // Every page reads MySQL content: render at request time, never during the
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
   category: "Marketing",
   keywords: ["Riverside Digital", "Riverside Digital Services", "digital marketing agency UAE", "digital marketing agency India", "brand strategy agency", "social media marketing agency", "AI marketing automation", "free AI marketing audit"],
-  other: { "geo.region": LOCATION.country, "geo.placename": LOCATION.city || LOCATION.countryName },
+  other: { "geo.region": LOCATIONS.map((l) => l.country), "geo.placename": LOCATIONS.map((l) => l.city || l.countryName) },
   formatDetection: { email: false, address: false, telephone: false },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   ...pageMeta({ description: SITE_DESCRIPTION, path: "/" }),

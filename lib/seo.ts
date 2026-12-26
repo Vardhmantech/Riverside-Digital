@@ -10,11 +10,14 @@ export const SITE_TAGLINE = "Creating waves, not noise.";
 export const HOME_TITLE = "Riverside Digital | Brand, Social Media & AI Marketing Agency";
 // Google cuts descriptions at about 155 characters: keep them complete and under that.
 export const SITE_DESCRIPTION =
-  "Riverside Digital is a brand, social media and AI marketing agency working with businesses in the UAE, India and worldwide. Try the free AI audit.";
+  "Riverside Digital is a brand, social media and AI marketing agency in the UAE and India, working with brands worldwide. Try the free AI audit.";
 
-/** Registered in the UAE (FZE LLC). Fill in city, street and phone once confirmed;
+/** Where the company is. Fill in city, street and phone once confirmed;
     empty fields are left out of the markup. */
-export const LOCATION = { country: "AE", countryName: "United Arab Emirates", region: "", city: "", street: "", phone: "" };
+export const LOCATIONS = [
+  { country: "AE", countryName: "United Arab Emirates", region: "", city: "", street: "", phone: "" },
+  { country: "IN", countryName: "India", region: "", city: "", street: "", phone: "" },
+];
 export const AREAS_SERVED = ["United Arab Emirates", "India", "Worldwide"];
 
 export const FOUNDERS = [
@@ -64,6 +67,14 @@ const org = { "@id": ORG_ID };
 const abs = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 const area = AREAS_SERVED.map((name) => (name === "Worldwide" ? name : { "@type": "Country", name }));
 
+const postalAddress = (l: (typeof LOCATIONS)[number]): Node => ({
+  "@type": "PostalAddress",
+  ...(l.street ? { streetAddress: l.street } : {}),
+  ...(l.city ? { addressLocality: l.city } : {}),
+  ...(l.region ? { addressRegion: l.region } : {}),
+  addressCountry: l.country,
+});
+
 const serviceNode = (s: (typeof SERVICES)[number]): Node => ({
   "@type": "Service",
   "@id": `${SITE_URL}/services#${s.id}`,
@@ -92,14 +103,8 @@ export const SITE_LD: Node = {
       slogan: SITE_TAGLINE,
       description: SITE_DESCRIPTION,
       email: CONTACT_EMAIL,
-      ...(LOCATION.phone ? { telephone: LOCATION.phone } : {}),
-      address: {
-        "@type": "PostalAddress",
-        ...(LOCATION.street ? { streetAddress: LOCATION.street } : {}),
-        ...(LOCATION.city ? { addressLocality: LOCATION.city } : {}),
-        ...(LOCATION.region ? { addressRegion: LOCATION.region } : {}),
-        addressCountry: LOCATION.country,
-      },
+      address: LOCATIONS.map(postalAddress),
+      location: LOCATIONS.map((l) => ({ "@type": "Place", name: `${SITE_NAME}, ${l.city || l.countryName}`, address: postalAddress(l), ...(l.phone ? { telephone: l.phone } : {}) })),
       areaServed: area,
       founder: FOUNDERS.map((f) => ({ "@type": "Person", "@id": `${SITE_URL}/about#${f.name.toLowerCase().replace(/\s+/g, "-")}` })),
       knowsAbout: [...SERVICES.map((s) => s.name), "Brand positioning", "Content strategy", "Short-form video", "Copywriting", "Marketing workflow automation", "AI marketing audits"],
