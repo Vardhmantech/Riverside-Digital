@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { SERVICES_LD, pageLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { getPublicContent } from "@/lib/site";
@@ -14,11 +15,10 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // How-we-work steps: Define, Design, Deliver, Develop.
 const HOW_KINDS = ["define", "design", "deliver", "develop"];
 
-export const metadata: Metadata = pageMeta({
-  title: "Services",
-  description: "Social media, AI automation and brand identity, planned as one system so every post, email and page pulls your brand in the same direction.",
-  path: "/services",
-});
+const DESCRIPTION =
+  "Social media marketing, AI marketing automation and brand marketing from one team: strategy, reels, copy, CRM workflows, positioning and brand voice.";
+
+export const metadata: Metadata = pageMeta({ title: "Social, AI Automation & Brand Services", description: DESCRIPTION, path: "/services" });
 
 export default async function ServicesPage() {
   const content = await getPublicContent();
@@ -30,6 +30,7 @@ export default async function ServicesPage() {
 
   return (
     <PageShell phase="dusk" mascotX={68} mascotScale={0.82} className="zf-page--services">
+      <JsonLd data={pageLd({ path: "/services", name: "Services", description: DESCRIPTION, type: "CollectionPage", about: SERVICES_LD })} />
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-hero-split" aria-labelledby="svc-h">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { AUDIT_LD, pageLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { AuditForm } from "@/components/Audit";
@@ -15,11 +16,10 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 const DIM_KINDS = ["eye", "people", "layout", "search", "bot"];
 const HOW_KINDS = ["enter", "scan", "star"];
 
-export const metadata: Metadata = pageMeta({
-  title: "Free AI Marketing Audit",
-  description: "Get a free AI marketing audit in 60 seconds: scores for your brand and digital presence, plus recommendations, quick wins and clear next steps.",
-  path: "/audit",
-});
+const DESCRIPTION =
+  "Check your website, LinkedIn or Instagram for free. Get five marketing scores, quick wins and clear next steps in about a minute. No signup needed.";
+
+export const metadata: Metadata = pageMeta({ title: "Free AI Marketing Audit in 60 Seconds", description: DESCRIPTION, path: "/audit" });
 
 export default async function AuditPage() {
   const content = await getPublicContent();
@@ -32,6 +32,7 @@ export default async function AuditPage() {
 
   return (
     <PageShell phase="night" mascotX={56} mascotScale={0.76} className="zf-page--audit">
+      <JsonLd data={pageLd({ path: "/audit", name: "Free AI Marketing Audit", description: DESCRIPTION, type: "WebPage", about: AUDIT_LD })} />
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-hero-split" aria-labelledby="au-h">

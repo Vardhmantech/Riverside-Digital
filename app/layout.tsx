@@ -5,7 +5,8 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getPublicContent } from "@/lib/site";
-import { ORGANIZATION_LD, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, pageMeta } from "@/lib/seo";
+import { HOME_TITLE, LOCATION, SITE_DESCRIPTION, SITE_LD, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 // Every page reads MySQL content: render at request time, never during the
 // build (the Hostinger DB user is capped at 500 new connections per hour).
@@ -35,15 +36,16 @@ const instrument = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} — ${SITE_TAGLINE}`, template: `%s — ${SITE_NAME}` },
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "Marketing",
-  keywords: ["Riverside Digital", "digital marketing agency", "brand strategy", "brand identity", "social media marketing", "AI marketing automation", "creative agency", "AI marketing audit"],
+  keywords: ["Riverside Digital", "Riverside Digital Services", "digital marketing agency UAE", "digital marketing agency India", "brand strategy agency", "social media marketing agency", "AI marketing automation", "free AI marketing audit"],
+  other: { "geo.region": LOCATION.country, "geo.placename": LOCATION.city || LOCATION.countryName },
   formatDetection: { email: false, address: false, telephone: false },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   ...pageMeta({ description: SITE_DESCRIPTION, path: "/" }),
 };
 
@@ -82,7 +84,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${outfit.variable} ${figtree.variable} ${instrument.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD) }} />
+        <JsonLd data={SITE_LD} />
         <a href="#main" className="skip-link">Skip to content</a>
         <SiteHeader />
         <main id="main">{children}</main>

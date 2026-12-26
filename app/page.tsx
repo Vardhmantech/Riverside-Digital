@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { HOME_TITLE, SERVICES_LD, SITE_DESCRIPTION, pageLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import fs from "node:fs";
 import path from "node:path";
 import { getPublicContent } from "@/lib/site";
@@ -12,10 +13,7 @@ import {
   ServicesSlide,
 } from "@/components/zf/Slides";
 
-export const metadata: Metadata = pageMeta({
-  description: "Riverside Digital brings strategy, creativity and intelligent marketing together: brand identity, social media and AI automation that build brands people remember.",
-  path: "/",
-});
+export const metadata: Metadata = pageMeta({ description: SITE_DESCRIPTION, path: "/" });
 
 function findHeroImage() {
   const names = ["hero-desert.webp", "hero-desert.jpg", "hero-desert.jpeg", "hero-desert.png", "bg-desert.webp", "bg-desert.jpg", "h1.webp"];
@@ -109,5 +107,10 @@ export default async function Home() {
     },
   ];
 
-  return <ZebrafantDeck slides={slides} />;
+  return (
+    <>
+      <JsonLd data={pageLd({ path: "/", name: HOME_TITLE, description: SITE_DESCRIPTION, about: SERVICES_LD })} />
+      <ZebrafantDeck slides={slides} />
+    </>
+  );
 }

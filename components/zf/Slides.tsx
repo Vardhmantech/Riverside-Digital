@@ -131,7 +131,7 @@ export function HomeSlide({ intro }: { intro: PageDoc }) {
         <Eyebrow d={0}>{intro?.kicker || "Bold ideas. Real impact."}</Eyebrow>
 
         <h1 className="zf-display zf-display--hero zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-          <span className="zf-line">{first}</span>
+          <span className="zf-line">{first}</span>{" "}
           {second ? (
             <span className="zf-line">
               <Accent text={second} phrase={accent} />
@@ -167,7 +167,7 @@ export function AboutSlide({ story }: { story: PageDoc }) {
       <div className="zf-about__copy">
         <Eyebrow d={0}>{story?.kicker || "About"}</Eyebrow>
         <h2 className="zf-h2 zf-about__headline zf-reveal" style={{ "--d": 1 } as CSSProperties} tabIndex={-1}>
-          <span className="zf-about__line">{lead}</span>
+          <span className="zf-about__line">{lead}</span>{" "}
           {accent ? (
             <span className="zf-about__line zf-about__line--accent">
               <span className="zf-about__in">in </span><em>{accent}</em>

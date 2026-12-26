@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { workLd, pageLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { CloseCta } from "@/components/Chrome";
@@ -10,12 +11,10 @@ import { Accent } from "@/components/zf/Accent";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
-export const metadata: Metadata = pageMeta({
-  title: "Our Work",
-  description:
-    "Campaigns grouped by brand: Anaptyss, WAGO India, Prism7 Group, Kajaria, Jindal Textile Industries — plus brand films for Dettol, Rallis India and Dhanuka Agritech.",
-  path: "/portfolio",
-});
+const DESCRIPTION =
+  "See campaigns for Kajaria, WAGO India, Anaptyss, Prism7 and Jindal Textile, plus ad films for Dettol, Rallis India and Dhanuka Agritech.";
+
+export const metadata: Metadata = pageMeta({ title: "Our Work: Brand, Social & Film Campaigns", description: DESCRIPTION, path: "/portfolio" });
 
 export default async function PortfolioPage() {
   const content = await getPublicContent();
@@ -33,6 +32,7 @@ export default async function PortfolioPage() {
 
   return (
     <PageShell phase="blue-hour" mascot={false} className="zf-page--portfolio">
+      <JsonLd data={pageLd({ path: "/portfolio", name: "Our Work", description: DESCRIPTION, type: "CollectionPage", about: workLd(items) })} />
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-hero-split" aria-labelledby="pf-h">

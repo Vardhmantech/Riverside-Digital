@@ -1,6 +1,7 @@
 import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
@@ -14,11 +15,10 @@ const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 // Icons per "what happens next" step — reply, conversation, course.
 const STEP_KINDS = ["reply", "chat", "compass"];
 
-export const metadata: Metadata = pageMeta({
-  title: "Contact Us",
-  description: "Building a business, shaping a brand or rethinking your marketing? Tell us your vision. Riverside Digital replies within one business day.",
-  path: "/contact",
-});
+const DESCRIPTION =
+  "Tell us about your brand or project. Riverside Digital replies within one business day, can start within two weeks and works with no long lock-in.";
+
+export const metadata: Metadata = pageMeta({ title: "Contact Us: Start a Project", description: DESCRIPTION, path: "/contact" });
 
 export default async function ContactPage() {
   const content = await getPublicContent();
@@ -32,6 +32,7 @@ export default async function ContactPage() {
 
   return (
     <PageShell phase="oasis-night" mascot={false} className="zf-page--contact">
+      <JsonLd data={pageLd({ path: "/contact", name: "Contact", description: DESCRIPTION, type: "ContactPage" })} />
       <AboutMotion />
       <div className="wrap">
         <section className="block zf-hero-split" aria-labelledby="ct-h">

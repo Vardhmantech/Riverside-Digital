@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { FOUNDERS_LD, pageLd, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import type { CSSProperties } from "react";
 import { getPublicContent } from "@/lib/site";
 import { CloseCta, Marquee } from "@/components/Chrome";
@@ -12,11 +13,10 @@ import { TeamGrid } from "@/components/zf/Slides";
 
 const rv = (d: number): CSSProperties => ({ "--d": `${d}ms` } as CSSProperties);
 
-export const metadata: Metadata = pageMeta({
-  title: "About Us",
-  description: "Not another agency. Meet the senior team behind Riverside Digital and how we turn strategy, creativity and intelligent marketing into brands with meaningful impact.",
-  path: "/about",
-});
+const DESCRIPTION =
+  "Meet founders Vineet Prakash and Rishabh Tyagi, and see how Riverside Digital builds distinctive brands with strategy, creativity and honest work.";
+
+export const metadata: Metadata = pageMeta({ title: "About Us: Founders, Vision & Values", description: DESCRIPTION, path: "/about" });
 
 function splitAtSentence(text: string): [string, string] {
   const at = text.indexOf(". ");
@@ -44,6 +44,7 @@ export default async function AboutPage() {
 
   return (
     <PageShell phase="dusk" mascotX={56} mascotScale={1} className="zf-page--about" backdrop={<SummitScene />}>
+      <JsonLd data={pageLd({ path: "/about", name: "About Us", description: DESCRIPTION, type: "AboutPage", about: FOUNDERS_LD })} />
       <AboutMotion />
       <ScrollClass name="zf-about-scrolled" at={0.35} />
       <div className="wrap">
@@ -169,7 +170,7 @@ function HeadlineLines({ text }: { text: string }) {
   if (at < 0 || /\*/.test(text)) return <Accent text={text} />;
   return (
     <>
-      {text.slice(0, at + 1)}
+      {text.slice(0, at + 1)}{" "}
       <br />
       <Accent text={text.slice(at + 1).trim()} />
     </>
