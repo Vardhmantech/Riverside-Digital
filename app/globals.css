@@ -7074,7 +7074,7 @@ html.zf-reduced .zf-page--audit .zf-af__spin { animation: none; }
 
 /* — Sticky call button: the zebrafant on the phone — */
 .zf-call {
-  --call: 88px;
+  --call: 96px;
   position: fixed;
   right: max(clamp(14px, 1.8vw, 26px), env(safe-area-inset-right));
   bottom: calc(clamp(16px, 2.6vh, 26px) + env(safe-area-inset-bottom));
@@ -7161,7 +7161,7 @@ html.zf-reduced .zf-page--audit .zf-af__spin { animation: none; }
 }
 @media (max-width: 900px) {
   .zf-call__label { display: none; }
-  .zf-call { --call: 72px; }
+  .zf-call { --call: 78px; }
   /* Room under the footer so the button never sits on the legal line. */
   body:has(.zf-call) .zf-footer { padding-bottom: 112px; }
   .zf-call__tel { width: 28px; height: 28px; }
