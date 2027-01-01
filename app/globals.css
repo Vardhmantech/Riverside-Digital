@@ -7071,3 +7071,105 @@ html.zf-reduced .zf-page--audit .zf-af__spin { animation: none; }
 .zf-page--audit .zf-af__run { margin: 0 0 16px; }
 .zf-page--audit .zf-audit-formcard { color-scheme: light; }
 .zf-page--audit .zf-audit-formcard .zf-af .zf-af__fine { color: #6f604c; }
+
+/* — Sticky call button: the zebrafant on the phone — */
+.zf-call {
+  --call: 88px;
+  position: fixed;
+  right: max(clamp(14px, 1.8vw, 26px), env(safe-area-inset-right));
+  bottom: calc(clamp(16px, 2.6vh, 26px) + env(safe-area-inset-bottom));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  color: #16233d;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The home deck has its own footer rail along the bottom edge. */
+.zf-call--deck { bottom: calc(clamp(64px, 10vh, 88px) + env(safe-area-inset-bottom)); }
+.zf-call__badge {
+  position: relative;
+  display: block;
+  width: var(--call);
+  height: var(--call);
+  border-radius: 50%;
+  border: 3px solid #fff6e4;
+  background: radial-gradient(circle at 50% 30%, #ffdc9c, #f2b155 72%);
+  box-shadow: 0 12px 28px rgba(10, 8, 4, .38);
+  transition: transform .25s ease;
+}
+.zf-call__badge::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid #f6b95d;
+  animation: zf-call-ring 2.6s ease-out infinite;
+  pointer-events: none;
+}
+/* Ears reach past the disc like a sticker; the shoulders are cut to its curve. */
+.zf-call__badge img {
+  position: absolute;
+  left: -11%;
+  top: -19%;
+  width: 122%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  -webkit-mask-image: linear-gradient(#000 56%, transparent 56%), radial-gradient(circle calc(var(--call) / 2 - 3px) at 50% 56.5%, #000 98%, transparent);
+  mask-image: linear-gradient(#000 56%, transparent 56%), radial-gradient(circle calc(var(--call) / 2 - 3px) at 50% 56.5%, #000 98%, transparent);
+}
+.zf-call__tel {
+  position: absolute;
+  left: -6px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff6e4;
+  border-radius: 50%;
+  background: #14803f;
+  color: #fff;
+  transform-origin: 50% 50%;
+  animation: zf-call-wiggle 5.2s ease-in-out infinite;
+}
+.zf-call__tel svg { display: block; width: 17px; height: 17px; }
+.zf-call__label {
+  margin-right: -24px;
+  padding: 11px 42px 11px 18px;
+  border-radius: 999px 0 0 999px;
+  background: #fff6e4;
+  box-shadow: 0 10px 24px rgba(10, 8, 4, .28);
+  font-family: var(--zf-body-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.zf-call:hover .zf-call__badge { transform: scale(1.06); }
+.zf-call:active .zf-call__badge { transform: scale(.96); }
+.zf-call:focus-visible { outline: 3px solid #ffd38a; outline-offset: 5px; border-radius: 999px; }
+@keyframes zf-call-ring {
+  0% { transform: scale(1); opacity: .9; }
+  60%, 100% { transform: scale(1.42); opacity: 0; }
+}
+@keyframes zf-call-wiggle {
+  0%, 82%, 100% { transform: rotate(0); }
+  85%, 91%, 97% { transform: rotate(-16deg); }
+  88%, 94% { transform: rotate(16deg); }
+}
+@media (max-width: 900px) {
+  .zf-call__label { display: none; }
+  .zf-call { --call: 72px; }
+  /* Room under the footer so the button never sits on the legal line. */
+  body:has(.zf-call) .zf-footer { padding-bottom: 112px; }
+  .zf-call__tel { width: 28px; height: 28px; }
+  .zf-call__tel svg { width: 15px; height: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zf-call__badge::before, .zf-call__tel { animation: none; }
+}
+html.zf-reduced .zf-call__tel { animation: none; }
+html.zf-reduced .zf-call__badge::before { animation: none; }
+@media print { .zf-call { display: none; } }

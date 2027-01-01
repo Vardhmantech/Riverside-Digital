@@ -1,6 +1,10 @@
 // Public contact address, shown across the site and used as the lead inbox fallback.
 export const CONTACT_EMAIL = "info@riversidedigital.services";
 
+/** Number the sticky call button dials, with country code, e.g. "+971 50 123 4567".
+    Empty: the button is hidden. */
+export const CONTACT_PHONE: string = process.env.NEXT_PUBLIC_CONTACT_PHONE || "";
+
 export type SocialLink = { label: string; href: string };
 export const LINKEDIN_URL = "https://www.linkedin.com/company/riverside-digital-services/";
 

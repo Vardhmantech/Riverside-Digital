@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { getPublicContent } from "@/lib/site";
 import { HOME_TITLE, LOCATIONS, SITE_DESCRIPTION, SITE_LD, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { CallButton } from "@/components/zf/CallButton";
 
 // Every page reads MySQL content: render at request time, never during the
 // build (the Hostinger DB user is capped at 500 new connections per hour).
@@ -89,6 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter {...footer} />
+        <CallButton />
       </body>
     </html>
   );
